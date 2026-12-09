@@ -14,7 +14,10 @@ async function loadDepartments(): Promise<Department[]> {
   } catch {
     // fall through to the bundled copy
   }
-  return DEPARTMENT_CONTENT.filter((d) => d.active).map((d) => ({ id: d.slug, ...d })) as Department[];
+  return DEPARTMENT_CONTENT.filter((d) => d.active).map((d) => ({
+    id: d.slug,
+    ...d,
+  })) as Department[];
 }
 
 export const Route = createFileRoute("/departments/")({
@@ -22,7 +25,11 @@ export const Route = createFileRoute("/departments/")({
   head: () => ({
     meta: [
       { title: `Departments — ${SITE.name}` },
-      { name: "description", content: "Explore the departments at Govt. Thirumagal Mills College — Science, Arts, Commerce & Management." },
+      {
+        name: "description",
+        content:
+          "Explore the departments at Govt. Thirumagal Mills College — Science, Arts, Commerce & Management.",
+      },
       { property: "og:url", content: "/departments" },
     ],
     links: [{ rel: "canonical", href: "/departments" }],
@@ -41,7 +48,10 @@ function DepartmentsIndex() {
         subtitle="Each department is dedicated to quality teaching, student mentorship and academic growth across Science, Arts, Commerce and Management — affiliated to Thiruvalluvar University."
       />
       <Section>
-        <SectionHeader title="Our Departments" desc="UG and PG programmes across Science, Arts, Commerce and Management." />
+        <SectionHeader
+          title="Our Departments"
+          desc="UG and PG programmes across Science, Arts, Commerce and Management."
+        />
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {departments.map((d, i) => {
             const Icon = getIcon(d.icon);
@@ -56,9 +66,15 @@ function DepartmentsIndex() {
                   <div className="size-12 rounded-xl bg-gradient-to-br from-primary to-primary-deep text-primary-foreground grid place-items-center mb-5 group-hover:scale-105 transition-transform">
                     <Icon className="size-5" />
                   </div>
-                  {d.code && <div className="text-[10px] font-bold tracking-widest text-gold-deep mb-1">{d.code}</div>}
+                  {d.code && (
+                    <div className="text-[10px] font-bold tracking-widest text-gold-deep mb-1">
+                      {d.code}
+                    </div>
+                  )}
                   <h3 className="font-bold text-primary leading-snug">{d.name}</h3>
-                  <p className="text-sm text-muted-foreground mt-2 leading-relaxed flex-1">{d.summary}</p>
+                  <p className="text-sm text-muted-foreground mt-2 leading-relaxed flex-1">
+                    {d.summary}
+                  </p>
                   <div className="mt-5 text-xs font-bold text-primary inline-flex items-center gap-1 group-hover:gap-2 transition-all">
                     View department <ChevronRight className="size-3.5" />
                   </div>

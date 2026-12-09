@@ -1,14 +1,18 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { toast } from "sonner";
 import {
-  getAllDepartments, saveDepartment, deleteDepartment, reorderDepartments,
+  getAllDepartments, saveDepartment, deleteDepartment, reorderDepartments, uploadFile,
 } from "@/lib/content-fns";
+import { loadFaculty } from "@/lib/faculty";
+import type { FacultyProfile } from "@/lib/faculty";
 import type { Department } from "@/lib/content-fns";
 import type { DeptBlock, DeptStaff, DeptSupervisor } from "@/lib/department-content";
 import { ICON_NAMES, getIcon } from "@/lib/icons";
 import {
   Plus, Trash2, Pencil, Eye, EyeOff, ArrowLeft, ArrowUp, ArrowDown, Save, Loader2,
-  GripVertical, Users, LayoutList, Info, GraduationCap,
+  GripVertical, Users, LayoutList, Info, GraduationCap, FileText, Upload, X,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/_layout/departments")({
@@ -169,28 +173,95 @@ function BlockEditor({
 
 // ── Staff editors ────────────────────────────────────────────────────────────
 
+/** Names compared without titles, dots and case: "Dr. A.SRIDHAR" ≈ "Dr. A. Sridhar". */
+const nameKey = (n: string) =>
+  n.toLowerCase().replace(/^\s*(dr|prof|mr|mrs|ms|thiru|tmt)\.?\s+/, "").replace(/[^a-z]/g, "");
+
+/** Bio-data PDF upload + optional link to a full profile from Admin → Faculty. */
+function StaffBiodataCell({ row, faculty, onChange }: { row: DeptStaff; faculty: FacultyProfile[]; onChange: (patch: Partial<DeptStaff>) => void }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+  const isMatch = (f: FacultyProfile) => nameKey(f.name) === nameKey(row.name);
+  // Same-name profiles first, so the right one is easy to pick.
+  const options = [...faculty].sort((a, b) => Number(isMatch(b)) - Number(isMatch(a)));
+
+  async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (inputRef.current) inputRef.current.value = "";
+    if (!file) return;
+    if (file.type !== "application/pdf") return void toast.error("Please choose a PDF file.");
+    if (file.size > 10 * 1024 * 1024) return void toast.error("Max file size is 10MB.");
+    setUploading(true);
+    try {
+      const { url } = await uploadFile(file, "gtmc/faculty-biodata");
+      onChange({ biodata: url });
+      toast.success(`Bio-data added for ${row.name || "this row"} — click Save to publish.`);
+    } catch {
+      toast.error("Upload failed. Check Cloudinary credentials.");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  return (
+    <div className="space-y-1.5">
+      {row.biodata ? (
+        <div className="flex items-center gap-1">
+          <a href={row.biodata} target="_blank" rel="noopener noreferrer" className="flex-1 min-w-0 inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-red-50 text-xs font-semibold text-red-600 hover:underline">
+            <FileText className="size-3.5 shrink-0" /> <span className="truncate">Bio-data PDF</span>
+          </a>
+          <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading} title="Replace PDF" className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground disabled:opacity-50">
+            {uploading ? <Loader2 className="size-3.5 animate-spin" /> : <Upload className="size-3.5" />}
+          </button>
+          <button type="button" onClick={() => onChange({ biodata: "" })} title="Remove PDF" className="p-1.5 rounded-lg hover:bg-red-50 text-muted-foreground hover:text-red-500">
+            <X className="size-3.5" />
+          </button>
+        </div>
+      ) : (
+        <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading} className="w-full inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg border border-dashed border-border text-xs font-semibold text-muted-foreground hover:bg-secondary hover:text-primary disabled:opacity-60">
+          {uploading ? <Loader2 className="size-3.5 animate-spin" /> : <Upload className="size-3.5" />}
+          {uploading ? "Uploading…" : "Upload bio-data"}
+        </button>
+      )}
+      <select value={row.profileId ?? ""} onChange={(e) => onChange({ profileId: e.target.value })} className={`${cellField} !py-1.5 text-xs`} aria-label="Linked faculty profile">
+        <option value="">No profile page</option>
+        {options.map((f) => (
+          <option key={f.id} value={f.id}>
+            {isMatch(f) ? "★ " : ""}
+            {f.name}
+            {f.dept ? ` — ${f.dept}` : ""}
+          </option>
+        ))}
+      </select>
+      <input ref={inputRef} type="file" accept="application/pdf" className="hidden" onChange={handleFile} />
+    </div>
+  );
+}
+
 function StaffEditor({ staff, onChange }: { staff: DeptStaff[]; onChange: (s: DeptStaff[]) => void }) {
   const set = (i: number, patch: Partial<DeptStaff>) =>
     onChange(staff.map((row, j) => (j === i ? { ...row, ...patch } : row)));
+  const { data: faculty = [] } = useQuery({ queryKey: ["faculty-profiles"], queryFn: loadFaculty, staleTime: 60000 });
 
   return (
     <div className="space-y-3">
       <div className="overflow-x-auto rounded-2xl border border-border">
-        <table className="w-full text-sm min-w-[880px] table-fixed">
+        <table className="w-full text-sm min-w-[1080px] table-fixed">
           <thead>
             <tr className="bg-secondary text-[11px] uppercase tracking-widest text-muted-foreground">
               <th className="p-3 w-[4%] text-center">#</th>
-              <th className="p-3 text-left w-[21%]">Name</th>
-              <th className="p-3 text-left w-[23%]">Qualification</th>
-              <th className="p-3 text-left w-[19%]">Designation</th>
-              <th className="p-3 text-left w-[10%]">Shift</th>
-              <th className="p-3 text-left w-[12%]">Email</th>
-              <th className="p-3 w-[11%]" />
+              <th className="p-3 text-left w-[17%]">Name</th>
+              <th className="p-3 text-left w-[17%]">Qualification</th>
+              <th className="p-3 text-left w-[15%]">Designation</th>
+              <th className="p-3 text-left w-[9%]">Shift</th>
+              <th className="p-3 text-left w-[13%]">Email</th>
+              <th className="p-3 text-left w-[16%]">Bio-data / profile</th>
+              <th className="p-3 w-[9%]" />
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
             {staff.map((row, i) => (
-              <tr key={i} className="hover:bg-secondary/40">
+              <tr key={i} className="hover:bg-secondary/40 align-top">
                 <td className="p-2 text-center text-xs font-bold text-muted-foreground">{i + 1}</td>
                 <td className="p-2"><input className={cellField} value={row.name} onChange={(e) => set(i, { name: e.target.value })} /></td>
                 <td className="p-2"><input className={cellField} value={row.qualification} onChange={(e) => set(i, { qualification: e.target.value })} /></td>
@@ -203,6 +274,7 @@ function StaffEditor({ staff, onChange }: { staff: DeptStaff[]; onChange: (s: De
                   </select>
                 </td>
                 <td className="p-2"><input className={cellField} value={row.email ?? ""} onChange={(e) => set(i, { email: e.target.value })} /></td>
+                <td className="p-2"><StaffBiodataCell row={row} faculty={faculty} onChange={(patch) => set(i, patch)} /></td>
                 <td className="p-2">
                   <div className="flex items-center gap-0.5">
                     <button type="button" onClick={() => onChange(move(staff, i, i - 1))} disabled={i === 0} className="p-1.5 rounded-lg hover:bg-secondary disabled:opacity-30"><ArrowUp className="size-3.5" /></button>
@@ -213,7 +285,7 @@ function StaffEditor({ staff, onChange }: { staff: DeptStaff[]; onChange: (s: De
               </tr>
             ))}
             {staff.length === 0 && (
-              <tr><td colSpan={7} className="p-8 text-center text-sm text-muted-foreground">No staff yet — add the first row below.</td></tr>
+              <tr><td colSpan={8} className="p-8 text-center text-sm text-muted-foreground">No staff yet — add the first row below.</td></tr>
             )}
           </tbody>
         </table>

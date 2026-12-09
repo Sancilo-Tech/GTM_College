@@ -7,29 +7,101 @@ import { getCourses } from "@/lib/content-fns";
 import type { ResearchDept } from "@/lib/content-fns";
 
 const STATIC: ResearchDept[] = [
-  { department: "Computer Science", category: "Science", programs: [{ degree: "M.Phil. Computer Science", type: "Full Time & Part Time", established: "2012-2013" }, { degree: "Ph.D. Computer Science", type: "Full Time & Part Time", established: "2012-2013" }] },
-  { department: "Mathematics", category: "Science", programs: [{ degree: "M.Phil. Mathematics", type: "Full Time & Part Time", established: "2012-2013" }, { degree: "Ph.D. Mathematics", type: "Full Time & Part Time", established: "2012-2013" }] },
-  { department: "Chemistry", category: "Science", programs: [{ degree: "M.Phil. Chemistry", type: "Full Time & Part Time", established: "2018-2019" }, { degree: "Ph.D. Chemistry", type: "Full Time & Part Time", established: "2018-2019" }] },
-  { department: "Physics", category: "Science", programs: [{ degree: "M.Phil. Physics", type: "Full Time & Part Time", established: "2018-2019" }, { degree: "Ph.D. Physics", type: "Full Time & Part Time", established: "2018-2019" }] },
-  { department: "Botany", category: "Science", programs: [{ degree: "M.Phil. Botany", type: "Full Time & Part Time", established: "2018-2019" }, { degree: "Ph.D. Botany", type: "Full Time & Part Time", established: "2018-2019" }] },
-  { department: "English", category: "Arts", programs: [{ degree: "M.Phil. English", type: "Full Time & Part Time", established: "2018-2019" }, { degree: "Ph.D. English", type: "Full Time & Part Time", established: "2018-2019" }] },
-  { department: "Tamil", category: "Arts", programs: [{ degree: "M.Phil. Tamil", type: "Full Time & Part Time", established: "2018-2019" }, { degree: "Ph.D. Tamil", type: "Full Time & Part Time", established: "2018-2019" }] },
-  { department: "Economics", category: "Arts", programs: [{ degree: "M.Phil. Economics", type: "Full Time & Part Time", established: "2018-2019" }, { degree: "Ph.D. Economics", type: "Full Time & Part Time", established: "2018-2019" }] },
-  { department: "Commerce", category: "Commerce", programs: [{ degree: "M.Phil. Commerce", type: "Full Time & Part Time", established: "2018-2019" }, { degree: "Ph.D. Commerce", type: "Full Time & Part Time", established: "2018-2019" }] },
+  {
+    department: "Computer Science",
+    category: "Science",
+    programs: [
+      {
+        degree: "M.Phil. Computer Science",
+        type: "Full Time & Part Time",
+        established: "2012-2013",
+      },
+      { degree: "Ph.D. Computer Science", type: "Full Time & Part Time", established: "2012-2013" },
+    ],
+  },
+  {
+    department: "Mathematics",
+    category: "Science",
+    programs: [
+      { degree: "M.Phil. Mathematics", type: "Full Time & Part Time", established: "2012-2013" },
+      { degree: "Ph.D. Mathematics", type: "Full Time & Part Time", established: "2012-2013" },
+    ],
+  },
+  {
+    department: "Chemistry",
+    category: "Science",
+    programs: [
+      { degree: "M.Phil. Chemistry", type: "Full Time & Part Time", established: "2018-2019" },
+      { degree: "Ph.D. Chemistry", type: "Full Time & Part Time", established: "2018-2019" },
+    ],
+  },
+  {
+    department: "Physics",
+    category: "Science",
+    programs: [
+      { degree: "M.Phil. Physics", type: "Full Time & Part Time", established: "2018-2019" },
+      { degree: "Ph.D. Physics", type: "Full Time & Part Time", established: "2018-2019" },
+    ],
+  },
+  {
+    department: "Botany",
+    category: "Science",
+    programs: [
+      { degree: "M.Phil. Botany", type: "Full Time & Part Time", established: "2018-2019" },
+      { degree: "Ph.D. Botany", type: "Full Time & Part Time", established: "2018-2019" },
+    ],
+  },
+  {
+    department: "English",
+    category: "Arts",
+    programs: [
+      { degree: "M.Phil. English", type: "Full Time & Part Time", established: "2018-2019" },
+      { degree: "Ph.D. English", type: "Full Time & Part Time", established: "2018-2019" },
+    ],
+  },
+  {
+    department: "Tamil",
+    category: "Arts",
+    programs: [
+      { degree: "M.Phil. Tamil", type: "Full Time & Part Time", established: "2018-2019" },
+      { degree: "Ph.D. Tamil", type: "Full Time & Part Time", established: "2018-2019" },
+    ],
+  },
+  {
+    department: "Economics",
+    category: "Arts",
+    programs: [
+      { degree: "M.Phil. Economics", type: "Full Time & Part Time", established: "2018-2019" },
+      { degree: "Ph.D. Economics", type: "Full Time & Part Time", established: "2018-2019" },
+    ],
+  },
+  {
+    department: "Commerce",
+    category: "Commerce",
+    programs: [
+      { degree: "M.Phil. Commerce", type: "Full Time & Part Time", established: "2018-2019" },
+      { degree: "Ph.D. Commerce", type: "Full Time & Part Time", established: "2018-2019" },
+    ],
+  },
 ];
 
 export const Route = createFileRoute("/courses/research")({
   head: () => ({
     meta: [
       { title: `Research Courses (M.Phil. & Ph.D.) — ${SITE.name}` },
-      { name: "description", content: `Explore official Doctor of Philosophy (Ph.D.) and Master of Philosophy (M.Phil.) programs at ${SITE.name}, Gudiyattam.` },
+      {
+        name: "description",
+        content: `Explore official Doctor of Philosophy (Ph.D.) and Master of Philosophy (M.Phil.) programs at ${SITE.name}, Gudiyattam.`,
+      },
     ],
   }),
   loader: async (): Promise<ResearchDept[]> => {
     try {
       const data = await getCourses();
       if (data.research?.length) return data.research;
-    } catch {}
+    } catch {
+      // API unreachable — fall back to the bundled list.
+    }
     return STATIC;
   },
   component: ResearchCoursesPage,
@@ -45,7 +117,9 @@ const FILTER_TABS = [
 function ResearchCoursesPage() {
   const registry = Route.useLoaderData() as ResearchDept[];
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const filtered = selectedCategory ? registry.filter((r) => r.category === selectedCategory) : registry;
+  const filtered = selectedCategory
+    ? registry.filter((r) => r.category === selectedCategory)
+    : registry;
 
   return (
     <>
@@ -56,7 +130,7 @@ function ResearchCoursesPage() {
       />
 
       <Section className="pb-0">
-        <div className="flex flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto">
+        <div className="flex flex-wrap items-center gap-3">
           {FILTER_TABS.map((tab, idx) => (
             <Reveal key={idx} delay={idx * 0.04}>
               <button
@@ -70,25 +144,36 @@ function ResearchCoursesPage() {
         </div>
       </Section>
 
-      <Section>
-        <div className="max-w-6xl mx-auto">
+      <Section className="pt-8 md:pt-10">
+        <div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((dept, index) => (
               <Reveal key={dept.department} delay={index * 0.04}>
                 <div className="border border-border rounded-2xl bg-card shadow-sm hover:border-gold/30 hover:shadow-elegant transition-all flex flex-col h-full overflow-hidden group">
                   <div className="p-5 bg-muted/30 border-b border-border flex items-start justify-between gap-2">
                     <div className="space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-gold-deep bg-gold/10 px-2 py-0.5 rounded">{dept.category}</span>
-                      <h3 className="text-base font-bold text-primary tracking-tight mt-1.5 group-hover:text-gold-deep transition-colors">Dept. of {dept.department}</h3>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-gold-deep bg-gold/10 px-2 py-0.5 rounded">
+                        {dept.category}
+                      </span>
+                      <h3 className="text-base font-bold text-primary tracking-tight mt-1.5 group-hover:text-gold-deep transition-colors">
+                        Dept. of {dept.department}
+                      </h3>
                     </div>
                     <div className="p-2 rounded-xl bg-background border border-border/80 shrink-0 text-primary/70">
-                      {dept.category === "Science" ? <FlaskConical className="size-4 text-blue-500" /> : <Microscope className="size-4 text-amber-500" />}
+                      {dept.category === "Science" ? (
+                        <FlaskConical className="size-4 text-blue-500" />
+                      ) : (
+                        <Microscope className="size-4 text-amber-500" />
+                      )}
                     </div>
                   </div>
 
                   <div className="p-5 flex-1 space-y-4">
                     {dept.programs.map((prog, pIdx) => (
-                      <div key={pIdx} className="p-3 border border-border/50 bg-muted/10 rounded-xl space-y-2">
+                      <div
+                        key={pIdx}
+                        className="p-3 border border-border/50 bg-muted/10 rounded-xl space-y-2"
+                      >
                         <div className="flex items-center gap-2 text-sm font-bold text-foreground/90">
                           <Award className="size-4 text-gold-deep shrink-0" />
                           <span>{prog.degree}</span>

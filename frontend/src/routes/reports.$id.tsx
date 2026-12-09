@@ -1,12 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { FileText, Download, ExternalLink, ShieldCheck, ArrowLeft } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { FileText, Download, ExternalLink, ChevronRight } from "lucide-react";
+import { PageHero, Section } from "@/components/site/PageShell";
+import { SITE, iqacGroup } from "@/lib/site-data";
 
 // Helper mapper transforming route parameters into human-readable details
 const getReportMetadata = (id: string) => {
   const normalized = id.toLowerCase().trim();
-  
-  // Clean titles mapped from image_7c52fa.png
+
   const titles: Record<string, string> = {
     "ncc-report-1": "NCC Report - Part 1",
     "ncc-report-2": "NCC Report - Part 2",
@@ -30,7 +30,7 @@ const getReportMetadata = (id: string) => {
   };
 
   const baseTitle = titles[normalized] || "Institutional Activity Report";
-  
+
   // Format matching structural file names (e.g., ncc_report_1.pdf)
   const fileName = normalized.replace(/-/g, "_") + ".pdf";
 
@@ -41,78 +41,108 @@ const getReportMetadata = (id: string) => {
 };
 
 export const Route = createFileRoute("/reports/$id")({
+  head: ({ params }) => ({
+    meta: [{ title: `${getReportMetadata(params.id).title} — ${SITE.name}` }],
+  }),
   component: ReportsDynamicLayout,
 });
 
 function ReportsDynamicLayout() {
   const { id } = Route.useParams();
   const report = getReportMetadata(id);
+  const reports = iqacGroup("Reports").items;
+  const href = `/assets/docs/reports/${report.file}`;
 
   return (
-    <div className="min-h-screen bg-background text-foreground pb-12 flex flex-col items-center justify-center p-4">
-      <div className="max-w-xl w-full border border-border bg-card p-8 rounded-2xl shadow-sm text-center space-y-6">
-        
-        {/* Document Frame Icon */}
-        <div className="size-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mx-auto">
-          <FileText className="size-7" />
-        </div>
-        
-        {/* Header Strings */}
-        <div className="space-y-2">
-          <span className="text-[10px] uppercase font-bold tracking-widest text-primary/70 block">
-            Academic & Extension Audits
-          </span>
-          <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
-            {report.title}
-          </h1>
-          <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
-            Official compilation file documenting verified event data summaries, student rosters, and administrative approvals.
-          </p>
-        </div>
+    <>
+      <PageHero
+        eyebrow="IQAC · Reports"
+        title={report.title}
+        subtitle="Activity report compiled by the college for the IQAC record."
+      />
 
-        {/* Verification Subcard */}
-        <div className="bg-muted/40 border border-border/60 p-4 rounded-xl flex items-center justify-between text-left gap-4">
-          <div className="truncate">
-            <span className="text-[9px] text-muted-foreground block uppercase font-bold">Document Resource Path</span>
-            <span className="text-xs font-mono text-foreground/80 truncate block">
-              /assets/docs/reports/{report.file}
-            </span>
-          </div>
-          <div className="bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 px-2 py-0.5 rounded text-[10px] font-medium shrink-0 flex items-center gap-1">
-            <ShieldCheck className="size-3" /> Signed Copy
-          </div>
-        </div>
-
-        {/* Dynamic Action Buttons */}
-        <div className="grid gap-2 sm:grid-cols-2 pt-2">
-          <a 
-            href={`/assets/docs/reports/${report.file}`} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="w-full bg-primary text-primary-foreground font-bold text-xs py-3 rounded-xl hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5 shadow-sm"
+      <Section>
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground mb-6 md:mb-8"
+        >
+          <Link
+            to="/iqac"
+            className="font-semibold text-primary hover:text-gold-deep transition-colors"
           >
-            <ExternalLink className="size-3.5" /> View Report PDF
-          </a>
-          <a 
-            href={`/assets/docs/reports/${report.file}`} 
-            download
-            className="w-full bg-muted text-foreground border font-bold text-xs py-3 rounded-xl hover:bg-muted/80 transition-colors flex items-center justify-center gap-1.5"
-          >
-            <Download className="size-3.5" /> Download Archive
-          </a>
-        </div>
-
-        {/* Back Navigation Footer Links */}
-        <div className="border-t border-border/60 pt-4">
-          <Link 
-            to="/" 
-            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors mx-auto"
-          >
-            <ArrowLeft className="size-3.5" /> Return to Main Dashboard
+            IQAC
           </Link>
-        </div>
+          <ChevronRight className="size-3.5" />
+          <Link
+            to="/reports"
+            className="font-semibold text-primary hover:text-gold-deep transition-colors"
+          >
+            Reports
+          </Link>
+          <ChevronRight className="size-3.5" />
+          <span className="text-foreground/70 line-clamp-1">{report.title}</span>
+        </nav>
 
-      </div>
-    </div>
+        <div className="grid lg:grid-cols-3 gap-8 items-start">
+          <div className="lg:col-span-2 min-w-0">
+            <div className="rounded-2xl border border-border bg-card p-6 md:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
+              <div className="size-14 rounded-2xl bg-red-500/10 text-red-500 grid place-items-center shrink-0">
+                <FileText className="size-7" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h2 className="font-bold text-lg text-primary">{report.title}</h2>
+                <p className="text-sm text-muted-foreground mt-1">PDF document</p>
+              </div>
+              <div className="flex gap-2 shrink-0">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:opacity-90 transition-opacity"
+                >
+                  <ExternalLink className="size-4" /> View
+                </a>
+                <a
+                  href={href}
+                  download
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-border bg-secondary text-sm font-semibold hover:bg-secondary/80 transition-colors"
+                >
+                  <Download className="size-4" /> Download
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <aside className="rounded-2xl border border-border bg-card overflow-hidden lg:sticky lg:top-32">
+            <h2 className="px-5 py-4 border-b border-border bg-muted/30 text-xs font-bold uppercase tracking-[0.16em] text-gold-deep">
+              All reports
+            </h2>
+            <ul className="p-2 max-h-[60vh] overflow-y-auto">
+              {reports.map((r) => {
+                const active = r.to === `/reports/${id}`;
+                return (
+                  <li key={r.to}>
+                    <Link
+                      to={r.to}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm transition-colors ${
+                        active
+                          ? "bg-primary text-primary-foreground font-semibold"
+                          : "text-foreground/80 hover:bg-secondary hover:text-primary"
+                      }`}
+                    >
+                      <span className="line-clamp-1">{r.label}</span>
+                      <ChevronRight
+                        className={`size-3.5 shrink-0 ${active ? "text-gold" : "text-muted-foreground"}`}
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </aside>
+        </div>
+      </Section>
+    </>
   );
 }

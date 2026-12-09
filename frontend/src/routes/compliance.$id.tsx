@@ -1,6 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { FileText, Download, ExternalLink, ShieldCheck, Database, Layers, ArrowLeft } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { FileText, FileSpreadsheet, Download, ExternalLink, ChevronRight } from "lucide-react";
+import { PageHero, Section } from "@/components/site/PageShell";
+import { SITE, iqacGroup } from "@/lib/site-data";
 
 const getComplianceData = (id: string) => {
   const dataset: Record<string, { title: string; file: string; desc: string }> = {
@@ -14,7 +16,7 @@ const getComplianceData = (id: string) => {
       file: "naac_b_plus_certificate.pdf",
       desc: "Official institutional framework accreditation certificate alongside verified peer group review matrices.",
     },
-    "aicte": {
+    aicte: {
       title: "AICTE Approvals",
       file: "aicte_approval.pdf",
       desc: "All India Council for Technical Education formal regulatory structural expansions and authorization logs.",
@@ -47,274 +49,234 @@ const ssrCriteriaFiles = [
 ];
 
 const ssrNarrativeFiles = [
-  { title: "Course Outcomes", desc: "Program specific and course level performance framework data.", file: "course_outcomes.pdf" },
-  { title: "Ecosystem for Innovations", desc: "Institutional initiatives, incubation cells, and research resource creation hubs.", file: "ecosystem_for_innovations.pdf" },
-  { title: "Extension Activities Consolidated", desc: "Community outreach campaigns, camp summaries, and student participation records.", file: "extension_activities_consolidated.pdf" },
-  { title: "IQAC Activities", desc: "Internal Quality Assurance Cell annual workflows, feedback monitoring, and action plans.", file: "iqac_activities.pdf" },
+  {
+    title: "Course Outcomes",
+    desc: "Program specific and course level performance framework data.",
+    file: "course_outcomes.pdf",
+  },
+  {
+    title: "Ecosystem for Innovations",
+    desc: "Institutional initiatives, incubation cells, and research resource creation hubs.",
+    file: "ecosystem_for_innovations.pdf",
+  },
+  {
+    title: "Extension Activities Consolidated",
+    desc: "Community outreach campaigns, camp summaries, and student participation records.",
+    file: "extension_activities_consolidated.pdf",
+  },
+  {
+    title: "IQAC Activities",
+    desc: "Internal Quality Assurance Cell annual workflows, feedback monitoring, and action plans.",
+    file: "iqac_activities.pdf",
+  },
 ];
 
+const DOCS = "/assets/docs/naac";
+
+const NIRF_FILES = [
+  {
+    title: "NIRF Details Spreadsheet",
+    desc: "Operational, structural and infrastructure data.",
+    file: "nirf_details.xls",
+  },
+  {
+    title: "NIRF 2022 Details",
+    desc: "Discipline parameters and faculty details.",
+    file: "nirf_2022_details.pdf",
+  },
+  {
+    title: "NIRF 2022 Overall Detail",
+    desc: "Institutional summary data and ranking profile.",
+    file: "nirf_2022_overall_detail.pdf",
+  },
+];
+
+const PAGE_META: Record<string, { title: string; subtitle: string }> = {
+  nirf: {
+    title: "National Institutional Ranking Framework (NIRF)",
+    subtitle: "Data the college submitted to the NIRF portal of the Ministry of Education.",
+  },
+  "ssr-files": {
+    title: "Files Required for SSR",
+    subtitle: "Supporting documents for the NAAC Self-Study Report, by criterion metric.",
+  },
+};
+
 export const Route = createFileRoute("/compliance/$id")({
+  head: ({ params }) => {
+    const id = params.id.toLowerCase();
+    const title = PAGE_META[id]?.title ?? getComplianceData(id)?.title ?? "Compliance";
+    return { meta: [{ title: `${title} — ${SITE.name}` }] };
+  },
   component: ComplianceDetailsLayout,
 });
+
+function DocRow({ title, desc, file }: { title: string; desc?: string; file: string }) {
+  const href = `${DOCS}/${file}`;
+  const isSheet = /\.xlsx?$/i.test(file);
+  const Icon = isSheet ? FileSpreadsheet : FileText;
+  return (
+    <li className="flex items-center gap-3 sm:gap-4 p-4 hover:bg-muted/20 transition-colors">
+      <span
+        className={`size-10 rounded-xl grid place-items-center shrink-0 ${isSheet ? "bg-emerald-500/10 text-emerald-600" : "bg-red-500/10 text-red-500"}`}
+      >
+        <Icon className="size-5" />
+      </span>
+      <span className="flex-1 min-w-0">
+        <span className="block font-semibold text-foreground text-sm">{title}</span>
+        {desc && (
+          <span className="block text-xs text-muted-foreground mt-0.5 line-clamp-2">{desc}</span>
+        )}
+      </span>
+      <span className="flex items-center gap-1.5 shrink-0">
+        {!isSheet && (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90 transition-opacity"
+          >
+            <ExternalLink className="size-3.5" /> <span className="hidden sm:inline">View</span>
+          </a>
+        )}
+        <a
+          href={href}
+          download
+          aria-label={`Download ${title}`}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-secondary text-xs font-semibold hover:bg-secondary/80 transition-colors"
+        >
+          <Download className="size-3.5" /> <span className="hidden sm:inline">Download</span>
+        </a>
+      </span>
+    </li>
+  );
+}
+
+function DocList({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="rounded-2xl border border-border bg-card overflow-hidden">
+      <h2 className="px-5 py-4 border-b border-border bg-muted/30 font-bold text-sm text-primary">
+        {title}
+      </h2>
+      <ul className="divide-y divide-border">{children}</ul>
+    </div>
+  );
+}
 
 function ComplianceDetailsLayout() {
   const { id } = Route.useParams();
   const normalizedId = id.toLowerCase().trim();
-
   const staticDoc = getComplianceData(normalizedId);
+  const meta =
+    PAGE_META[normalizedId] ??
+    (staticDoc ? { title: staticDoc.title, subtitle: staticDoc.desc } : null);
+  const docs = iqacGroup("Compliance").items;
 
-  // -------------------------------------------------------------
-  // CASE 1: NIRF DETAILS DATA DISPLAY
-  // -------------------------------------------------------------
-  if (normalizedId === "nirf") {
+  if (!meta) {
     return (
-      <div className="min-h-screen bg-background text-foreground pb-12">
-        <div className="bg-gradient-to-b from-primary/10 to-transparent py-12 px-4 border-b border-border/40 text-center relative">
-          <div className="max-w-5xl mx-auto px-4 mb-4 text-left">
-            <Link to="/compliance/nirf" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors">
-              <ArrowLeft className="size-3.5" /> Institutional Disclosures
-            </Link>
-          </div>
-          <span className="text-[11px] uppercase font-bold tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
-            Statutory Transparency
-          </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold mt-3 tracking-tight">
-            National Institutional Ranking Framework (NIRF)
-          </h1>
-          <p className="text-sm text-muted-foreground max-w-2xl mx-auto mt-2 leading-relaxed">
-            Consolidated institutional submission portfolios, data parameters, and accountability records reported to the Ministry of Education.
-          </p>
-        </div>
-
-        <section className="py-12 px-4 md:px-8 max-w-5xl mx-auto grid gap-8 md:grid-cols-3">
-          <div className="md:col-span-2 space-y-6">
-            <div className="border border-border bg-card p-6 rounded-2xl shadow-sm space-y-4">
-              <h2 className="text-lg font-bold text-primary flex items-center gap-2">
-                <Database className="size-5 text-primary" /> Verified Submission Dossiers
-              </h2>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Click on the validated listings below to preview or download official reports mapping our financial data tables, academic matrices, and institutional progress:
-              </p>
-
-              <div className="space-y-3 pt-2">
-                <div className="flex items-center justify-between p-3.5 bg-muted/40 rounded-xl border border-border/60 hover:bg-muted/80 transition-all group">
-                  <div className="flex items-center gap-3">
-                    <div className="size-9 bg-emerald-500/10 text-emerald-600 rounded-xl flex items-center justify-center font-bold text-[10px]">XLS</div>
-                    <div>
-                      <span className="font-bold text-xs block text-foreground group-hover:text-primary transition-colors">NIRF Details Spreadsheet</span>
-                      <span className="text-[10px] text-muted-foreground block">Raw operational, structural, and infrastructural data matrix.</span>
-                    </div>
-                  </div>
-                  <a href="/assets/docs/naac/nirf_details.xls" download className="p-2 bg-background border rounded-lg text-muted-foreground hover:text-foreground transition-colors">
-                    <Download className="size-4" />
-                  </a>
-                </div>
-
-                <div className="flex items-center justify-between p-3.5 bg-muted/40 rounded-xl border border-border/60 hover:bg-muted/80 transition-all group">
-                  <div className="flex items-center gap-3">
-                    <div className="size-9 bg-red-500/10 text-red-600 rounded-xl flex items-center justify-center"><FileText className="size-4" /></div>
-                    <div>
-                      <span className="font-bold text-xs block text-foreground group-hover:text-primary transition-colors">NIRF 2022 PDF Details</span>
-                      <span className="text-[10px] text-muted-foreground block">Validated discipline parameters and verified faculty details report.</span>
-                    </div>
-                  </div>
-                  <a href="/assets/docs/naac/nirf_2022_details.pdf" target="_blank" rel="noopener noreferrer" className="p-2 bg-background border rounded-lg text-muted-foreground hover:text-foreground transition-colors">
-                    <ExternalLink className="size-4" />
-                  </a>
-                </div>
-
-                <div className="flex items-center justify-between p-3.5 bg-muted/40 rounded-xl border border-border/60 hover:bg-muted/80 transition-all group">
-                  <div className="flex items-center gap-3">
-                    <div className="size-9 bg-red-500/10 text-red-600 rounded-xl flex items-center justify-center"><FileText className="size-4" /></div>
-                    <div>
-                      <span className="font-bold text-xs block text-foreground group-hover:text-primary transition-colors">NIRF 2022 Overall Detail Metrics</span>
-                      <span className="text-[10px] text-muted-foreground block">Comprehensive institutional summary data and ranking profiles.</span>
-                    </div>
-                  </div>
-                  <a href="/assets/docs/naac/nirf_2022_overall_detail.pdf" target="_blank" rel="noopener noreferrer" className="p-2 bg-background border rounded-lg text-muted-foreground hover:text-foreground transition-colors">
-                    <ExternalLink className="size-4" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            <div className="border border-border bg-card p-5 rounded-2xl shadow-sm space-y-4">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-primary/60 block">Nodal Desk Validation</span>
-              <p className="text-[11px] text-muted-foreground leading-relaxed border-t pt-3">
-                All uploaded datasets reflect official submissions verified by the institutional nodal desk before portal locking.
-              </p>
-              <div className="bg-emerald-500/5 text-emerald-600 border border-emerald-500/20 p-3 rounded-xl text-[10px] font-medium flex items-center gap-2">
-                <ShieldCheck className="size-4 text-emerald-500" /> Ministry Audited Profile
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-    );
-  }
-
-  // -------------------------------------------------------------
-  // CASE 2: FILES REQUIRED FOR SSR
-  // -------------------------------------------------------------
-  if (normalizedId === "ssr-files") {
-    return (
-      <div className="min-h-screen bg-background text-foreground pb-16">
-        <div className="bg-gradient-to-b from-primary/10 to-transparent py-12 px-4 border-b border-border/40 text-center relative">
-          <div className="max-w-5xl mx-auto px-4 mb-4 text-left">
-            <Link to="/compliance/nirf" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors">
-              <ArrowLeft className="size-3.5" /> Institutional Disclosures
-            </Link>
-          </div>
-          <span className="text-[11px] uppercase font-bold tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
-            Self-Study Report Compilation
-          </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold mt-3 tracking-tight">Files Required for SSR</h1>
-          <p className="text-sm text-muted-foreground max-w-2xl mx-auto mt-2 leading-relaxed">
-            Quick-access indices for mandatory qualitative metrics, key indicators, and institutional evaluation profiles.
-          </p>
-        </div>
-
-        <section className="py-12 px-4 md:px-8 max-w-5xl mx-auto grid gap-8 md:grid-cols-3">
-          {/* Grid Layout containing the Metrics Split */}
-          <div className="md:col-span-2 space-y-8">
-            
-            {/* Part A: Criterion Key Metrics Index */}
-            <div className="border border-border bg-card p-6 rounded-2xl shadow-sm space-y-4">
-              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-                <Layers className="size-4.5 text-primary" /> Key Criterion Metrics (.pdf)
-              </h2>
-              <div className="grid gap-2.5 sm:grid-cols-2 pt-1">
-                {ssrCriteriaFiles.map((item) => (
-                  <div key={item.metric} className="flex items-center justify-between p-3 bg-muted/30 hover:bg-muted/60 transition-colors border rounded-xl group">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="px-2 py-1 bg-primary/10 text-primary rounded-md font-mono text-[10px] font-bold">
-                        {item.metric}
-                      </div>
-                      <span className="font-semibold text-xs text-foreground truncate block">
-                        Metric {item.metric}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1 shrink-0">
-                      <a 
-                        href={`/assets/docs/naac/${item.file}`} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="p-1.5 bg-background border hover:text-primary transition-colors rounded-md"
-                        title="View PDF"
-                      >
-                        <ExternalLink className="size-3.5" />
-                      </a>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Part B: Institutional Extended Descriptors */}
-            <div className="border border-border bg-card p-6 rounded-2xl shadow-sm space-y-4">
-              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-                <FileText className="size-4.5 text-primary" /> Consolidated Narrative Portfolios (.pdf)
-              </h2>
-              <div className="space-y-3">
-                {ssrNarrativeFiles.map((item, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-3.5 bg-muted/40 border rounded-xl hover:bg-muted/70 transition-all group">
-                    <div className="space-y-0.5 pr-4">
-                      <h4 className="font-bold text-xs text-foreground group-hover:text-primary transition-colors">
-                        {item.title}
-                      </h4>
-                      <p className="text-[10px] text-muted-foreground leading-relaxed line-clamp-1">
-                        {item.desc}
-                      </p>
-                    </div>
-                    <a 
-                      href={`/assets/docs/naac/${item.file}`} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="p-2 bg-background border rounded-lg text-muted-foreground hover:text-foreground transition-colors shrink-0"
-                    >
-                      <ExternalLink className="size-4" />
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-          </div>
-
-          {/* Right Sidebar validation info */}
-          <div className="space-y-6">
-            <div className="border border-border bg-card p-5 rounded-2xl shadow-sm space-y-4">
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-primary/60 block">IQAC Framework</span>
-                <h3 className="text-xs font-bold text-foreground mt-0.5">SSR Reference Files</h3>
-              </div>
-              <p className="text-[11px] text-muted-foreground leading-relaxed border-t pt-3">
-                These compliance links provide supporting records mapped directly into our comprehensive institutional SSR submission template dashboard.
-              </p>
-              <div className="bg-emerald-500/5 text-emerald-600 border border-emerald-500/20 p-3 rounded-xl text-[10px] font-medium flex items-center gap-2">
-                <ShieldCheck className="size-4 text-emerald-500" /> QA Verified Assets
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-    );
-  }
-
-  // -------------------------------------------------------------
-  // CASE 3: DYNAMIC ASSISTANCE FOR RENDERED STATIC PDF FILES
-  // -------------------------------------------------------------
-  if (staticDoc) {
-    return (
-      <div className="min-h-screen bg-background text-foreground pb-12 flex flex-col items-center justify-center p-4">
-        <div className="max-w-xl w-full border border-border bg-card p-8 rounded-2xl shadow-sm text-center space-y-6">
-          <div className="size-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mx-auto">
-            <FileText className="size-7" />
-          </div>
-          
-          <div className="space-y-2">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-primary/70 block">Institutional Disclosure Document</span>
-            <h1 className="text-2xl font-extrabold tracking-tight text-foreground">{staticDoc.title}</h1>
-            <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">{staticDoc.desc}</p>
-          </div>
-
-          <div className="bg-muted/40 border p-4 rounded-xl flex items-center justify-between text-left gap-4">
-            <div className="truncate">
-              <span className="text-[9px] text-muted-foreground block uppercase font-bold">Resource System Path</span>
-              <span className="text-xs font-mono text-foreground/80 truncate block">/assets/docs/naac/{staticDoc.file}</span>
-            </div>
-            <div className="bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 px-2 py-0.5 rounded text-[10px] font-medium shrink-0">
-              Verified Source
-            </div>
-          </div>
-
-          <div className="grid gap-2 sm:grid-cols-2 pt-2">
-            <a 
-              href={`/assets/docs/naac/${staticDoc.file}`} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="w-full bg-primary text-primary-foreground font-bold text-xs py-3 rounded-xl hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5 shadow-sm"
-            >
-              <ExternalLink className="size-3.5" /> View in New Tab
-            </a>
-            <a 
-              href={`/assets/docs/naac/${staticDoc.file}`} 
-              download
-              className="w-full bg-muted text-foreground border font-bold text-xs py-3 rounded-xl hover:bg-muted/80 transition-colors flex items-center justify-center gap-1.5"
-            >
-              <Download className="size-3.5" /> Download Document
-            </a>
-          </div>
-        </div>
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center p-6 gap-4">
+        <h1 className="text-xl font-bold text-primary">Page Not Found</h1>
+        <p className="text-sm text-muted-foreground">This compliance document doesn't exist.</p>
+        <Link to="/compliance" className="text-sm font-bold text-primary underline">
+          All compliance documents
+        </Link>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center text-center p-6 bg-background">
-      <p className="text-xs text-muted-foreground">Unknown regulatory parameter endpoint node.</p>
-    </div>
+    <>
+      <PageHero eyebrow="IQAC · Compliance" title={meta.title} subtitle={meta.subtitle} />
+
+      <Section>
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground mb-6 md:mb-8"
+        >
+          <Link
+            to="/iqac"
+            className="font-semibold text-primary hover:text-gold-deep transition-colors"
+          >
+            IQAC
+          </Link>
+          <ChevronRight className="size-3.5" />
+          <Link
+            to="/compliance"
+            className="font-semibold text-primary hover:text-gold-deep transition-colors"
+          >
+            Compliance
+          </Link>
+          <ChevronRight className="size-3.5" />
+          <span className="text-foreground/70 line-clamp-1">{meta.title}</span>
+        </nav>
+
+        <div className="grid lg:grid-cols-3 gap-8 items-start">
+          <div className="lg:col-span-2 min-w-0 space-y-8">
+            {normalizedId === "nirf" && (
+              <DocList title="Submission documents">
+                {NIRF_FILES.map((f) => (
+                  <DocRow key={f.file} {...f} />
+                ))}
+              </DocList>
+            )}
+
+            {normalizedId === "ssr-files" && (
+              <>
+                <DocList title="Key criterion metrics">
+                  {ssrCriteriaFiles.map((f) => (
+                    <DocRow
+                      key={f.file}
+                      title={`Metric ${f.metric}`}
+                      desc={f.title}
+                      file={f.file}
+                    />
+                  ))}
+                </DocList>
+                <DocList title="Narrative documents">
+                  {ssrNarrativeFiles.map((f) => (
+                    <DocRow key={f.file} {...f} />
+                  ))}
+                </DocList>
+              </>
+            )}
+
+            {staticDoc && (
+              <DocList title="Document">
+                <DocRow title={staticDoc.title} desc={staticDoc.desc} file={staticDoc.file} />
+              </DocList>
+            )}
+          </div>
+
+          <aside className="rounded-2xl border border-border bg-card overflow-hidden lg:sticky lg:top-32">
+            <h2 className="px-5 py-4 border-b border-border bg-muted/30 text-xs font-bold uppercase tracking-[0.16em] text-gold-deep">
+              Compliance
+            </h2>
+            <ul className="p-2">
+              {docs.map((d) => {
+                const active = d.to === `/compliance/${normalizedId}`;
+                return (
+                  <li key={d.to}>
+                    <Link
+                      to={d.to}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm transition-colors ${
+                        active
+                          ? "bg-primary text-primary-foreground font-semibold"
+                          : "text-foreground/80 hover:bg-secondary hover:text-primary"
+                      }`}
+                    >
+                      <span className="line-clamp-1">{d.label}</span>
+                      <ChevronRight
+                        className={`size-3.5 shrink-0 ${active ? "text-gold" : "text-muted-foreground"}`}
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </aside>
+        </div>
+      </Section>
+    </>
   );
 }

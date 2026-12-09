@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getAllDynamicSections, saveDynamicSection, deleteDynamicSection } from "@/lib/content-fns";
@@ -22,7 +22,12 @@ const GROUPS = [
   { value: "iqac", label: "IQAC" },
   { value: "nirf", label: "NIRF" },
   { value: "aqar", label: "AQAR" },
+  { value: "icc", label: "ICC" },
+  { value: "sgrc", label: "SGRC" },
 ];
+
+/** ICC and SGRC also have a main page (members, about, contact) edited in Committees. */
+const COMMITTEE_GROUPS = new Set(["icc", "sgrc"]);
 
 const EMPTY: Omit<DynamicSection, "id"> = {
   group: "iqac", slug: "", title: "", subtitle: "", content: "", pdfUrl: "", pdfs: [], order: 0, active: true,
@@ -329,10 +334,23 @@ function GroupTab({ group }: { group: string }) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-muted-foreground">
-          Menu items for <strong>{groupLabel}</strong> — each becomes a page at{" "}
-          <code className="text-xs bg-secondary px-1.5 py-0.5 rounded">/{group}/slug</code>
-        </p>
+        <div className="text-sm text-muted-foreground space-y-1">
+          <p>
+            Menu items for <strong>{groupLabel}</strong> — each becomes a page at{" "}
+            <code className="text-xs bg-secondary px-1.5 py-0.5 rounded">/{group}/slug</code>
+          </p>
+          {COMMITTEE_GROUPS.has(group) && (
+            <p className="text-xs">
+              They appear in the {groupLabel} menu below its main page{" "}
+              <code className="bg-secondary px-1 py-0.5 rounded">/{group}</code>, whose members, about text and contact are
+              edited in{" "}
+              <Link to="/admin/committees" className="font-semibold text-primary hover:underline">
+                Committees
+              </Link>
+              .
+            </p>
+          )}
+        </div>
         {!adding && (
           <Button size="sm" onClick={() => setAdding(true)}>
             <Plus className="size-4 mr-1" /> Add Menu Item
@@ -407,7 +425,7 @@ function AdminDynamicSectionsPage() {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">IQAC / NIRF / AQAR Pages</h1>
+        <h1 className="text-2xl font-bold">IQAC / NIRF / AQAR / ICC / SGRC Pages</h1>
         <p className="text-muted-foreground text-sm">Manage menu items, page content and PDF documents for each section.</p>
       </div>
       <Tabs defaultValue="iqac">

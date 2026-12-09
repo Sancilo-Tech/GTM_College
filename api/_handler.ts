@@ -622,6 +622,65 @@ export async function handleApiRequest(ctx: ApiContext): Promise<ApiResult> {
     }
 
     // ── Testimonials ─────────────────────────────────────────────────────────────
+    // ── Alumni self-registration ─────────────────────────────────────────────
+    if (route === "alumni-registration/submit") {
+      const b = (ctx.body ?? {}) as Record<string, unknown>;
+      const str = (k: string, max = 200) => String(b[k] ?? "").trim().slice(0, max);
+      // Bots fill every field, including the hidden one; humans never see it.
+      if (str("website")) return json({ ok: true });
+      const data = {
+        name: str("name", 120),
+        gender: str("gender", 20),
+        email: str("email", 160).toLowerCase(),
+        phone: str("phone", 20),
+        department: str("department", 120),
+        programme: str("programme", 120),
+        level: str("level", 20),
+        joinYear: str("joinYear", 4),
+        passYear: str("passYear", 4),
+        rollNo: str("rollNo", 40),
+        occupation: str("occupation", 60),
+        organisation: str("organisation", 160),
+        designation: str("designation", 120),
+        city: str("city", 120),
+        address: str("address", 400),
+        linkedin: str("linkedin", 200),
+        message: str("message", 1000),
+        contribute: Array.isArray(b.contribute) ? b.contribute.map((x) => String(x).slice(0, 60)).slice(0, 8) : [],
+      };
+      const required: (keyof typeof data)[] = ["name", "email", "phone", "department", "programme", "passYear", "occupation", "city"];
+      const missing = required.filter((k) => !data[k]);
+      if (missing.length) return json({ message: `Please fill in: ${missing.join(", ")}.` }, 400);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return json({ message: "Please enter a valid e-mail address." }, 400);
+      if (!/^\+?[\d\s-]{10,16}$/.test(data.phone)) return json({ message: "Please enter a valid mobile number." }, 400);
+      const thisYear = new Date().getFullYear();
+      const pass = Number(data.passYear);
+      if (!/^\d{4}$/.test(data.passYear) || pass < 1964 || pass > thisYear + 1) {
+        return json({ message: `Year of passing must be between 1964 and ${thisYear + 1}.` }, 400);
+      }
+      if (data.joinYear && (!/^\d{4}$/.test(data.joinYear) || Number(data.joinYear) > pass)) {
+        return json({ message: "Year of joining must be a year before the year of passing." }, 400);
+      }
+      const existing = await prisma.alumniRegistration.findFirst({ where: { email: data.email, passYear: data.passYear } });
+      if (existing) return json({ message: "You have already registered with this e-mail for this batch. Thank you!" }, 409);
+      await prisma.alumniRegistration.create({ data });
+      return json({ ok: true });
+    }
+    if (route === "alumni-registration/list") {
+      await requireAdmin(ctx);
+      return json(await prisma.alumniRegistration.findMany({ orderBy: { submittedAt: "desc" } }));
+    }
+    if (route === "alumni-registration/verify") {
+      await requireAdmin(ctx);
+      const { id, verified } = ctx.body as { id: string; verified: boolean };
+      return json(await prisma.alumniRegistration.update({ where: { id }, data: { verified: Boolean(verified) } }));
+    }
+    if (route === "alumni-registration/delete") {
+      await requireAdmin(ctx);
+      await prisma.alumniRegistration.delete({ where: { id: (ctx.body as { id: string }).id } });
+      return json({ ok: true });
+    }
+
     if (route === "testimonials") {
       const all = ctx.query.all === "1";
       return json(await prisma.testimonial.findMany({ where: all ? undefined : { active: true }, orderBy: { order: "asc" } }));
@@ -679,12 +738,16 @@ export async function handleApiRequest(ctx: ApiContext): Promise<ApiResult> {
     if (route === "sitemap.xml") {
       const base = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "";
       const departments = await prisma.department.findMany({ where: { active: true }, select: { slug: true } });
+      const sectionPages = await prisma.dynamicSection.findMany({ where: { active: true }, select: { group: true, slug: true } });
       const paths = [
         "/", "/about", "/timeline", "/principal-message", "/vision-mission", "/calender",
         "/courses/ug", "/courses/pg", "/courses/research", "/courses/e-materials",
         "/departments", ...departments.map((d) => `/departments/${d.slug}`),
         "/faculty", "/library", "/admission", "/placement", "/infrastructure",
-        "/hostel", "/transport", "/gallery", "/news", "/events", "/alumni", "/contact",
+        "/hostel", "/gallery", "/news", "/events", "/alumni", "/alumni/register", "/contact",
+        "/governing-council", "/office", "/rules", "/scholarships", "/icc", "/sgrc",
+        ...sectionPages.map((s) => `/${s.group}/${s.slug}`),
+        "/iqac", "/aqar", "/compliance", "/reports",
       ];
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths
         .map((p) => `  <url><loc>${base}${p}</loc><changefreq>weekly</changefreq></url>`)
