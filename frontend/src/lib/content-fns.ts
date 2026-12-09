@@ -107,14 +107,33 @@ export async function uploadImage(file: File, folder = "gtmc"): Promise<string> 
 }
 
 // ── Faculty ───────────────────────────────────────────────────────────────────
+export type FacultyEducation = { degree: string; institution: string; year: string };
+/** An admin-defined bio-data section, e.g. "Seminars Attended" or "Books Published". */
+export type FacultySection = { title: string; items: string[] };
 export type FacultyMember = {
   id: string;
   name: string;
   role: string;
   dept: string;
   qual: string;
+  /** Specialization / area of focus. */
   focus: string;
   image: string | null;
+  // ── Bio-data (all optional; shown on /faculty/<slug> when filled) ──
+  email?: string;
+  phone?: string;
+  shift?: string;
+  joined?: string;
+  experience?: string;
+  bio?: string;
+  education?: FacultyEducation[];
+  publications?: string[];
+  research?: string[];
+  awards?: string[];
+  memberships?: string[];
+  sections?: FacultySection[];
+  /** Uploaded bio-data / CV PDF. */
+  biodataPdf?: string;
 };
 export const getFaculty = () => api<FacultyMember[]>("/api/faculty");
 export const saveFaculty = ({ data }: { data: FacultyMember[] }) =>
@@ -243,3 +262,29 @@ export const deleteDepartment = ({ data }: { data: { id: string } }) =>
   api<{ ok: boolean }>("/api/departments/delete", data);
 export const reorderDepartments = ({ data }: { data: { ids: string[] } }) =>
   api<{ ok: boolean }>("/api/departments/reorder", data);
+
+// ── Alumni self-registration ─────────────────────────────────────────────────
+export type AlumniRegistrationInput = {
+  name: string;
+  gender: string;
+  email: string;
+  phone: string;
+  department: string;
+  programme: string;
+  level: string;
+  joinYear: string;
+  passYear: string;
+  rollNo: string;
+  occupation: string;
+  organisation: string;
+  designation: string;
+  city: string;
+  address: string;
+  linkedin: string;
+  contribute: string[];
+  message: string;
+  /** Honeypot — always left blank by people. */
+  website?: string;
+};
+export const submitAlumniRegistration = (data: AlumniRegistrationInput) =>
+  api<{ ok: boolean }>("/api/alumni-registration/submit", data);

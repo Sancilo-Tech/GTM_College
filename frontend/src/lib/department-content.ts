@@ -14,6 +14,10 @@ export type DeptStaff = {
   designation: string;
   shift: string;
   email?: string;
+  /** Bio-data / resume PDF, uploaded in Admin → Departments → Staff details. */
+  biodata?: string;
+  /** Id of the member in Admin → Faculty whose profile page this row links to. */
+  profileId?: string;
 };
 
 export type DeptSupervisor = {
@@ -33,8 +37,23 @@ export type DeptSupervisor = {
  */
 export type DeptBlock =
   | { kind: "text"; heading: string; icon?: string; quote?: string; body: string; half?: boolean }
-  | { kind: "list"; heading: string; icon?: string; intro?: string; items: string[]; half?: boolean; twoCol?: boolean }
-  | { kind: "cards"; heading: string; icon?: string; intro?: string; items: { title: string; text: string }[]; half?: boolean };
+  | {
+      kind: "list";
+      heading: string;
+      icon?: string;
+      intro?: string;
+      items: string[];
+      half?: boolean;
+      twoCol?: boolean;
+    }
+  | {
+      kind: "cards";
+      heading: string;
+      icon?: string;
+      intro?: string;
+      items: { title: string; text: string }[];
+      half?: boolean;
+    };
 
 export type DepartmentContent = {
   slug: string;
@@ -58,224 +77,1153 @@ export type DepartmentContent = {
 // ── Staff registries (verbatim from the original department pages) ────────────
 
 const tamilFaculty: DeptStaff[] = [
-  { sno: 1, name: "Dr. G. RUDRAMOORTHY", qualification: "M.A., M.Phil., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 2, name: "Mrs. T. SANGEETHA", qualification: "M.A., B.Ed., (SET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 3, name: "Dr. K.THANGADURAI", qualification: "M.A., M.Phil., Ph.D., (NET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 4, name: "Mrs. M.VIDYAMATHI", qualification: "M.A., M.Phil. ,B.Ed., (NET & SET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 5, name: "Dr. G. ESWARI", qualification: "M.A., M.Phil., B.Ed., Ph.D.,(NET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 6, name: "Mrs. S.THAHIRA BEGUM", qualification: "M.A., M.Phil.", designation: "GUEST LECTURER (URDU)", shift: "Shift I" },
-  { sno: 7, name: "Dr. S.THAMIZHARASI", qualification: "M.A., M.Phil., Ph.D.,(NET)", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 8, name: "Dr. P.SAMPATHKUMAR", qualification: "M.A., M.Phil., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 9, name: "Dr. G.SURESH", qualification: "M.A., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift II" },
+  {
+    sno: 1,
+    name: "Dr. G. RUDRAMOORTHY",
+    qualification: "M.A., M.Phil., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 2,
+    name: "Mrs. T. SANGEETHA",
+    qualification: "M.A., B.Ed., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 3,
+    name: "Dr. K.THANGADURAI",
+    qualification: "M.A., M.Phil., Ph.D., (NET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "Mrs. M.VIDYAMATHI",
+    qualification: "M.A., M.Phil. ,B.Ed., (NET & SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 5,
+    name: "Dr. G. ESWARI",
+    qualification: "M.A., M.Phil., B.Ed., Ph.D.,(NET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 6,
+    name: "Mrs. S.THAHIRA BEGUM",
+    qualification: "M.A., M.Phil.",
+    designation: "GUEST LECTURER (URDU)",
+    shift: "Shift I",
+  },
+  {
+    sno: 7,
+    name: "Dr. S.THAMIZHARASI",
+    qualification: "M.A., M.Phil., Ph.D.,(NET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 8,
+    name: "Dr. P.SAMPATHKUMAR",
+    qualification: "M.A., M.Phil., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 9,
+    name: "Dr. G.SURESH",
+    qualification: "M.A., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
 ];
 
 const englishFaculty: DeptStaff[] = [
-  { sno: 1, name: "Dr. P.VASUKI", qualification: "M.A., M.Phil., B.Ed., PGDTE., Ph.D.", designation: "HEAD & ASSOCIATE PROFESSOR", shift: "Shift I" },
-  { sno: 2, name: "Prof. M.GOMATHI (Deputation)", qualification: "M.A., M. Phil., M.Ed.", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 3, name: "Prof. S.BHARATHI", qualification: "M.A., M. Phil., B.Ed.", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 4, name: "Prof. A.RAMESH", qualification: "M.A., M. Phil.", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 5, name: "Mrs. C.SIVASANKARI", qualification: "M.A., M.Ed., M.Phil.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 6, name: "Mrs. C.SARASWATHI", qualification: "M.A.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 7, name: "Mr. K.VASUDEVAN", qualification: "M.A., M.Com., M.Phil., B.Ed., BCIS., PGDCA", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 8, name: "Mr. B. JAYARAJAN", qualification: "M.A., M. Phil., (SET)", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 9, name: "Mr. M.KUMARESN", qualification: "M.A., M. Phil., B.Ed.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 10, name: "Mr. S.SANTHOSH KUMAR", qualification: "M.A.,M. Phil., B.Ed.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 11, name: "Dr. I.ILAIYA KUMAR", qualification: "M.A., M. Phil., Ph.D.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 12, name: "Dr. E.DHARNISH PRAVEEN RAJ", qualification: "M.A., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 13, name: "Dr. R.RAMANAN", qualification: "M.A., Ph.D., (SET)", designation: "GUEST LECTURER", shift: "Shift I" },
+  {
+    sno: 1,
+    name: "Dr. P.VASUKI",
+    qualification: "M.A., M.Phil., B.Ed., PGDTE., Ph.D.",
+    designation: "HEAD & ASSOCIATE PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 2,
+    name: "Prof. M.GOMATHI (Deputation)",
+    qualification: "M.A., M. Phil., M.Ed.",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 3,
+    name: "Prof. S.BHARATHI",
+    qualification: "M.A., M. Phil., B.Ed.",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "Prof. A.RAMESH",
+    qualification: "M.A., M. Phil.",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 5,
+    name: "Mrs. C.SIVASANKARI",
+    qualification: "M.A., M.Ed., M.Phil.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 6,
+    name: "Mrs. C.SARASWATHI",
+    qualification: "M.A.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 7,
+    name: "Mr. K.VASUDEVAN",
+    qualification: "M.A., M.Com., M.Phil., B.Ed., BCIS., PGDCA",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 8,
+    name: "Mr. B. JAYARAJAN",
+    qualification: "M.A., M. Phil., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 9,
+    name: "Mr. M.KUMARESN",
+    qualification: "M.A., M. Phil., B.Ed.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 10,
+    name: "Mr. S.SANTHOSH KUMAR",
+    qualification: "M.A.,M. Phil., B.Ed.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 11,
+    name: "Dr. I.ILAIYA KUMAR",
+    qualification: "M.A., M. Phil., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 12,
+    name: "Dr. E.DHARNISH PRAVEEN RAJ",
+    qualification: "M.A., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 13,
+    name: "Dr. R.RAMANAN",
+    qualification: "M.A., Ph.D., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
 ];
 
 const englishSupervisors: DeptSupervisor[] = [
-  { sno: 1, name: "Dr. P.VASUKI", qualification: "M.A., M.Phil., B.Ed., PGDTE., Ph.D.", designation: "HEAD & ASSOCIATE PROFESSOR", mphil: "Yes", phd: "Yes" },
-  { sno: 2, name: "Prof. M.GOMATHI (Deputation)", qualification: "M.A., M. Phil., M.Ed.", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "--" },
-  { sno: 3, name: "Prof. S.BHARATHI", qualification: "M.A., M. Phil., B.Ed.", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "--" },
+  {
+    sno: 1,
+    name: "Dr. P.VASUKI",
+    qualification: "M.A., M.Phil., B.Ed., PGDTE., Ph.D.",
+    designation: "HEAD & ASSOCIATE PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
+  {
+    sno: 2,
+    name: "Prof. M.GOMATHI (Deputation)",
+    qualification: "M.A., M. Phil., M.Ed.",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "--",
+  },
+  {
+    sno: 3,
+    name: "Prof. S.BHARATHI",
+    qualification: "M.A., M. Phil., B.Ed.",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "--",
+  },
 ];
 
 const economicsFaculty: DeptStaff[] = [
-  { sno: 1, name: "Prof. A.S.KARPAGAM", qualification: "M.A., M.Phil., B.Ed.,(ECO)., (SET), M.A., M.Phil.(HIS)", designation: "HEAD & ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 2, name: "Mrs. D.VARALAKSHMI", qualification: "M.A., M.Phil., B.Ed., (SET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 3, name: "Mrs. G.USHA", qualification: "M.A., M.Phil.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 4, name: "Mr. S.PERUMAL", qualification: "M.A., M.Phil., B.Ed., (SET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 5, name: "Mr. P.SENTHILKUMARAN", qualification: "M.A., M.Phil., Ph.D., (SLET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 6, name: "Dr. S. KRISHNAN", qualification: "M.A., M.Phil. Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 7, name: "Dr. M. AMARAJOTHI", qualification: "M.A., M.Phil. Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 8, name: "Mis. M.KALAIVANI", qualification: "M.A., M.Phil., (SET)", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 9, name: "Mr. R.VIJAYAKUMAR", qualification: "M.A., M.Phil., B.Ed.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 10, name: "Mr. K.EAZHUMALAI", qualification: "M.A., M.Phil.", designation: "GUEST LECTURER", shift: "Shift II" },
+  {
+    sno: 1,
+    name: "Prof. A.S.KARPAGAM",
+    qualification: "M.A., M.Phil., B.Ed.,(ECO)., (SET), M.A., M.Phil.(HIS)",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 2,
+    name: "Mrs. D.VARALAKSHMI",
+    qualification: "M.A., M.Phil., B.Ed., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 3,
+    name: "Mrs. G.USHA",
+    qualification: "M.A., M.Phil.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "Mr. S.PERUMAL",
+    qualification: "M.A., M.Phil., B.Ed., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 5,
+    name: "Mr. P.SENTHILKUMARAN",
+    qualification: "M.A., M.Phil., Ph.D., (SLET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 6,
+    name: "Dr. S. KRISHNAN",
+    qualification: "M.A., M.Phil. Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 7,
+    name: "Dr. M. AMARAJOTHI",
+    qualification: "M.A., M.Phil. Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 8,
+    name: "Mis. M.KALAIVANI",
+    qualification: "M.A., M.Phil., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 9,
+    name: "Mr. R.VIJAYAKUMAR",
+    qualification: "M.A., M.Phil., B.Ed.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 10,
+    name: "Mr. K.EAZHUMALAI",
+    qualification: "M.A., M.Phil.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
 ];
 
 const historyFaculty: DeptStaff[] = [
-  { sno: 1, name: "DR. K. VIJAYARANGAM", qualification: "M.A., M.Phil., B.Ed., Ph.D.", designation: "HEAD & ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 2, name: "DR. S. NEHRU", qualification: "M.A., M. Phil., Ph.D.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 3, name: "DR. K. VELMANGAI", qualification: "M.A., M. Phil., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 4, name: "DR. K. UDAYASANKAR", qualification: "M.A., M. Phil., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 5, name: "MR. R. SELVAKUMAR", qualification: "M.A., M. Phil., (SET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 6, name: "DR. J. SAMPATH", qualification: "M.A., M. Phil., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 7, name: "DR. K. KANNADASAN", qualification: "M.A., M. Phil., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 8, name: "DR. D. ASHOKAN", qualification: "M.A., M. Phil., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 9, name: "DR. S. JAYAVELU", qualification: "M.A., M. Phil., B.Ed., Ph.D., (SET)", designation: "GUEST LECTURER", shift: "Shift I" },
+  {
+    sno: 1,
+    name: "DR. K. VIJAYARANGAM",
+    qualification: "M.A., M.Phil., B.Ed., Ph.D.",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 2,
+    name: "DR. S. NEHRU",
+    qualification: "M.A., M. Phil., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 3,
+    name: "DR. K. VELMANGAI",
+    qualification: "M.A., M. Phil., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "DR. K. UDAYASANKAR",
+    qualification: "M.A., M. Phil., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 5,
+    name: "MR. R. SELVAKUMAR",
+    qualification: "M.A., M. Phil., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 6,
+    name: "DR. J. SAMPATH",
+    qualification: "M.A., M. Phil., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 7,
+    name: "DR. K. KANNADASAN",
+    qualification: "M.A., M. Phil., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 8,
+    name: "DR. D. ASHOKAN",
+    qualification: "M.A., M. Phil., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 9,
+    name: "DR. S. JAYAVELU",
+    qualification: "M.A., M. Phil., B.Ed., Ph.D., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
 ];
 
 const commerceFaculty: DeptStaff[] = [
-  { sno: 1, name: "Dr. S. SAGAYARAJ", qualification: "M.Com., M.Phil., Ph.D., (SET)", designation: "HEAD & ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 2, name: "Dr. B. KARTHIKEYAN", qualification: "M.Com., M.Phil., Ph.D.,", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 3, name: "Ms. G. JEEVA", qualification: "M.Com., M.Phil., B.Ed., DCA.,", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 4, name: "Mr. G. YUVARAJA", qualification: "M.Com., M.Ed., M.Phil.,", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 5, name: "Ms. M. JANANI", qualification: "M.Com., MBA., M.Phil.,(SET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 6, name: "Mr .S. SARAVANAN", qualification: "M.Com., M.Phil., PGDCA,", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 7, name: "Mr. J. MURUGAN", qualification: "M.Com., M.Phil.,", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 8, name: "Mr. S. SRINIVASAN", qualification: "M.Com., M.Phil., M.Ed.,", designation: "GUEST LECTURER", shift: "Shift II" },
+  {
+    sno: 1,
+    name: "Dr. S. SAGAYARAJ",
+    qualification: "M.Com., M.Phil., Ph.D., (SET)",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 2,
+    name: "Dr. B. KARTHIKEYAN",
+    qualification: "M.Com., M.Phil., Ph.D.,",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 3,
+    name: "Ms. G. JEEVA",
+    qualification: "M.Com., M.Phil., B.Ed., DCA.,",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "Mr. G. YUVARAJA",
+    qualification: "M.Com., M.Ed., M.Phil.,",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 5,
+    name: "Ms. M. JANANI",
+    qualification: "M.Com., MBA., M.Phil.,(SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 6,
+    name: "Mr .S. SARAVANAN",
+    qualification: "M.Com., M.Phil., PGDCA,",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 7,
+    name: "Mr. J. MURUGAN",
+    qualification: "M.Com., M.Phil.,",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 8,
+    name: "Mr. S. SRINIVASAN",
+    qualification: "M.Com., M.Phil., M.Ed.,",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
 ];
 
 const commerceSupervisors: DeptSupervisor[] = [
-  { sno: 1, name: "Dr. B. KARTHIKEYAN", qualification: "M.Com., M.Phil., Ph.D. (Annamalai University)", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
+  {
+    sno: 1,
+    name: "Dr. B. KARTHIKEYAN",
+    qualification: "M.Com., M.Phil., Ph.D. (Annamalai University)",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
 ];
 
 const bbaFaculty: DeptStaff[] = [
-  { sno: 1, name: "Dr. M. G.LOGANATHAN", qualification: "MBA., M.Phil., Ph.D., LLB., M. Sc (Phyc),", designation: "HEAD & ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 2, name: "Dr. M. MURASOLI", qualification: "B. Sc (Agri)., MBA., M.Phil., Ph.D.,", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 3, name: "Dr. G. JOTHI", qualification: "B.E., MBA., M.Phil., Ph.D.,", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 4, name: "Dr. A. JOTHISELVAMUTHUKUMAR", qualification: "B.E., MBA., M.Phil., Ph.D, PGDPR.", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
+  {
+    sno: 1,
+    name: "Dr. M. G.LOGANATHAN",
+    qualification: "MBA., M.Phil., Ph.D., LLB., M. Sc (Phyc),",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 2,
+    name: "Dr. M. MURASOLI",
+    qualification: "B. Sc (Agri)., MBA., M.Phil., Ph.D.,",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 3,
+    name: "Dr. G. JOTHI",
+    qualification: "B.E., MBA., M.Phil., Ph.D.,",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "Dr. A. JOTHISELVAMUTHUKUMAR",
+    qualification: "B.E., MBA., M.Phil., Ph.D, PGDPR.",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
 ];
 
 const bbaSupervisors: DeptSupervisor[] = [
-  { sno: 1, name: "Dr. M. G.LOGANATHAN", qualification: "MBA., M.Phil., Ph.D., LLB., M. Sc (Phyc) [Annamalai University]", designation: "HEAD & ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
-  { sno: 2, name: "Dr. M. MURASOLI", qualification: "B. Sc (Agri)., MBA., M.Phil., Ph.D. [Annamalai University]", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
-  { sno: 3, name: "Dr. G. JOTHI", qualification: "B.E., MBA., M.Phil., Ph.D. [Annamalai University]", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
-  { sno: 4, name: "Dr. A. JOTHISELVAMUTHUKUMAR", qualification: "B.E., MBA., M.Phil., Ph.D, PGDPR. [Annamalai University]", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
+  {
+    sno: 1,
+    name: "Dr. M. G.LOGANATHAN",
+    qualification: "MBA., M.Phil., Ph.D., LLB., M. Sc (Phyc) [Annamalai University]",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
+  {
+    sno: 2,
+    name: "Dr. M. MURASOLI",
+    qualification: "B. Sc (Agri)., MBA., M.Phil., Ph.D. [Annamalai University]",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
+  {
+    sno: 3,
+    name: "Dr. G. JOTHI",
+    qualification: "B.E., MBA., M.Phil., Ph.D. [Annamalai University]",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
+  {
+    sno: 4,
+    name: "Dr. A. JOTHISELVAMUTHUKUMAR",
+    qualification: "B.E., MBA., M.Phil., Ph.D, PGDPR. [Annamalai University]",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
 ];
 
 const mathsFaculty: DeptStaff[] = [
-  { sno: 1, name: "Dr. S. KARUNANITHI", qualification: "M.Sc., M.Phil., B.Ed., Ph.D.", designation: "HEAD & ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 2, name: "Dr. A. SRIDHAR", qualification: "M.Sc., M. Phil., Ph.D., PGDCS,", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 3, name: "Prof. N. GAJALAKSHMI", qualification: "M.Sc., M. Phil., DCE,", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 4, name: "Prof. S. SENTHILKUMAR", qualification: "M.Sc., M. Phil.,", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 5, name: "Prof. L. VIKRAMAN", qualification: "M.Sc., M.Phil.,", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 6, name: "Prof. M. MALARVIZHI", qualification: "M.Sc., M. Phil.,", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 7, name: "Dr. M. SATHIYAMOORTHY", qualification: "M.Sc., M.Tech., Ph.D.", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 8, name: "Dr. P. PUVIARASU", qualification: "M.SC., M. Phil., Ph.D.", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 9, name: "Prof. V. GOPI (Deputation)", qualification: "M.Sc., M.Phil., (SET),", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 10, name: "Mrs. A.HEMALATHA", qualification: "M.Sc., M.Ed., M.Phil.,", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 11, name: "Mrs. D.MEENAKSHI", qualification: "M.Sc., B.Ed., M.Phil.,", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 12, name: "Mr. T.R.THIRUMAVALAVAN", qualification: "M.Sc., B.Ed., M.Phil.,", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 13, name: "Mr. S.SATHISH", qualification: "M.Sc., M.Phil.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 14, name: "Mr. C.SENTHILNATHAN", qualification: "M.Sc., B.Ed., PGDCA., D.T.Ed., M.Phil.,", designation: "GUEST LECTURER", shift: "Shift II" },
+  {
+    sno: 1,
+    name: "Dr. S. KARUNANITHI",
+    qualification: "M.Sc., M.Phil., B.Ed., Ph.D.",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 2,
+    name: "Dr. A. SRIDHAR",
+    qualification: "M.Sc., M. Phil., Ph.D., PGDCS,",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 3,
+    name: "Prof. N. GAJALAKSHMI",
+    qualification: "M.Sc., M. Phil., DCE,",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "Prof. S. SENTHILKUMAR",
+    qualification: "M.Sc., M. Phil.,",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 5,
+    name: "Prof. L. VIKRAMAN",
+    qualification: "M.Sc., M.Phil.,",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 6,
+    name: "Prof. M. MALARVIZHI",
+    qualification: "M.Sc., M. Phil.,",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 7,
+    name: "Dr. M. SATHIYAMOORTHY",
+    qualification: "M.Sc., M.Tech., Ph.D.",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 8,
+    name: "Dr. P. PUVIARASU",
+    qualification: "M.SC., M. Phil., Ph.D.",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 9,
+    name: "Prof. V. GOPI (Deputation)",
+    qualification: "M.Sc., M.Phil., (SET),",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 10,
+    name: "Mrs. A.HEMALATHA",
+    qualification: "M.Sc., M.Ed., M.Phil.,",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 11,
+    name: "Mrs. D.MEENAKSHI",
+    qualification: "M.Sc., B.Ed., M.Phil.,",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 12,
+    name: "Mr. T.R.THIRUMAVALAVAN",
+    qualification: "M.Sc., B.Ed., M.Phil.,",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 13,
+    name: "Mr. S.SATHISH",
+    qualification: "M.Sc., M.Phil.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 14,
+    name: "Mr. C.SENTHILNATHAN",
+    qualification: "M.Sc., B.Ed., PGDCA., D.T.Ed., M.Phil.,",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
 ];
 
 const mathsSupervisors: DeptSupervisor[] = [
-  { sno: 1, name: "Dr. S. KARUNANITHI", qualification: "M.Sc., M.Phil., B.Ed., Ph.D.", designation: "HEAD & ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
-  { sno: 2, name: "Dr. A. SRIDHAR", qualification: "M.Sc., M. Phil., Ph.D., PGDCS", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
-  { sno: 3, name: "Prof. N. GAJALAKSHMI", qualification: "M.Sc., M. Phil., DCE,", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "--" },
-  { sno: 4, name: "Prof. S. SENTHILKUMAR", qualification: "M.Sc., M. Phil.,", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "--" },
-  { sno: 5, name: "Prof. L. VIKRAMAN", qualification: "M.Sc., M.Phil.,", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "--" },
-  { sno: 6, name: "Prof. M. MALARVIZHI", qualification: "M.Sc., M. Phil.,", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "--" },
-  { sno: 7, name: "Dr. M. SATHIYAMOORTHY", qualification: "M.Sc., M.Tech., Ph.D.", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
-  { sno: 8, name: "Dr. P. PUVIARASU", qualification: "M.SC., M. Phil., Ph.D.", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "--" },
+  {
+    sno: 1,
+    name: "Dr. S. KARUNANITHI",
+    qualification: "M.Sc., M.Phil., B.Ed., Ph.D.",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
+  {
+    sno: 2,
+    name: "Dr. A. SRIDHAR",
+    qualification: "M.Sc., M. Phil., Ph.D., PGDCS",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
+  {
+    sno: 3,
+    name: "Prof. N. GAJALAKSHMI",
+    qualification: "M.Sc., M. Phil., DCE,",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "--",
+  },
+  {
+    sno: 4,
+    name: "Prof. S. SENTHILKUMAR",
+    qualification: "M.Sc., M. Phil.,",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "--",
+  },
+  {
+    sno: 5,
+    name: "Prof. L. VIKRAMAN",
+    qualification: "M.Sc., M.Phil.,",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "--",
+  },
+  {
+    sno: 6,
+    name: "Prof. M. MALARVIZHI",
+    qualification: "M.Sc., M. Phil.,",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "--",
+  },
+  {
+    sno: 7,
+    name: "Dr. M. SATHIYAMOORTHY",
+    qualification: "M.Sc., M.Tech., Ph.D.",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
+  {
+    sno: 8,
+    name: "Dr. P. PUVIARASU",
+    qualification: "M.SC., M. Phil., Ph.D.",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "--",
+  },
 ];
 
 const computerAppFaculty: DeptStaff[] = [
-  { sno: 1, name: "Dr. K. ARULANANDAM", qualification: "MCA., M. Phil., Ph.D.", designation: "HEAD & ASSISTANT PROFESSOR", shift: "Shift I", email: "arulanandam@gtmc.edu.in" },
-  { sno: 2, name: "Mr. B. MANIVANNAN", qualification: "MCA., M. Phil., B.Ed., (SET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 3, name: "Mrs. B. REVATHI", qualification: "MCA., M. Phil., B.Ed.,", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 4, name: "Mrs. G. MYTHILI", qualification: "MCA., M. Phil., B.Ed.,", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 5, name: "Mrs. K. LOGANAYAKI", qualification: "MCA., M. Phil.,", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 6, name: "Mrs. K. SATHIS KUMAR", qualification: "MCA., M. Phil.,", designation: "GUEST LECTURER", shift: "Shift I" },
+  {
+    sno: 1,
+    name: "Dr. K. ARULANANDAM",
+    qualification: "MCA., M. Phil., Ph.D.",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    shift: "Shift I",
+    email: "arulanandam@gtmc.edu.in",
+  },
+  {
+    sno: 2,
+    name: "Mr. B. MANIVANNAN",
+    qualification: "MCA., M. Phil., B.Ed., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 3,
+    name: "Mrs. B. REVATHI",
+    qualification: "MCA., M. Phil., B.Ed.,",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "Mrs. G. MYTHILI",
+    qualification: "MCA., M. Phil., B.Ed.,",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 5,
+    name: "Mrs. K. LOGANAYAKI",
+    qualification: "MCA., M. Phil.,",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 6,
+    name: "Mrs. K. SATHIS KUMAR",
+    qualification: "MCA., M. Phil.,",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
 ];
 
 const computerAppSupervisors: DeptSupervisor[] = [
-  { sno: 1, name: "Dr. K. ARULANANDAM", qualification: "MCA., M. Phil., Ph.D.", designation: "HEAD & ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
+  {
+    sno: 1,
+    name: "Dr. K. ARULANANDAM",
+    qualification: "MCA., M. Phil., Ph.D.",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
 ];
 
-
 const computerSciFaculty: DeptStaff[] = [
-  { sno: 1, name: "Dr. K. ARULANANDAM", qualification: "MCA., M. Phil., Ph.D.", designation: "HEAD (i/c) & ASSISTANT PROFESSOR", shift: "Shift I", email: "arulanandam@gtmc.edu.in" },
-  { sno: 2, name: "Dr. N. SURESH", qualification: "MCA, Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 3, name: "Mr. M. SIVABALAN", qualification: "MCA, M.Phil, (SET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 4, name: "Mrs. M. GAJALAKSHMI", qualification: "MCA, M.Phil.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 5, name: "Mr. T. VENKATASUBRAMANIYAN", qualification: "M.Sc, M.Phil.", designation: "GUEST LECTURER", shift: "Shift I" },
+  {
+    sno: 1,
+    name: "Dr. K. ARULANANDAM",
+    qualification: "MCA., M. Phil., Ph.D.",
+    designation: "HEAD (i/c) & ASSISTANT PROFESSOR",
+    shift: "Shift I",
+    email: "arulanandam@gtmc.edu.in",
+  },
+  {
+    sno: 2,
+    name: "Dr. N. SURESH",
+    qualification: "MCA, Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 3,
+    name: "Mr. M. SIVABALAN",
+    qualification: "MCA, M.Phil, (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "Mrs. M. GAJALAKSHMI",
+    qualification: "MCA, M.Phil.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 5,
+    name: "Mr. T. VENKATASUBRAMANIYAN",
+    qualification: "M.Sc, M.Phil.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
 ];
 
 const computerSciSupervisors: DeptSupervisor[] = [
-  { sno: 1, name: "Dr. K. ARULANANDAM", qualification: "MCA., M. Phil., Ph.D.", designation: "HEAD (i/c) & ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
+  {
+    sno: 1,
+    name: "Dr. K. ARULANANDAM",
+    qualification: "MCA., M. Phil., Ph.D.",
+    designation: "HEAD (i/c) & ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
 ];
 
 const physicsFaculty: DeptStaff[] = [
-  { sno: 1, name: "Dr. A. THAMARAI", qualification: "M.Sc., M. Phil., Ph.D.", designation: "HEAD & ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 2, name: "Dr. P.G. ARAVINDAN", qualification: "M.Sc., M. Phil., Ph.D.", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 3, name: "Dr. B. DEVIPRIYA", qualification: "M.Sc., M. Phil., Ph.D.", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 4, name: "Dr. P. RAMESH", qualification: "M.Sc., M. Phil., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 5, name: "Mrs. C.P. DEVIPRIYA", qualification: "M.Sc., M. Phil., B.Ed.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 6, name: "Mr. A. SARAVANAN", qualification: "M.Sc.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 7, name: "Mrs. B. SHANTHALAKSHMI", qualification: "M.Sc., B.Ed.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 8, name: "Mrs. B SUMATHI", qualification: "M.Sc., B.Ed.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 9, name: "Dr. M. RAJA", qualification: "M.Sc., M. Phil., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 10, name: "Mrs. V. UMA", qualification: "M.Sc., M. Phil., B.Ed., SET", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 11, name: "Dr. J. UDAYASEELAN", qualification: "M.Sc., M. Phil., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift II" },
+  {
+    sno: 1,
+    name: "Dr. A. THAMARAI",
+    qualification: "M.Sc., M. Phil., Ph.D.",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 2,
+    name: "Dr. P.G. ARAVINDAN",
+    qualification: "M.Sc., M. Phil., Ph.D.",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 3,
+    name: "Dr. B. DEVIPRIYA",
+    qualification: "M.Sc., M. Phil., Ph.D.",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "Dr. P. RAMESH",
+    qualification: "M.Sc., M. Phil., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 5,
+    name: "Mrs. C.P. DEVIPRIYA",
+    qualification: "M.Sc., M. Phil., B.Ed.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 6,
+    name: "Mr. A. SARAVANAN",
+    qualification: "M.Sc.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 7,
+    name: "Mrs. B. SHANTHALAKSHMI",
+    qualification: "M.Sc., B.Ed.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 8,
+    name: "Mrs. B SUMATHI",
+    qualification: "M.Sc., B.Ed.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 9,
+    name: "Dr. M. RAJA",
+    qualification: "M.Sc., M. Phil., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 10,
+    name: "Mrs. V. UMA",
+    qualification: "M.Sc., M. Phil., B.Ed., SET",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 11,
+    name: "Dr. J. UDAYASEELAN",
+    qualification: "M.Sc., M. Phil., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
 ];
 
 const physicsSupervisors: DeptSupervisor[] = [
-  { sno: 1, name: "Dr. A. THAMARAI", qualification: "M.Sc., M. Phil., Ph.D.", designation: "HEAD & ASSISTANT PROFESSOR", mphil: "Yes", phd: "--" },
-  { sno: 2, name: "Dr. P.G. ARAVINDAN", qualification: "M.Sc., M. Phil., Ph.D.", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
-  { sno: 3, name: "Dr. B. DEVIPRIYA", qualification: "M.Sc., M. Phil., Ph.D.", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "--" },
+  {
+    sno: 1,
+    name: "Dr. A. THAMARAI",
+    qualification: "M.Sc., M. Phil., Ph.D.",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "--",
+  },
+  {
+    sno: 2,
+    name: "Dr. P.G. ARAVINDAN",
+    qualification: "M.Sc., M. Phil., Ph.D.",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
+  {
+    sno: 3,
+    name: "Dr. B. DEVIPRIYA",
+    qualification: "M.Sc., M. Phil., Ph.D.",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "--",
+  },
 ];
 
-
 const chemistryFaculty: DeptStaff[] = [
-  { sno: 1, name: "Dr. P. CHAKKARAVARTHY", qualification: "M.Sc., M.Phil., PGDCS, Ph.D.", designation: "HEAD & ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 2, name: "Dr. D. RAMASAMY", qualification: "M.Sc., Ph.D.", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 3, name: "Dr. G. RAMASAMY", qualification: "M.Sc., M.Phil., Ph.D.", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 4, name: "Mrs. V. SABITHRA", qualification: "M.Sc., M.Phil.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 5, name: "Mr. V. PALANI", qualification: "M.Sc., M.Phil., B.Ed., (SET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 6, name: "Mis. K. SHARMILA", qualification: "M.Sc., M.Phil., B.Ed.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 7, name: "Dr. K. LOGAIYA", qualification: "M.Sc., B.Ed., M.Phil., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 8, name: "Mr. R. MANIMARAN", qualification: "M.Sc., M.Phil., (SET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 9, name: "Dr. J. DEEPA", qualification: "M.Sc., M.Phil., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 10, name: "Dr. N. PRABU", qualification: "M.Sc., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 11, name: "Dr. M. SATHIYA", qualification: "M.Sc., M.Phil., Ph.D., (SET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 12, name: "Dr. K. THIAGARAJAN", qualification: "M.Sc., B.Ed., M.Phil., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 13, name: "Dr. S. JAYAPRAKASH", qualification: "M.Sc., M.Phil., Ph.D., (SET)", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 14, name: "Dr. A. SANGEETHA", qualification: "M.Sc., M.Phil., Ph.D.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 15, name: "Mrs. Y. PARIMALA", qualification: "M.Sc., M.Phil., B.Ed., (SET)", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 16, name: "Mr. S. KUMARAGURU", qualification: "M.Sc., M.Phil., B.Ed.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 17, name: "Mr. M. SURESH", qualification: "M.Sc., M.Phil., B.Ed.", designation: "GUEST LECTURER", shift: "Shift II" },
+  {
+    sno: 1,
+    name: "Dr. P. CHAKKARAVARTHY",
+    qualification: "M.Sc., M.Phil., PGDCS, Ph.D.",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 2,
+    name: "Dr. D. RAMASAMY",
+    qualification: "M.Sc., Ph.D.",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 3,
+    name: "Dr. G. RAMASAMY",
+    qualification: "M.Sc., M.Phil., Ph.D.",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "Mrs. V. SABITHRA",
+    qualification: "M.Sc., M.Phil.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 5,
+    name: "Mr. V. PALANI",
+    qualification: "M.Sc., M.Phil., B.Ed., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 6,
+    name: "Mis. K. SHARMILA",
+    qualification: "M.Sc., M.Phil., B.Ed.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 7,
+    name: "Dr. K. LOGAIYA",
+    qualification: "M.Sc., B.Ed., M.Phil., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 8,
+    name: "Mr. R. MANIMARAN",
+    qualification: "M.Sc., M.Phil., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 9,
+    name: "Dr. J. DEEPA",
+    qualification: "M.Sc., M.Phil., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 10,
+    name: "Dr. N. PRABU",
+    qualification: "M.Sc., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 11,
+    name: "Dr. M. SATHIYA",
+    qualification: "M.Sc., M.Phil., Ph.D., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 12,
+    name: "Dr. K. THIAGARAJAN",
+    qualification: "M.Sc., B.Ed., M.Phil., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 13,
+    name: "Dr. S. JAYAPRAKASH",
+    qualification: "M.Sc., M.Phil., Ph.D., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 14,
+    name: "Dr. A. SANGEETHA",
+    qualification: "M.Sc., M.Phil., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 15,
+    name: "Mrs. Y. PARIMALA",
+    qualification: "M.Sc., M.Phil., B.Ed., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 16,
+    name: "Mr. S. KUMARAGURU",
+    qualification: "M.Sc., M.Phil., B.Ed.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 17,
+    name: "Mr. M. SURESH",
+    qualification: "M.Sc., M.Phil., B.Ed.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
 ];
 
 const chemistrySupervisors: DeptSupervisor[] = [
-  { sno: 1, name: "Dr. P. CHAKKARAVARTHY", qualification: "M.Sc., M.Phil., PGDCS, Ph.D.", designation: "HEAD & ASSISTANT PROFESSOR", mphil: "Yes", phd: "--" },
-  { sno: 2, name: "Dr. D. RAMASAMY", qualification: "M.Sc., Ph.D.", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
-  { sno: 3, name: "Dr. G. RAMASAMY", qualification: "M.Sc., M.Phil., Ph.D. (Approved at Annamalai University)", designation: "ASSISTANT PROFESSOR", mphil: "Yes", phd: "Yes" },
+  {
+    sno: 1,
+    name: "Dr. P. CHAKKARAVARTHY",
+    qualification: "M.Sc., M.Phil., PGDCS, Ph.D.",
+    designation: "HEAD & ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "--",
+  },
+  {
+    sno: 2,
+    name: "Dr. D. RAMASAMY",
+    qualification: "M.Sc., Ph.D.",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
+  {
+    sno: 3,
+    name: "Dr. G. RAMASAMY",
+    qualification: "M.Sc., M.Phil., Ph.D. (Approved at Annamalai University)",
+    designation: "ASSISTANT PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
 ];
-
 
 const botanyFaculty: DeptStaff[] = [
-  { sno: 1, name: "Dr. R. THANGADURAI", qualification: "M.Sc., M.Phil., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 2, name: "Mr. S. SARAVANAN", qualification: "M.Sc., M.Phil., B.Ed., (SET)", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 3, name: "Dr. S. KRISHNAMOORTHY", qualification: "M.Sc., B.Ed., Ph.D., (SET),", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 4, name: "Dr. A. THALAVAIPANDIAN", qualification: "M.Sc., M.Phil., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 5, name: "Dr. K. THIRUGNANAMOORTHY", qualification: "M.Sc., M.Phil., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 6, name: "Dr. M. JAYARAMAN", qualification: "M.Sc., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 7, name: "Dr. S. VADIVEL", qualification: "M.Sc., M.Phil., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 8, name: "Mrs. V. SANGEETHA", qualification: "M.Sc., M.Phil., B.Ed.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 9, name: "Dr. B. KALPANA", qualification: "M.Sc., M.Phil., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 10, name: "Dr. S. SAMUNDEESWARI", qualification: "M.Sc., M.Phil., Ph.D.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 11, name: "Mr. M. MOHANASEENIVASAN", qualification: "M.Sc., M.Phil.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 12, name: "Dr. V. NATARAJAN", qualification: "M.Sc., M.Phil., B.Ed., Ph.D.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 13, name: "Mrs. S. SARASWATHI", qualification: "M.Sc., M.Phil., B.Ed., (SET),", designation: "GUEST LECTURER", shift: "Shift II" },
+  {
+    sno: 1,
+    name: "Dr. R. THANGADURAI",
+    qualification: "M.Sc., M.Phil., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 2,
+    name: "Mr. S. SARAVANAN",
+    qualification: "M.Sc., M.Phil., B.Ed., (SET)",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 3,
+    name: "Dr. S. KRISHNAMOORTHY",
+    qualification: "M.Sc., B.Ed., Ph.D., (SET),",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "Dr. A. THALAVAIPANDIAN",
+    qualification: "M.Sc., M.Phil., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 5,
+    name: "Dr. K. THIRUGNANAMOORTHY",
+    qualification: "M.Sc., M.Phil., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 6,
+    name: "Dr. M. JAYARAMAN",
+    qualification: "M.Sc., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 7,
+    name: "Dr. S. VADIVEL",
+    qualification: "M.Sc., M.Phil., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 8,
+    name: "Mrs. V. SANGEETHA",
+    qualification: "M.Sc., M.Phil., B.Ed.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 9,
+    name: "Dr. B. KALPANA",
+    qualification: "M.Sc., M.Phil., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 10,
+    name: "Dr. S. SAMUNDEESWARI",
+    qualification: "M.Sc., M.Phil., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 11,
+    name: "Mr. M. MOHANASEENIVASAN",
+    qualification: "M.Sc., M.Phil.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 12,
+    name: "Dr. V. NATARAJAN",
+    qualification: "M.Sc., M.Phil., B.Ed., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 13,
+    name: "Mrs. S. SARASWATHI",
+    qualification: "M.Sc., M.Phil., B.Ed., (SET),",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
 ];
 
-
 const zoologyFaculty: DeptStaff[] = [
-  { sno: 1, name: "Dr. V. K. SIVAKUMAR", qualification: "M.Sc., M.Phil., Ph.D.", designation: "ASSISTANT PROFESSOR", shift: "Shift I" },
-  { sno: 2, name: "Dr. S. RAVICHANDRAN", qualification: "M.Sc., M.Phil., Ph.D., B.Ed.", designation: "ASSOCIATE PROFESSOR", shift: "Shift I" },
-  { sno: 3, name: "Dr. B. PALANI", qualification: "M.Sc., M.Tech., Ph.D., TNSET", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 4, name: "Dr. A. SIVARAJ", qualification: "M.Sc., M.Phil., Ph.D., TNSET", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 5, name: "Dr. G. ELANGO", qualification: "M.Sc., M.Phil., Ph.D.", designation: "GUEST LECTURER", shift: "Shift II" },
-  { sno: 6, name: "Dr. K. DHANASEKAR", qualification: "M.Sc., Ph.D., B.Ed., TNSET", designation: "GUEST LECTURER", shift: "Shift I" },
-  { sno: 7, name: "Dr. R. KRISHNAMOORTHI", qualification: "M.Sc., Ph.D.", designation: "GUEST LECTURER", shift: "Shift I" },
+  {
+    sno: 1,
+    name: "Dr. V. K. SIVAKUMAR",
+    qualification: "M.Sc., M.Phil., Ph.D.",
+    designation: "ASSISTANT PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 2,
+    name: "Dr. S. RAVICHANDRAN",
+    qualification: "M.Sc., M.Phil., Ph.D., B.Ed.",
+    designation: "ASSOCIATE PROFESSOR",
+    shift: "Shift I",
+  },
+  {
+    sno: 3,
+    name: "Dr. B. PALANI",
+    qualification: "M.Sc., M.Tech., Ph.D., TNSET",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 4,
+    name: "Dr. A. SIVARAJ",
+    qualification: "M.Sc., M.Phil., Ph.D., TNSET",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 5,
+    name: "Dr. G. ELANGO",
+    qualification: "M.Sc., M.Phil., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift II",
+  },
+  {
+    sno: 6,
+    name: "Dr. K. DHANASEKAR",
+    qualification: "M.Sc., Ph.D., B.Ed., TNSET",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
+  {
+    sno: 7,
+    name: "Dr. R. KRISHNAMOORTHI",
+    qualification: "M.Sc., Ph.D.",
+    designation: "GUEST LECTURER",
+    shift: "Shift I",
+  },
 ];
 
 const zoologySupervisors: DeptSupervisor[] = [
-  { sno: 1, name: "Dr. S. RAVICHANDRAN (Approved at Annamalai University)", qualification: "M.Sc., M.Phil., Ph.D., B.Ed.", designation: "ASSOCIATE PROFESSOR", mphil: "Yes", phd: "Yes" },
+  {
+    sno: 1,
+    name: "Dr. S. RAVICHANDRAN (Approved at Annamalai University)",
+    qualification: "M.Sc., M.Phil., Ph.D., B.Ed.",
+    designation: "ASSOCIATE PROFESSOR",
+    mphil: "Yes",
+    phd: "Yes",
+  },
 ];
 
 // ── Department pages ──────────────────────────────────────────────────────────
@@ -334,7 +1282,8 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
     summary: "English literature, linguistics & communication skills.",
     eyebrow: "Department of Languages",
     heroTitle: "Department of English",
-    heroSubtitle: "Empowering voices and advancing scholarly literacy through language, critical literature inquiry, and research benchmarks.",
+    heroSubtitle:
+      "Empowering voices and advancing scholarly literacy through language, critical literature inquiry, and research benchmarks.",
     blocks: [
       {
         kind: "text",
@@ -397,7 +1346,8 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
     summary: "Macro-analytic studies, policy frameworks and welfare economics.",
     eyebrow: "Department of Social Sciences",
     heroTitle: "Department of Economics",
-    heroSubtitle: "Exploring macro-analytic studies, strategic framework dynamics, and policy implementation paradigms to improve standard benchmarks of societal welfare.",
+    heroSubtitle:
+      "Exploring macro-analytic studies, strategic framework dynamics, and policy implementation paradigms to improve standard benchmarks of societal welfare.",
     blocks: [
       {
         kind: "text",
@@ -427,10 +1377,22 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
         heading: "Features & Core Milestones Available",
         icon: "Sparkles",
         items: [
-          { title: "Massive Academic Scaling", text: "Steady incremental growth since launching UG structures, recently reinforced with enhanced PG Economics modules and increasing student intake cycles year over year." },
-          { title: "Seminars & Research Footprint", text: "Actively conducting National Seminars and Conferences centered on “Foreign Direct Investment: Challenges and Opportunities” alongside contributing to state-level research journal publications." },
-          { title: "Extra-Curricular Domain Triumphs", text: "Excellent track record of student performance in sports, quiz programmes, and competitive assemblies with verified prizes secured across Thiruvalluvar University NCC playgrounds." },
-          { title: "Vast Career Placements", text: "Graduates regularly secure direct deployment vectors inside critical public and private sector networks including the Indian Armed Forces, state police forces, and banking conglomerates." },
+          {
+            title: "Massive Academic Scaling",
+            text: "Steady incremental growth since launching UG structures, recently reinforced with enhanced PG Economics modules and increasing student intake cycles year over year.",
+          },
+          {
+            title: "Seminars & Research Footprint",
+            text: "Actively conducting National Seminars and Conferences centered on “Foreign Direct Investment: Challenges and Opportunities” alongside contributing to state-level research journal publications.",
+          },
+          {
+            title: "Extra-Curricular Domain Triumphs",
+            text: "Excellent track record of student performance in sports, quiz programmes, and competitive assemblies with verified prizes secured across Thiruvalluvar University NCC playgrounds.",
+          },
+          {
+            title: "Vast Career Placements",
+            text: "Graduates regularly secure direct deployment vectors inside critical public and private sector networks including the Indian Armed Forces, state police forces, and banking conglomerates.",
+          },
         ],
       },
     ],
@@ -450,7 +1412,8 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
     summary: "Indian and world history, cultural preservation and research skills.",
     eyebrow: "Department of Social Sciences",
     heroTitle: "Department of History",
-    heroSubtitle: "Understanding the past and its legacies through critical historical inquiry, cultural preservation, and professional scholarship.",
+    heroSubtitle:
+      "Understanding the past and its legacies through critical historical inquiry, cultural preservation, and professional scholarship.",
     blocks: [
       {
         kind: "text",
@@ -477,8 +1440,14 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
         heading: "Key Academic Milestones & Extensions",
         icon: "Award",
         items: [
-          { title: "Archaeological Field Survey", text: "Organized an immersive field survey program on March 05, 2021, to analyze and document historical archaeological materials discovered at Modikuppam near Gudiyattam." },
-          { title: "National Digital Quiz Initiatives", text: "Successfully conducted a National Online Quiz on the *History of India* (30.06.2020) and a National Online Quiz on the *History of Modern India* (30.07.2020) to maintain academic engagement." },
+          {
+            title: "Archaeological Field Survey",
+            text: "Organized an immersive field survey program on March 05, 2021, to analyze and document historical archaeological materials discovered at Modikuppam near Gudiyattam.",
+          },
+          {
+            title: "National Digital Quiz Initiatives",
+            text: "Successfully conducted a National Online Quiz on the *History of India* (30.06.2020) and a National Online Quiz on the *History of Modern India* (30.07.2020) to maintain academic engagement.",
+          },
         ],
       },
     ],
@@ -498,7 +1467,8 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
     summary: "Accounting, finance, taxation, auditing & business law.",
     eyebrow: "Department of Professional Studies",
     heroTitle: "Department of Commerce",
-    heroSubtitle: "Fostering fiscal capability, business analytics, and strategic operations to shape the next generation of professional leaders.",
+    heroSubtitle:
+      "Fostering fiscal capability, business analytics, and strategic operations to shape the next generation of professional leaders.",
     blocks: [
       {
         kind: "text",
@@ -543,11 +1513,26 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
         heading: "Specialized Internal Clubs System",
         icon: "Sparkles",
         items: [
-          { title: "1. Skills and Talents Club", text: "Hosts debates, essay events, elocution meets, and intellectual strategy tracking like chess matrices to boost professional student personalities." },
-          { title: "2. Rural Resources & Agri Business", text: "Interfaces directly with regional farming layouts and wholesale processing links to promote practical agro-based enterprise concepts." },
-          { title: "3. Business Person – Students Link", text: "Invites industrial specialists and business figures from Gudiyattam taluk to lecture on active demands like modern ERP and Tally frameworks." },
-          { title: "4. Life Skills & Development Hub", text: "Trains student profiles in navigating stress management, critical resolution, drafting professional resumes, and refining communications." },
-          { title: "5. Institutional Linkage & Social Responsibility Assemblies", text: "Coordinates outreach across match stick, weaving, and leather cottage setups, while leading public campaigns centered on eco-friendly transitions, voting percentages, and flood safety protocols." },
+          {
+            title: "1. Skills and Talents Club",
+            text: "Hosts debates, essay events, elocution meets, and intellectual strategy tracking like chess matrices to boost professional student personalities.",
+          },
+          {
+            title: "2. Rural Resources & Agri Business",
+            text: "Interfaces directly with regional farming layouts and wholesale processing links to promote practical agro-based enterprise concepts.",
+          },
+          {
+            title: "3. Business Person – Students Link",
+            text: "Invites industrial specialists and business figures from Gudiyattam taluk to lecture on active demands like modern ERP and Tally frameworks.",
+          },
+          {
+            title: "4. Life Skills & Development Hub",
+            text: "Trains student profiles in navigating stress management, critical resolution, drafting professional resumes, and refining communications.",
+          },
+          {
+            title: "5. Institutional Linkage & Social Responsibility Assemblies",
+            text: "Coordinates outreach across match stick, weaving, and leather cottage setups, while leading public campaigns centered on eco-friendly transitions, voting percentages, and flood safety protocols.",
+          },
         ],
       },
     ],
@@ -567,7 +1552,8 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
     summary: "Management, marketing, HR, entrepreneurship & business strategy.",
     eyebrow: "Department of Management Studies",
     heroTitle: "Department of Business Administration",
-    heroSubtitle: "Nurturing corporate insight, leadership frameworks, and entrepreneurial strategy to build professional global administrators.",
+    heroSubtitle:
+      "Nurturing corporate insight, leadership frameworks, and entrepreneurial strategy to build professional global administrators.",
     blocks: [
       {
         kind: "text",
@@ -589,11 +1575,21 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
         kind: "cards",
         heading: "Global Market Perspectives & Scope",
         icon: "Globe",
-        intro: "Thanks to seamless logistics, immediate travel channels, and advanced telecommunication infrastructure, global operations have shrunk corporate barriers. The BBA framework equips students to take direct advantage of globalized markets through:",
+        intro:
+          "Thanks to seamless logistics, immediate travel channels, and advanced telecommunication infrastructure, global operations have shrunk corporate barriers. The BBA framework equips students to take direct advantage of globalized markets through:",
         items: [
-          { title: "Overseas Placement", text: "Opens extensive placement pipelines across international markets without mandatory external processing mandates or initial foreign degree requirements." },
-          { title: "Curriculum Benchmarking", text: "Constant exposure to international business criteria updates the local training modules, keeping them strictly on par with international standards." },
-          { title: "MNC Footprints", text: "The emergence of dominant global enterprises within Indian industrial sectors expands high-paying leadership opportunities for local graduates." },
+          {
+            title: "Overseas Placement",
+            text: "Opens extensive placement pipelines across international markets without mandatory external processing mandates or initial foreign degree requirements.",
+          },
+          {
+            title: "Curriculum Benchmarking",
+            text: "Constant exposure to international business criteria updates the local training modules, keeping them strictly on par with international standards.",
+          },
+          {
+            title: "MNC Footprints",
+            text: "The emergence of dominant global enterprises within Indian industrial sectors expands high-paying leadership opportunities for local graduates.",
+          },
         ],
       },
     ],
@@ -613,7 +1609,8 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
     summary: "Pure & applied mathematics, statistics and computational methods.",
     eyebrow: "Department of Basic Sciences",
     heroTitle: "Department of Mathematics",
-    heroSubtitle: "Cultivating abstract reasoning, analytical clarity, and foundational scientific inquiry since 1964.",
+    heroSubtitle:
+      "Cultivating abstract reasoning, analytical clarity, and foundational scientific inquiry since 1964.",
     blocks: [
       {
         kind: "text",
@@ -649,10 +1646,17 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
         kind: "cards",
         heading: "Learning Assets & Operational Layouts",
         icon: "Library",
-        intro: "The department drives teaching efficiency through modern media resources like LCD systems, specialized audio-visual tools, and custom labs. To ensure continuous growth, academic books are systematically added to the separate UG and PG libraries every cycle.",
+        intro:
+          "The department drives teaching efficiency through modern media resources like LCD systems, specialized audio-visual tools, and custom labs. To ensure continuous growth, academic books are systematically added to the separate UG and PG libraries every cycle.",
         items: [
-          { title: "Student Exploration Expansion", text: "Scholars are regularly guided to attend national seminars, external symposia, and practical workshops to align with contemporary advancements." },
-          { title: "Research Output Framework", text: "Faculty members frequently undergo refresher programs while consistently publishing breakthroughs in highly rated national and international research journals." },
+          {
+            title: "Student Exploration Expansion",
+            text: "Scholars are regularly guided to attend national seminars, external symposia, and practical workshops to align with contemporary advancements.",
+          },
+          {
+            title: "Research Output Framework",
+            text: "Faculty members frequently undergo refresher programs while consistently publishing breakthroughs in highly rated national and international research journals.",
+          },
         ],
       },
     ],
@@ -672,7 +1676,8 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
     summary: "Software development, web design, programming & IT applications.",
     eyebrow: "Department of Technical & Vocational Studies",
     heroTitle: "Department of Computer Applications",
-    heroSubtitle: "Empowering technological innovators, software architects, and systems researchers since 2004.",
+    heroSubtitle:
+      "Empowering technological innovators, software architects, and systems researchers since 2004.",
     blocks: [
       {
         kind: "text",
@@ -704,10 +1709,22 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
         heading: "Structural Features & Technology Focus",
         icon: "Layers",
         items: [
-          { title: "Advanced System Methodologies", text: "Covers theories required to build, refine, and deploy large-scale integrated software architectures and optimized human-computer interfaces." },
-          { title: "Targeted Knowledge Buffers", text: "Regularly integrates technical seminars, FDPs, workshops, and Short Term Training Programmes (STTP) supported by prime funding groups." },
-          { title: "Interactive Hardware Labs", text: "The infrastructure is embedded with an industry-grade IT environment utilizing high-definition projection systems and hardware integration desks." },
-          { title: "Dynamic Reference Library", text: "Maintains dedicated Circulation, Reference, and Periodical zones. Operating with an active user-driven recommendation pipeline for expanding resources." },
+          {
+            title: "Advanced System Methodologies",
+            text: "Covers theories required to build, refine, and deploy large-scale integrated software architectures and optimized human-computer interfaces.",
+          },
+          {
+            title: "Targeted Knowledge Buffers",
+            text: "Regularly integrates technical seminars, FDPs, workshops, and Short Term Training Programmes (STTP) supported by prime funding groups.",
+          },
+          {
+            title: "Interactive Hardware Labs",
+            text: "The infrastructure is embedded with an industry-grade IT environment utilizing high-definition projection systems and hardware integration desks.",
+          },
+          {
+            title: "Dynamic Reference Library",
+            text: "Maintains dedicated Circulation, Reference, and Periodical zones. Operating with an active user-driven recommendation pipeline for expanding resources.",
+          },
         ],
       },
     ],
@@ -727,7 +1744,8 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
     summary: "Programming, data structures, software development & algorithms.",
     eyebrow: "Department of Advanced Computing",
     heroTitle: "Department of Computer Science",
-    heroSubtitle: "Driving computational excellence, analytical depth, and industry-aligned research frameworks since 2013.",
+    heroSubtitle:
+      "Driving computational excellence, analytical depth, and industry-aligned research frameworks since 2013.",
     blocks: [
       {
         kind: "text",
@@ -758,10 +1776,22 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
         heading: "Structural Features & Technology Frameworks",
         icon: "Layers",
         items: [
-          { title: "Software Design & Lifecycle Theories", text: "Imparts advanced concepts and frameworks required for designing, optimizing, and deploying large-scale software systems and human-computer interfaces." },
-          { title: "Intellectual Potential Development", text: "Cultivates global competence through specialized problem-solving modules, comprehensive hardware exposure, and up-to-date tracks on emerging technology shifts." },
-          { title: "Dedicated Library Ecosystem", text: "Maintains its own structural archive containing Circulation, Reference, and Periodical wings, complete with an open recommendation pathway for immediate collection enrichment." },
-          { title: "Co-Curricular Mobilization", text: "Organizes technical symposiums, research codeathons, and co-curricular projects annually to encourage students to highlight their computational engineering talents." },
+          {
+            title: "Software Design & Lifecycle Theories",
+            text: "Imparts advanced concepts and frameworks required for designing, optimizing, and deploying large-scale software systems and human-computer interfaces.",
+          },
+          {
+            title: "Intellectual Potential Development",
+            text: "Cultivates global competence through specialized problem-solving modules, comprehensive hardware exposure, and up-to-date tracks on emerging technology shifts.",
+          },
+          {
+            title: "Dedicated Library Ecosystem",
+            text: "Maintains its own structural archive containing Circulation, Reference, and Periodical wings, complete with an open recommendation pathway for immediate collection enrichment.",
+          },
+          {
+            title: "Co-Curricular Mobilization",
+            text: "Organizes technical symposiums, research codeathons, and co-curricular projects annually to encourage students to highlight their computational engineering talents.",
+          },
         ],
       },
     ],
@@ -781,7 +1811,8 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
     summary: "Classical mechanics, optics, electronics & applied physics.",
     eyebrow: "Department of Material & Physical Sciences",
     heroTitle: "Department of Physics",
-    heroSubtitle: "Probing the fundamental laws of the cosmos, structural crystallization, and nanomaterial mechanics since 1969.",
+    heroSubtitle:
+      "Probing the fundamental laws of the cosmos, structural crystallization, and nanomaterial mechanics since 1969.",
     blocks: [
       {
         kind: "text",
@@ -813,10 +1844,17 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
         kind: "cards",
         heading: "Infrastructure Assets & Active Engagement",
         icon: "FlaskConical",
-        intro: "The department features full laboratory frameworks optimized to conduct general and electronic physics experiments for both core majors and allied program candidates, supplemented by tailored optics labs. Postgraduate modules operate fluidly across the Main Wing and the modern Dr. MGR Centenary Building.",
+        intro:
+          "The department features full laboratory frameworks optimized to conduct general and electronic physics experiments for both core majors and allied program candidates, supplemented by tailored optics labs. Postgraduate modules operate fluidly across the Main Wing and the modern Dr. MGR Centenary Building.",
         items: [
-          { title: "Academic Adjustments & Milestone Events", text: "To empower student commitment across Sports, NCC, and NSS camps, laboratory sessions are dynamically allocated during afternoon blocks. The department hosts annual National Science Day functions and association assemblies." },
-          { title: "Applied Field Visits & Projects", text: "Second-year M.Sc. scholars systematically execute original project theses for university evaluation. Curricular boundaries are further expanded through industrial instrumentation exposures, such as advanced lab analyses at VIT Vellore." },
+          {
+            title: "Academic Adjustments & Milestone Events",
+            text: "To empower student commitment across Sports, NCC, and NSS camps, laboratory sessions are dynamically allocated during afternoon blocks. The department hosts annual National Science Day functions and association assemblies.",
+          },
+          {
+            title: "Applied Field Visits & Projects",
+            text: "Second-year M.Sc. scholars systematically execute original project theses for university evaluation. Curricular boundaries are further expanded through industrial instrumentation exposures, such as advanced lab analyses at VIT Vellore.",
+          },
         ],
       },
     ],
@@ -836,7 +1874,8 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
     summary: "Organic, inorganic, analytical & industrial chemistry.",
     eyebrow: "Department of Chemical & Molecular Sciences",
     heroTitle: "Department of Chemistry",
-    heroSubtitle: "Nurturing scientific inquiry, innovative molecular synthesis, and groundbreaking research in chemical sciences since 1980.",
+    heroSubtitle:
+      "Nurturing scientific inquiry, innovative molecular synthesis, and groundbreaking research in chemical sciences since 1980.",
     blocks: [
       {
         kind: "text",
@@ -867,10 +1906,17 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
         kind: "cards",
         heading: "Laboratory Ecosystem & Active Research Thrusts",
         icon: "FlaskConical",
-        intro: "The department features a spacious, meticulously managed five-laboratory array specifically segmented to match rigorous experimental demands up to the PG and doctoral levels. This layout includes two dedicated Under Graduate laboratories, one specialized Post Graduate laboratory, an Allied Chemistry station, and an isolated Research laboratory.",
+        intro:
+          "The department features a spacious, meticulously managed five-laboratory array specifically segmented to match rigorous experimental demands up to the PG and doctoral levels. This layout includes two dedicated Under Graduate laboratories, one specialized Post Graduate laboratory, an Allied Chemistry station, and an isolated Research laboratory.",
         items: [
-          { title: "Precision Instrumentation & Safety", text: "Each ventilated lab module hosts a comfortable seating matrix for about 30 scholars simultaneously. The setups are completely provisioned with high-accuracy digital measuring instruments, molecular kits, experimental gadgets, structural charts, and modern safety apparatus." },
-          { title: "Active Structural Investigations", text: "Research teams and Ph.D. scholars drive structured, high-impact investigations into prominent scientific fields, including Drug Discovery and Development (Natural Products), Polymer Chemistry, Organic Synthesis, Advanced Materials Science, and Computational Chemistry." },
+          {
+            title: "Precision Instrumentation & Safety",
+            text: "Each ventilated lab module hosts a comfortable seating matrix for about 30 scholars simultaneously. The setups are completely provisioned with high-accuracy digital measuring instruments, molecular kits, experimental gadgets, structural charts, and modern safety apparatus.",
+          },
+          {
+            title: "Active Structural Investigations",
+            text: "Research teams and Ph.D. scholars drive structured, high-impact investigations into prominent scientific fields, including Drug Discovery and Development (Natural Products), Polymer Chemistry, Organic Synthesis, Advanced Materials Science, and Computational Chemistry.",
+          },
         ],
       },
     ],
@@ -890,7 +1936,8 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
     summary: "Plant biology, ecology, plant physiology & biotechnology.",
     eyebrow: "Department of Plant & Ecological Sciences",
     heroTitle: "Department of Botany",
-    heroSubtitle: "Exploring plant diversity, conservative ecology, and modern bio-technological research since 1969.",
+    heroSubtitle:
+      "Exploring plant diversity, conservative ecology, and modern bio-technological research since 1969.",
     blocks: [
       {
         kind: "text",
@@ -921,10 +1968,17 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
         kind: "cards",
         heading: "Botanical Treasures & Instrumentation Arrays",
         icon: "Sprout",
-        intro: "Since its inception, the department has maintained a historic Botanical Garden—a vast conservatory of regional plant wealth containing rare, endangered species, mature trees, and shrubs that serve as a living laboratory for young botanists.",
+        intro:
+          "Since its inception, the department has maintained a historic Botanical Garden—a vast conservatory of regional plant wealth containing rare, endangered species, mature trees, and shrubs that serve as a living laboratory for young botanists.",
         items: [
-          { title: "Analytical Hardware Inventory", text: "The department laboratories are provisioned with accurate scientific equipment to conduct biochemical and plant physiological experiments, featuring high-spec Hot Air Ovens, Centrifuges, high-pressure Autoclaves, Shaking Incubators, digital projection assemblies, and horizontal Laminar Airflow Chambers." },
-          { title: "Holistic & Co-Curricular Trajectories", text: "Focuses on comprehensive development via national/state symposia, environmental campaigns, and competitive exam training. It cultivates values like social responsibility, interreligious harmony, and gender equity alongside targeted skill development to match dynamic global employment markets." },
+          {
+            title: "Analytical Hardware Inventory",
+            text: "The department laboratories are provisioned with accurate scientific equipment to conduct biochemical and plant physiological experiments, featuring high-spec Hot Air Ovens, Centrifuges, high-pressure Autoclaves, Shaking Incubators, digital projection assemblies, and horizontal Laminar Airflow Chambers.",
+          },
+          {
+            title: "Holistic & Co-Curricular Trajectories",
+            text: "Focuses on comprehensive development via national/state symposia, environmental campaigns, and competitive exam training. It cultivates values like social responsibility, interreligious harmony, and gender equity alongside targeted skill development to match dynamic global employment markets.",
+          },
         ],
       },
     ],
@@ -944,7 +1998,8 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
     summary: "Animal biology, ecology, genetics & environmental science.",
     eyebrow: "Department of Animal & Biosphere Sciences",
     heroTitle: "Department of Zoology",
-    heroSubtitle: "Advancing faunal biology, ecological aquaculture, and bio-resource management applications since 1968.",
+    heroSubtitle:
+      "Advancing faunal biology, ecological aquaculture, and bio-resource management applications since 1968.",
     blocks: [
       {
         kind: "text",
@@ -974,10 +2029,17 @@ export const DEPARTMENT_CONTENT: DepartmentContent[] = [
         kind: "cards",
         heading: "Skill Electives & Practical Infrastructure",
         icon: "FlaskConical",
-        intro: "To open up modern vocational paths, the curriculum integrates specialized, entrepreneurially-focused elective papers, including Vermiculture, Pisciculture, and Industrial Fishery Management modules.",
+        intro:
+          "To open up modern vocational paths, the curriculum integrates specialized, entrepreneurially-focused elective papers, including Vermiculture, Pisciculture, and Industrial Fishery Management modules.",
         items: [
-          { title: "Laboratory Assets & Reference Library", text: "The department administers two fully-furnished, spacious science laboratories equipped with customized worktables, modern microscopes, and high-capacity refrigeration setups. Glassware and required bio-reagents are continuously updated through state funding. Furthermore, the in-house library stores over 2,000 subject volumes to aid student and researcher studies." },
-          { title: "Advanced Pedagogy & Research", text: "Faculties enrich learning using LCD setups, Over Head Projectors, Bio-Visual Charts, and 3D illustrative models. Scholars participate in regional symposia and soft-skill ICT camps, while teachers routinely publish innovative findings in national and international peer-reviewed journals." },
+          {
+            title: "Laboratory Assets & Reference Library",
+            text: "The department administers two fully-furnished, spacious science laboratories equipped with customized worktables, modern microscopes, and high-capacity refrigeration setups. Glassware and required bio-reagents are continuously updated through state funding. Furthermore, the in-house library stores over 2,000 subject volumes to aid student and researcher studies.",
+          },
+          {
+            title: "Advanced Pedagogy & Research",
+            text: "Faculties enrich learning using LCD setups, Over Head Projectors, Bio-Visual Charts, and 3D illustrative models. Scholars participate in regional symposia and soft-skill ICT camps, while teachers routinely publish innovative findings in national and international peer-reviewed journals.",
+          },
         ],
       },
     ],

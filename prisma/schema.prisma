@@ -154,6 +154,36 @@ model Enquiry {
   submittedAt DateTime @default(now())
 }
 
+/// Alumni self-registration from /alumni/register, reviewed in Admin → Alumni Registrations.
+model AlumniRegistration {
+  id           String   @id @default(cuid())
+  name         String
+  gender       String   @default("")
+  email        String
+  phone        String
+  department   String
+  programme    String
+  /// UG / PG / M.Phil / Ph.D
+  level        String   @default("")
+  joinYear     String   @default("")
+  passYear     String
+  rollNo       String   @default("")
+  /// Employed / Self-employed / Higher studies / Government service / …
+  occupation   String
+  organisation String   @default("")
+  designation  String   @default("")
+  city         String
+  address      String   @default("")
+  linkedin     String   @default("")
+  /// ["Mentor students", "Guest lecture", …]
+  contribute   Json     @default("[]")
+  message      String   @default("")
+  verified     Boolean  @default(false)
+  submittedAt  DateTime @default(now())
+
+  @@index([passYear])
+}
+
 model Testimonial {
   id        String   @id @default(cuid())
   name      String

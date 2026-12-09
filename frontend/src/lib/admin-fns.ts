@@ -104,3 +104,15 @@ export const deleteEnquiry = ({ data }: { data: { id: string } }) =>
   api<{ ok: boolean }>("/api/enquiry/delete", data);
 export const getEnquiryStats = () =>
   api<{ total: number; unread: number }>("/api/enquiry/stats");
+
+// ── Alumni registrations ─────────────────────────────────────────────────────
+export type AlumniRegistration = import("./content-fns").AlumniRegistrationInput & {
+  id: string;
+  verified: boolean;
+  submittedAt: string;
+};
+export const getAlumniRegistrations = () => api<AlumniRegistration[]>("/api/alumni-registration/list");
+export const setAlumniRegistrationVerified = (data: { id: string; verified: boolean }) =>
+  api<AlumniRegistration>("/api/alumni-registration/verify", data);
+export const deleteAlumniRegistration = (data: { id: string }) =>
+  api<{ ok: boolean }>("/api/alumni-registration/delete", data);

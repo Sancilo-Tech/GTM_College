@@ -71,7 +71,6 @@
 //   );
 // }
 
-
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Section, SectionHeader, Reveal } from "@/components/site/PageShell";
 import { SITE, STATS } from "@/lib/site-data";
@@ -81,7 +80,10 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: `About Us — ${SITE.name}` },
-      { name: "description", content: `Learn about the rich history, legacy, and academic growth of ${SITE.name}, Gudiyattam — established in 1964.` },
+      {
+        name: "description",
+        content: `Learn about the rich history, legacy, and academic growth of ${SITE.name}, Gudiyattam — established in 1964.`,
+      },
       { property: "og:url", content: "/about" },
     ],
     links: [{ rel: "canonical", href: "/about" }],
@@ -90,25 +92,25 @@ export const Route = createFileRoute("/about")({
 });
 
 const pillars = [
-  { 
-    icon: Award, 
-    title: "UGC Recognised", 
-    desc: "Recognised by the University Grants Commission, ensuring quality standards in higher education." 
+  {
+    icon: Award,
+    title: "UGC Recognised",
+    desc: "Recognised by the University Grants Commission, ensuring quality standards in higher education.",
   },
-  { 
-    icon: BookOpen, 
-    title: "Thiruvalluvar University Affiliated", 
-    desc: "Offering comprehensive UG, PG, M.Phil., and Ph.D. research programmes under state university guidelines." 
+  {
+    icon: BookOpen,
+    title: "Thiruvalluvar University Affiliated",
+    desc: "Offering comprehensive UG, PG, M.Phil., and Ph.D. research programmes under state university guidelines.",
   },
-  { 
-    icon: ShieldCheck, 
-    title: "National Defence Contribution", 
-    desc: "Proudly educating children of defence personnel, with many alumni serving in the Army, CRPF, BSF, and TBSF." 
+  {
+    icon: ShieldCheck,
+    title: "National Defence Contribution",
+    desc: "Proudly educating children of defence personnel, with many alumni serving in the Army, CRPF, BSF, and TBSF.",
   },
-  { 
-    icon: Globe2, 
-    title: "Tri-State Convergence", 
-    desc: "Geographically situated where Tamil Nadu, Andhra Pradesh, and Karnataka meet, fostering tri-lingual harmony." 
+  {
+    icon: Globe2,
+    title: "Tri-State Convergence",
+    desc: "Geographically situated where Tamil Nadu, Andhra Pradesh, and Karnataka meet, fostering tri-lingual harmony.",
   },
 ];
 
@@ -130,9 +132,12 @@ function AboutPage() {
               title="A long-cherished dream born from philanthropy."
               desc="To cater to the educational needs of learners from the most socio-economically backward sections of society, Mr. A. Shanmuga Mudaliar donated Rs. 5,00,000 as seed capital to establish a Government Arts and Science College in Gudiyattam. Accompanied by the indomitable spirit of local philanthropists, the college temporarily functioned on the Rajagopal Polytechnic campus from 1964 to 1968."
             />
-            
+
             <p className="text-muted-foreground leading-relaxed mt-4">
-              By the end of 1969, the donor allotted 47 acres of land, and the college moved to its permanent campus where it now stands in full grandeur. Located near the borders of Tamil Nadu, Andhra Pradesh, and Karnataka, it serves as a safe haven of interstate unity for students from diverse vernacular backgrounds.
+              By the end of 1969, the donor allotted 47 acres of land, and the college moved to its
+              permanent campus where it now stands in full grandeur. Located near the borders of
+              Tamil Nadu, Andhra Pradesh, and Karnataka, it serves as a safe haven of interstate
+              unity for students from diverse vernacular backgrounds.
             </p>
           </Reveal>
 
@@ -155,21 +160,37 @@ function AboutPage() {
 
       {/* Historical Milestones & Expansion Section */}
       <Section className="border-t border-border bg-muted/30">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl">
           <Reveal>
-            <h2 className="text-2xl font-bold text-primary mb-6">Evolution and Academic Expansion</h2>
+            <h2 className="text-2xl font-bold text-primary mb-6">
+              Evolution and Academic Expansion
+            </h2>
             <div className="space-y-6 text-muted-foreground leading-relaxed">
               <p>
-                The institution initially launched with the foundational departments of <strong>Economics</strong> and <strong>Mathematics</strong>. Growth quickly accelerated as Physics and Botany were introduced in 1969, followed steadily by Chemistry, Commerce, Computer Science, English, Tamil, History, BBA, and Zoology. To make education fully accessible, a shift system was officially implemented starting in the 2012–2013 academic term.
+                The institution initially launched with the foundational departments of{" "}
+                <strong>Economics</strong> and <strong>Mathematics</strong>. Growth quickly
+                accelerated as Physics and Botany were introduced in 1969, followed steadily by
+                Chemistry, Commerce, Computer Science, English, Tamil, History, BBA, and Zoology. To
+                make education fully accessible, a shift system was officially implemented starting
+                in the 2012–2013 academic term.
               </p>
               <p>
-                The college reached a landmark pinnacle when it was upgraded to a <strong>Grade I College</strong> in the 2013–2014 academic year, followed closely by its celebrated <strong>Golden Jubilee Anniversary</strong> in 2014–15.
+                The college reached a landmark pinnacle when it was upgraded to a{" "}
+                <strong>Grade I College</strong> in the 2013–2014 academic year, followed closely by
+                its celebrated <strong>Golden Jubilee Anniversary</strong> in 2014–15.
               </p>
               <p>
-                In 2012–2013, Mathematics and Computer Science were elevated to postgraduate and research departments. Academic scope expanded dramatically in 2018 with the addition of Post-Graduate courses in History alongside comprehensive M.Phil. and Ph.D. research capabilities spanning Tamil, English, Commerce, Economics, Botany, Chemistry, and Physics.
+                In 2012–2013, Mathematics and Computer Science were elevated to postgraduate and
+                research departments. Academic scope expanded dramatically in 2018 with the addition
+                of Post-Graduate courses in History alongside comprehensive M.Phil. and Ph.D.
+                research capabilities spanning Tamil, English, Commerce, Economics, Botany,
+                Chemistry, and Physics.
               </p>
               <p>
-                GTMC is also widely recognized for its exemplary faculty caliber. Multiple professors have been historically chosen and promoted to prestigious leadership roles throughout Tamil Nadu, serving as Regional Joint Directors and being appointed as conferred <strong>I.A.S. officers</strong>.
+                GTMC is also widely recognized for its exemplary faculty caliber. Multiple
+                professors have been historically chosen and promoted to prestigious leadership
+                roles throughout Tamil Nadu, serving as Regional Joint Directors and being appointed
+                as conferred <strong>I.A.S. officers</strong>.
               </p>
             </div>
           </Reveal>
@@ -185,9 +206,7 @@ function AboutPage() {
                 {s.value.toLocaleString()}
                 {s.suffix}
               </div>
-              <div className="text-sm text-white/70 mt-2 uppercase tracking-wider">
-                {s.label}
-              </div>
+              <div className="text-sm text-white/70 mt-2 uppercase tracking-wider">{s.label}</div>
             </div>
           ))}
         </div>

@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VisionMissionRouteImport } from './routes/vision-mission'
-import { Route as TransportRouteImport } from './routes/transport'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ScholarshipsRouteImport } from './routes/scholarships'
@@ -22,25 +21,33 @@ import { Route as NewsRouteImport } from './routes/news'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as InfrastructureRouteImport } from './routes/infrastructure'
 import { Route as HostelRouteImport } from './routes/hostel'
-import { Route as HodRouteImport } from './routes/hod'
 import { Route as GoverningCouncilRouteImport } from './routes/governing-council'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as FeedbackRouteImport } from './routes/feedback'
-import { Route as FacultyRouteImport } from './routes/faculty'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CalenderRouteImport } from './routes/calender'
 import { Route as ApplyRouteImport } from './routes/apply'
-import { Route as AlumniRouteImport } from './routes/alumni'
 import { Route as AdmissionRouteImport } from './routes/admission'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SgrcIndexRouteImport } from './routes/sgrc.index'
+import { Route as ReportsIndexRouteImport } from './routes/reports.index'
+import { Route as IqacIndexRouteImport } from './routes/iqac.index'
+import { Route as IccIndexRouteImport } from './routes/icc.index'
+import { Route as FacultyIndexRouteImport } from './routes/faculty.index'
 import { Route as DepartmentsIndexRouteImport } from './routes/departments.index'
+import { Route as ComplianceIndexRouteImport } from './routes/compliance.index'
+import { Route as AqarIndexRouteImport } from './routes/aqar.index'
+import { Route as AlumniIndexRouteImport } from './routes/alumni.index'
 import { Route as StudentLoginRouteImport } from './routes/student/login'
 import { Route as StudentDashboardRouteImport } from './routes/student/dashboard'
+import { Route as SgrcTabIdRouteImport } from './routes/sgrc.$tabId'
 import { Route as ReportsIdRouteImport } from './routes/reports.$id'
 import { Route as NirfTabIdRouteImport } from './routes/nirf.$tabId'
 import { Route as IqacTabIdRouteImport } from './routes/iqac.$tabId'
+import { Route as IccTabIdRouteImport } from './routes/icc.$tabId'
+import { Route as FacultyFacultyIdRouteImport } from './routes/faculty.$facultyId'
 import { Route as DepartmentsDeptIdRouteImport } from './routes/departments.$deptId'
 import { Route as CoursesUgRouteImport } from './routes/courses.ug'
 import { Route as CoursesResearchRouteImport } from './routes/courses.research'
@@ -48,6 +55,7 @@ import { Route as CoursesPgRouteImport } from './routes/courses.pg'
 import { Route as CoursesEMaterialsRouteImport } from './routes/courses.e-materials'
 import { Route as ComplianceIdRouteImport } from './routes/compliance.$id'
 import { Route as AqarTabIdRouteImport } from './routes/aqar.$tabId'
+import { Route as AlumniRegisterRouteImport } from './routes/alumni.register'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminLayoutRouteImport } from './routes/admin/_layout'
 import { Route as ActivitiesTabIdRouteImport } from './routes/activities.$tabId'
@@ -66,18 +74,15 @@ import { Route as AdminLayoutDepartmentsRouteImport } from './routes/admin/_layo
 import { Route as AdminLayoutDashboardRouteImport } from './routes/admin/_layout.dashboard'
 import { Route as AdminLayoutCoursesRouteImport } from './routes/admin/_layout.courses'
 import { Route as AdminLayoutContentRouteImport } from './routes/admin/_layout.content'
+import { Route as AdminLayoutCommitteesRouteImport } from './routes/admin/_layout.committees'
 import { Route as AdminLayoutApplicationsRouteImport } from './routes/admin/_layout.applications'
 import { Route as AdminLayoutAnnouncementsRouteImport } from './routes/admin/_layout.announcements'
+import { Route as AdminLayoutAlumniRegistrationsRouteImport } from './routes/admin/_layout.alumni-registrations'
 import { Route as AdminLayoutAlumniRouteImport } from './routes/admin/_layout.alumni'
 
 const VisionMissionRoute = VisionMissionRouteImport.update({
   id: '/vision-mission',
   path: '/vision-mission',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TransportRoute = TransportRouteImport.update({
-  id: '/transport',
-  path: '/transport',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TimelineRoute = TimelineRouteImport.update({
@@ -135,11 +140,6 @@ const HostelRoute = HostelRouteImport.update({
   path: '/hostel',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HodRoute = HodRouteImport.update({
-  id: '/hod',
-  path: '/hod',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const GoverningCouncilRoute = GoverningCouncilRouteImport.update({
   id: '/governing-council',
   path: '/governing-council',
@@ -153,11 +153,6 @@ const GalleryRoute = GalleryRouteImport.update({
 const FeedbackRoute = FeedbackRouteImport.update({
   id: '/feedback',
   path: '/feedback',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FacultyRoute = FacultyRouteImport.update({
-  id: '/faculty',
-  path: '/faculty',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsRoute = EventsRouteImport.update({
@@ -180,11 +175,6 @@ const ApplyRoute = ApplyRouteImport.update({
   path: '/apply',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlumniRoute = AlumniRouteImport.update({
-  id: '/alumni',
-  path: '/alumni',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdmissionRoute = AdmissionRouteImport.update({
   id: '/admission',
   path: '/admission',
@@ -200,9 +190,49 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SgrcIndexRoute = SgrcIndexRouteImport.update({
+  id: '/sgrc/',
+  path: '/sgrc/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsIndexRoute = ReportsIndexRouteImport.update({
+  id: '/reports/',
+  path: '/reports/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IqacIndexRoute = IqacIndexRouteImport.update({
+  id: '/iqac/',
+  path: '/iqac/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IccIndexRoute = IccIndexRouteImport.update({
+  id: '/icc/',
+  path: '/icc/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FacultyIndexRoute = FacultyIndexRouteImport.update({
+  id: '/faculty/',
+  path: '/faculty/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DepartmentsIndexRoute = DepartmentsIndexRouteImport.update({
   id: '/departments/',
   path: '/departments/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComplianceIndexRoute = ComplianceIndexRouteImport.update({
+  id: '/compliance/',
+  path: '/compliance/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AqarIndexRoute = AqarIndexRouteImport.update({
+  id: '/aqar/',
+  path: '/aqar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlumniIndexRoute = AlumniIndexRouteImport.update({
+  id: '/alumni/',
+  path: '/alumni/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudentLoginRoute = StudentLoginRouteImport.update({
@@ -213,6 +243,11 @@ const StudentLoginRoute = StudentLoginRouteImport.update({
 const StudentDashboardRoute = StudentDashboardRouteImport.update({
   id: '/student/dashboard',
   path: '/student/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SgrcTabIdRoute = SgrcTabIdRouteImport.update({
+  id: '/sgrc/$tabId',
+  path: '/sgrc/$tabId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReportsIdRoute = ReportsIdRouteImport.update({
@@ -228,6 +263,16 @@ const NirfTabIdRoute = NirfTabIdRouteImport.update({
 const IqacTabIdRoute = IqacTabIdRouteImport.update({
   id: '/iqac/$tabId',
   path: '/iqac/$tabId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IccTabIdRoute = IccTabIdRouteImport.update({
+  id: '/icc/$tabId',
+  path: '/icc/$tabId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FacultyFacultyIdRoute = FacultyFacultyIdRouteImport.update({
+  id: '/faculty/$facultyId',
+  path: '/faculty/$facultyId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DepartmentsDeptIdRoute = DepartmentsDeptIdRouteImport.update({
@@ -263,6 +308,11 @@ const ComplianceIdRoute = ComplianceIdRouteImport.update({
 const AqarTabIdRoute = AqarTabIdRouteImport.update({
   id: '/aqar/$tabId',
   path: '/aqar/$tabId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlumniRegisterRoute = AlumniRegisterRouteImport.update({
+  id: '/alumni/register',
+  path: '/alumni/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
@@ -356,6 +406,11 @@ const AdminLayoutContentRoute = AdminLayoutContentRouteImport.update({
   path: '/content',
   getParentRoute: () => AdminLayoutRoute,
 } as any)
+const AdminLayoutCommitteesRoute = AdminLayoutCommitteesRouteImport.update({
+  id: '/committees',
+  path: '/committees',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
 const AdminLayoutApplicationsRoute = AdminLayoutApplicationsRouteImport.update({
   id: '/applications',
   path: '/applications',
@@ -365,6 +420,12 @@ const AdminLayoutAnnouncementsRoute =
   AdminLayoutAnnouncementsRouteImport.update({
     id: '/announcements',
     path: '/announcements',
+    getParentRoute: () => AdminLayoutRoute,
+  } as any)
+const AdminLayoutAlumniRegistrationsRoute =
+  AdminLayoutAlumniRegistrationsRouteImport.update({
+    id: '/alumni-registrations',
+    path: '/alumni-registrations',
     getParentRoute: () => AdminLayoutRoute,
   } as any)
 const AdminLayoutAlumniRoute = AdminLayoutAlumniRouteImport.update({
@@ -377,16 +438,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admission': typeof AdmissionRoute
-  '/alumni': typeof AlumniRoute
   '/apply': typeof ApplyRoute
   '/calender': typeof CalenderRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
-  '/faculty': typeof FacultyRoute
   '/feedback': typeof FeedbackRoute
   '/gallery': typeof GalleryRoute
   '/governing-council': typeof GoverningCouncilRoute
-  '/hod': typeof HodRoute
   '/hostel': typeof HostelRoute
   '/infrastructure': typeof InfrastructureRoute
   '/library': typeof LibraryRoute
@@ -398,11 +456,11 @@ export interface FileRoutesByFullPath {
   '/scholarships': typeof ScholarshipsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/timeline': typeof TimelineRoute
-  '/transport': typeof TransportRoute
   '/vision-mission': typeof VisionMissionRoute
   '/activities/$tabId': typeof ActivitiesTabIdRoute
   '/admin': typeof AdminLayoutRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
+  '/alumni/register': typeof AlumniRegisterRoute
   '/aqar/$tabId': typeof AqarTabIdRoute
   '/compliance/$id': typeof ComplianceIdRoute
   '/courses/e-materials': typeof CoursesEMaterialsRoute
@@ -410,15 +468,28 @@ export interface FileRoutesByFullPath {
   '/courses/research': typeof CoursesResearchRoute
   '/courses/ug': typeof CoursesUgRoute
   '/departments/$deptId': typeof DepartmentsDeptIdRoute
+  '/faculty/$facultyId': typeof FacultyFacultyIdRoute
+  '/icc/$tabId': typeof IccTabIdRoute
   '/iqac/$tabId': typeof IqacTabIdRoute
   '/nirf/$tabId': typeof NirfTabIdRoute
   '/reports/$id': typeof ReportsIdRoute
+  '/sgrc/$tabId': typeof SgrcTabIdRoute
   '/student/dashboard': typeof StudentDashboardRoute
   '/student/login': typeof StudentLoginRoute
+  '/alumni/': typeof AlumniIndexRoute
+  '/aqar/': typeof AqarIndexRoute
+  '/compliance/': typeof ComplianceIndexRoute
   '/departments/': typeof DepartmentsIndexRoute
+  '/faculty/': typeof FacultyIndexRoute
+  '/icc/': typeof IccIndexRoute
+  '/iqac/': typeof IqacIndexRoute
+  '/reports/': typeof ReportsIndexRoute
+  '/sgrc/': typeof SgrcIndexRoute
   '/admin/alumni': typeof AdminLayoutAlumniRoute
+  '/admin/alumni-registrations': typeof AdminLayoutAlumniRegistrationsRoute
   '/admin/announcements': typeof AdminLayoutAnnouncementsRoute
   '/admin/applications': typeof AdminLayoutApplicationsRoute
+  '/admin/committees': typeof AdminLayoutCommitteesRoute
   '/admin/content': typeof AdminLayoutContentRoute
   '/admin/courses': typeof AdminLayoutCoursesRoute
   '/admin/dashboard': typeof AdminLayoutDashboardRoute
@@ -439,16 +510,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admission': typeof AdmissionRoute
-  '/alumni': typeof AlumniRoute
   '/apply': typeof ApplyRoute
   '/calender': typeof CalenderRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
-  '/faculty': typeof FacultyRoute
   '/feedback': typeof FeedbackRoute
   '/gallery': typeof GalleryRoute
   '/governing-council': typeof GoverningCouncilRoute
-  '/hod': typeof HodRoute
   '/hostel': typeof HostelRoute
   '/infrastructure': typeof InfrastructureRoute
   '/library': typeof LibraryRoute
@@ -460,11 +528,11 @@ export interface FileRoutesByTo {
   '/scholarships': typeof ScholarshipsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/timeline': typeof TimelineRoute
-  '/transport': typeof TransportRoute
   '/vision-mission': typeof VisionMissionRoute
   '/activities/$tabId': typeof ActivitiesTabIdRoute
   '/admin': typeof AdminLayoutRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
+  '/alumni/register': typeof AlumniRegisterRoute
   '/aqar/$tabId': typeof AqarTabIdRoute
   '/compliance/$id': typeof ComplianceIdRoute
   '/courses/e-materials': typeof CoursesEMaterialsRoute
@@ -472,15 +540,28 @@ export interface FileRoutesByTo {
   '/courses/research': typeof CoursesResearchRoute
   '/courses/ug': typeof CoursesUgRoute
   '/departments/$deptId': typeof DepartmentsDeptIdRoute
+  '/faculty/$facultyId': typeof FacultyFacultyIdRoute
+  '/icc/$tabId': typeof IccTabIdRoute
   '/iqac/$tabId': typeof IqacTabIdRoute
   '/nirf/$tabId': typeof NirfTabIdRoute
   '/reports/$id': typeof ReportsIdRoute
+  '/sgrc/$tabId': typeof SgrcTabIdRoute
   '/student/dashboard': typeof StudentDashboardRoute
   '/student/login': typeof StudentLoginRoute
+  '/alumni': typeof AlumniIndexRoute
+  '/aqar': typeof AqarIndexRoute
+  '/compliance': typeof ComplianceIndexRoute
   '/departments': typeof DepartmentsIndexRoute
+  '/faculty': typeof FacultyIndexRoute
+  '/icc': typeof IccIndexRoute
+  '/iqac': typeof IqacIndexRoute
+  '/reports': typeof ReportsIndexRoute
+  '/sgrc': typeof SgrcIndexRoute
   '/admin/alumni': typeof AdminLayoutAlumniRoute
+  '/admin/alumni-registrations': typeof AdminLayoutAlumniRegistrationsRoute
   '/admin/announcements': typeof AdminLayoutAnnouncementsRoute
   '/admin/applications': typeof AdminLayoutApplicationsRoute
+  '/admin/committees': typeof AdminLayoutCommitteesRoute
   '/admin/content': typeof AdminLayoutContentRoute
   '/admin/courses': typeof AdminLayoutCoursesRoute
   '/admin/dashboard': typeof AdminLayoutDashboardRoute
@@ -502,16 +583,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admission': typeof AdmissionRoute
-  '/alumni': typeof AlumniRoute
   '/apply': typeof ApplyRoute
   '/calender': typeof CalenderRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
-  '/faculty': typeof FacultyRoute
   '/feedback': typeof FeedbackRoute
   '/gallery': typeof GalleryRoute
   '/governing-council': typeof GoverningCouncilRoute
-  '/hod': typeof HodRoute
   '/hostel': typeof HostelRoute
   '/infrastructure': typeof InfrastructureRoute
   '/library': typeof LibraryRoute
@@ -523,11 +601,11 @@ export interface FileRoutesById {
   '/scholarships': typeof ScholarshipsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/timeline': typeof TimelineRoute
-  '/transport': typeof TransportRoute
   '/vision-mission': typeof VisionMissionRoute
   '/activities/$tabId': typeof ActivitiesTabIdRoute
   '/admin/_layout': typeof AdminLayoutRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
+  '/alumni/register': typeof AlumniRegisterRoute
   '/aqar/$tabId': typeof AqarTabIdRoute
   '/compliance/$id': typeof ComplianceIdRoute
   '/courses/e-materials': typeof CoursesEMaterialsRoute
@@ -535,15 +613,28 @@ export interface FileRoutesById {
   '/courses/research': typeof CoursesResearchRoute
   '/courses/ug': typeof CoursesUgRoute
   '/departments/$deptId': typeof DepartmentsDeptIdRoute
+  '/faculty/$facultyId': typeof FacultyFacultyIdRoute
+  '/icc/$tabId': typeof IccTabIdRoute
   '/iqac/$tabId': typeof IqacTabIdRoute
   '/nirf/$tabId': typeof NirfTabIdRoute
   '/reports/$id': typeof ReportsIdRoute
+  '/sgrc/$tabId': typeof SgrcTabIdRoute
   '/student/dashboard': typeof StudentDashboardRoute
   '/student/login': typeof StudentLoginRoute
+  '/alumni/': typeof AlumniIndexRoute
+  '/aqar/': typeof AqarIndexRoute
+  '/compliance/': typeof ComplianceIndexRoute
   '/departments/': typeof DepartmentsIndexRoute
+  '/faculty/': typeof FacultyIndexRoute
+  '/icc/': typeof IccIndexRoute
+  '/iqac/': typeof IqacIndexRoute
+  '/reports/': typeof ReportsIndexRoute
+  '/sgrc/': typeof SgrcIndexRoute
   '/admin/_layout/alumni': typeof AdminLayoutAlumniRoute
+  '/admin/_layout/alumni-registrations': typeof AdminLayoutAlumniRegistrationsRoute
   '/admin/_layout/announcements': typeof AdminLayoutAnnouncementsRoute
   '/admin/_layout/applications': typeof AdminLayoutApplicationsRoute
+  '/admin/_layout/committees': typeof AdminLayoutCommitteesRoute
   '/admin/_layout/content': typeof AdminLayoutContentRoute
   '/admin/_layout/courses': typeof AdminLayoutCoursesRoute
   '/admin/_layout/dashboard': typeof AdminLayoutDashboardRoute
@@ -566,16 +657,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admission'
-    | '/alumni'
     | '/apply'
     | '/calender'
     | '/contact'
     | '/events'
-    | '/faculty'
     | '/feedback'
     | '/gallery'
     | '/governing-council'
-    | '/hod'
     | '/hostel'
     | '/infrastructure'
     | '/library'
@@ -587,11 +675,11 @@ export interface FileRouteTypes {
     | '/scholarships'
     | '/sitemap.xml'
     | '/timeline'
-    | '/transport'
     | '/vision-mission'
     | '/activities/$tabId'
     | '/admin'
     | '/admin/login'
+    | '/alumni/register'
     | '/aqar/$tabId'
     | '/compliance/$id'
     | '/courses/e-materials'
@@ -599,15 +687,28 @@ export interface FileRouteTypes {
     | '/courses/research'
     | '/courses/ug'
     | '/departments/$deptId'
+    | '/faculty/$facultyId'
+    | '/icc/$tabId'
     | '/iqac/$tabId'
     | '/nirf/$tabId'
     | '/reports/$id'
+    | '/sgrc/$tabId'
     | '/student/dashboard'
     | '/student/login'
+    | '/alumni/'
+    | '/aqar/'
+    | '/compliance/'
     | '/departments/'
+    | '/faculty/'
+    | '/icc/'
+    | '/iqac/'
+    | '/reports/'
+    | '/sgrc/'
     | '/admin/alumni'
+    | '/admin/alumni-registrations'
     | '/admin/announcements'
     | '/admin/applications'
+    | '/admin/committees'
     | '/admin/content'
     | '/admin/courses'
     | '/admin/dashboard'
@@ -628,16 +729,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admission'
-    | '/alumni'
     | '/apply'
     | '/calender'
     | '/contact'
     | '/events'
-    | '/faculty'
     | '/feedback'
     | '/gallery'
     | '/governing-council'
-    | '/hod'
     | '/hostel'
     | '/infrastructure'
     | '/library'
@@ -649,11 +747,11 @@ export interface FileRouteTypes {
     | '/scholarships'
     | '/sitemap.xml'
     | '/timeline'
-    | '/transport'
     | '/vision-mission'
     | '/activities/$tabId'
     | '/admin'
     | '/admin/login'
+    | '/alumni/register'
     | '/aqar/$tabId'
     | '/compliance/$id'
     | '/courses/e-materials'
@@ -661,15 +759,28 @@ export interface FileRouteTypes {
     | '/courses/research'
     | '/courses/ug'
     | '/departments/$deptId'
+    | '/faculty/$facultyId'
+    | '/icc/$tabId'
     | '/iqac/$tabId'
     | '/nirf/$tabId'
     | '/reports/$id'
+    | '/sgrc/$tabId'
     | '/student/dashboard'
     | '/student/login'
+    | '/alumni'
+    | '/aqar'
+    | '/compliance'
     | '/departments'
+    | '/faculty'
+    | '/icc'
+    | '/iqac'
+    | '/reports'
+    | '/sgrc'
     | '/admin/alumni'
+    | '/admin/alumni-registrations'
     | '/admin/announcements'
     | '/admin/applications'
+    | '/admin/committees'
     | '/admin/content'
     | '/admin/courses'
     | '/admin/dashboard'
@@ -690,16 +801,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admission'
-    | '/alumni'
     | '/apply'
     | '/calender'
     | '/contact'
     | '/events'
-    | '/faculty'
     | '/feedback'
     | '/gallery'
     | '/governing-council'
-    | '/hod'
     | '/hostel'
     | '/infrastructure'
     | '/library'
@@ -711,11 +819,11 @@ export interface FileRouteTypes {
     | '/scholarships'
     | '/sitemap.xml'
     | '/timeline'
-    | '/transport'
     | '/vision-mission'
     | '/activities/$tabId'
     | '/admin/_layout'
     | '/admin/login'
+    | '/alumni/register'
     | '/aqar/$tabId'
     | '/compliance/$id'
     | '/courses/e-materials'
@@ -723,15 +831,28 @@ export interface FileRouteTypes {
     | '/courses/research'
     | '/courses/ug'
     | '/departments/$deptId'
+    | '/faculty/$facultyId'
+    | '/icc/$tabId'
     | '/iqac/$tabId'
     | '/nirf/$tabId'
     | '/reports/$id'
+    | '/sgrc/$tabId'
     | '/student/dashboard'
     | '/student/login'
+    | '/alumni/'
+    | '/aqar/'
+    | '/compliance/'
     | '/departments/'
+    | '/faculty/'
+    | '/icc/'
+    | '/iqac/'
+    | '/reports/'
+    | '/sgrc/'
     | '/admin/_layout/alumni'
+    | '/admin/_layout/alumni-registrations'
     | '/admin/_layout/announcements'
     | '/admin/_layout/applications'
+    | '/admin/_layout/committees'
     | '/admin/_layout/content'
     | '/admin/_layout/courses'
     | '/admin/_layout/dashboard'
@@ -753,16 +874,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdmissionRoute: typeof AdmissionRoute
-  AlumniRoute: typeof AlumniRoute
   ApplyRoute: typeof ApplyRoute
   CalenderRoute: typeof CalenderRoute
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
-  FacultyRoute: typeof FacultyRoute
   FeedbackRoute: typeof FeedbackRoute
   GalleryRoute: typeof GalleryRoute
   GoverningCouncilRoute: typeof GoverningCouncilRoute
-  HodRoute: typeof HodRoute
   HostelRoute: typeof HostelRoute
   InfrastructureRoute: typeof InfrastructureRoute
   LibraryRoute: typeof LibraryRoute
@@ -774,11 +892,11 @@ export interface RootRouteChildren {
   ScholarshipsRoute: typeof ScholarshipsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TimelineRoute: typeof TimelineRoute
-  TransportRoute: typeof TransportRoute
   VisionMissionRoute: typeof VisionMissionRoute
   ActivitiesTabIdRoute: typeof ActivitiesTabIdRoute
   AdminLayoutRoute: typeof AdminLayoutRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
+  AlumniRegisterRoute: typeof AlumniRegisterRoute
   AqarTabIdRoute: typeof AqarTabIdRoute
   ComplianceIdRoute: typeof ComplianceIdRoute
   CoursesEMaterialsRoute: typeof CoursesEMaterialsRoute
@@ -786,12 +904,23 @@ export interface RootRouteChildren {
   CoursesResearchRoute: typeof CoursesResearchRoute
   CoursesUgRoute: typeof CoursesUgRoute
   DepartmentsDeptIdRoute: typeof DepartmentsDeptIdRoute
+  FacultyFacultyIdRoute: typeof FacultyFacultyIdRoute
+  IccTabIdRoute: typeof IccTabIdRoute
   IqacTabIdRoute: typeof IqacTabIdRoute
   NirfTabIdRoute: typeof NirfTabIdRoute
   ReportsIdRoute: typeof ReportsIdRoute
+  SgrcTabIdRoute: typeof SgrcTabIdRoute
   StudentDashboardRoute: typeof StudentDashboardRoute
   StudentLoginRoute: typeof StudentLoginRoute
+  AlumniIndexRoute: typeof AlumniIndexRoute
+  AqarIndexRoute: typeof AqarIndexRoute
+  ComplianceIndexRoute: typeof ComplianceIndexRoute
   DepartmentsIndexRoute: typeof DepartmentsIndexRoute
+  FacultyIndexRoute: typeof FacultyIndexRoute
+  IccIndexRoute: typeof IccIndexRoute
+  IqacIndexRoute: typeof IqacIndexRoute
+  ReportsIndexRoute: typeof ReportsIndexRoute
+  SgrcIndexRoute: typeof SgrcIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -801,13 +930,6 @@ declare module '@tanstack/react-router' {
       path: '/vision-mission'
       fullPath: '/vision-mission'
       preLoaderRoute: typeof VisionMissionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/transport': {
-      id: '/transport'
-      path: '/transport'
-      fullPath: '/transport'
-      preLoaderRoute: typeof TransportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/timeline': {
@@ -887,13 +1009,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HostelRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hod': {
-      id: '/hod'
-      path: '/hod'
-      fullPath: '/hod'
-      preLoaderRoute: typeof HodRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/governing-council': {
       id: '/governing-council'
       path: '/governing-council'
@@ -913,13 +1028,6 @@ declare module '@tanstack/react-router' {
       path: '/feedback'
       fullPath: '/feedback'
       preLoaderRoute: typeof FeedbackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faculty': {
-      id: '/faculty'
-      path: '/faculty'
-      fullPath: '/faculty'
-      preLoaderRoute: typeof FacultyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events': {
@@ -950,13 +1058,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApplyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/alumni': {
-      id: '/alumni'
-      path: '/alumni'
-      fullPath: '/alumni'
-      preLoaderRoute: typeof AlumniRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admission': {
       id: '/admission'
       path: '/admission'
@@ -978,11 +1079,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sgrc/': {
+      id: '/sgrc/'
+      path: '/sgrc'
+      fullPath: '/sgrc/'
+      preLoaderRoute: typeof SgrcIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports/': {
+      id: '/reports/'
+      path: '/reports'
+      fullPath: '/reports/'
+      preLoaderRoute: typeof ReportsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/iqac/': {
+      id: '/iqac/'
+      path: '/iqac'
+      fullPath: '/iqac/'
+      preLoaderRoute: typeof IqacIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/icc/': {
+      id: '/icc/'
+      path: '/icc'
+      fullPath: '/icc/'
+      preLoaderRoute: typeof IccIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faculty/': {
+      id: '/faculty/'
+      path: '/faculty'
+      fullPath: '/faculty/'
+      preLoaderRoute: typeof FacultyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/departments/': {
       id: '/departments/'
       path: '/departments'
       fullPath: '/departments/'
       preLoaderRoute: typeof DepartmentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compliance/': {
+      id: '/compliance/'
+      path: '/compliance'
+      fullPath: '/compliance/'
+      preLoaderRoute: typeof ComplianceIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aqar/': {
+      id: '/aqar/'
+      path: '/aqar'
+      fullPath: '/aqar/'
+      preLoaderRoute: typeof AqarIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alumni/': {
+      id: '/alumni/'
+      path: '/alumni'
+      fullPath: '/alumni/'
+      preLoaderRoute: typeof AlumniIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/student/login': {
@@ -997,6 +1154,13 @@ declare module '@tanstack/react-router' {
       path: '/student/dashboard'
       fullPath: '/student/dashboard'
       preLoaderRoute: typeof StudentDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sgrc/$tabId': {
+      id: '/sgrc/$tabId'
+      path: '/sgrc/$tabId'
+      fullPath: '/sgrc/$tabId'
+      preLoaderRoute: typeof SgrcTabIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reports/$id': {
@@ -1018,6 +1182,20 @@ declare module '@tanstack/react-router' {
       path: '/iqac/$tabId'
       fullPath: '/iqac/$tabId'
       preLoaderRoute: typeof IqacTabIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/icc/$tabId': {
+      id: '/icc/$tabId'
+      path: '/icc/$tabId'
+      fullPath: '/icc/$tabId'
+      preLoaderRoute: typeof IccTabIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faculty/$facultyId': {
+      id: '/faculty/$facultyId'
+      path: '/faculty/$facultyId'
+      fullPath: '/faculty/$facultyId'
+      preLoaderRoute: typeof FacultyFacultyIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/departments/$deptId': {
@@ -1067,6 +1245,13 @@ declare module '@tanstack/react-router' {
       path: '/aqar/$tabId'
       fullPath: '/aqar/$tabId'
       preLoaderRoute: typeof AqarTabIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alumni/register': {
+      id: '/alumni/register'
+      path: '/alumni/register'
+      fullPath: '/alumni/register'
+      preLoaderRoute: typeof AlumniRegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/login': {
@@ -1195,6 +1380,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLayoutContentRouteImport
       parentRoute: typeof AdminLayoutRoute
     }
+    '/admin/_layout/committees': {
+      id: '/admin/_layout/committees'
+      path: '/committees'
+      fullPath: '/admin/committees'
+      preLoaderRoute: typeof AdminLayoutCommitteesRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
     '/admin/_layout/applications': {
       id: '/admin/_layout/applications'
       path: '/applications'
@@ -1209,6 +1401,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLayoutAnnouncementsRouteImport
       parentRoute: typeof AdminLayoutRoute
     }
+    '/admin/_layout/alumni-registrations': {
+      id: '/admin/_layout/alumni-registrations'
+      path: '/alumni-registrations'
+      fullPath: '/admin/alumni-registrations'
+      preLoaderRoute: typeof AdminLayoutAlumniRegistrationsRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
     '/admin/_layout/alumni': {
       id: '/admin/_layout/alumni'
       path: '/alumni'
@@ -1221,8 +1420,10 @@ declare module '@tanstack/react-router' {
 
 interface AdminLayoutRouteChildren {
   AdminLayoutAlumniRoute: typeof AdminLayoutAlumniRoute
+  AdminLayoutAlumniRegistrationsRoute: typeof AdminLayoutAlumniRegistrationsRoute
   AdminLayoutAnnouncementsRoute: typeof AdminLayoutAnnouncementsRoute
   AdminLayoutApplicationsRoute: typeof AdminLayoutApplicationsRoute
+  AdminLayoutCommitteesRoute: typeof AdminLayoutCommitteesRoute
   AdminLayoutContentRoute: typeof AdminLayoutContentRoute
   AdminLayoutCoursesRoute: typeof AdminLayoutCoursesRoute
   AdminLayoutDashboardRoute: typeof AdminLayoutDashboardRoute
@@ -1242,8 +1443,10 @@ interface AdminLayoutRouteChildren {
 
 const AdminLayoutRouteChildren: AdminLayoutRouteChildren = {
   AdminLayoutAlumniRoute: AdminLayoutAlumniRoute,
+  AdminLayoutAlumniRegistrationsRoute: AdminLayoutAlumniRegistrationsRoute,
   AdminLayoutAnnouncementsRoute: AdminLayoutAnnouncementsRoute,
   AdminLayoutApplicationsRoute: AdminLayoutApplicationsRoute,
+  AdminLayoutCommitteesRoute: AdminLayoutCommitteesRoute,
   AdminLayoutContentRoute: AdminLayoutContentRoute,
   AdminLayoutCoursesRoute: AdminLayoutCoursesRoute,
   AdminLayoutDashboardRoute: AdminLayoutDashboardRoute,
@@ -1269,16 +1472,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdmissionRoute: AdmissionRoute,
-  AlumniRoute: AlumniRoute,
   ApplyRoute: ApplyRoute,
   CalenderRoute: CalenderRoute,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
-  FacultyRoute: FacultyRoute,
   FeedbackRoute: FeedbackRoute,
   GalleryRoute: GalleryRoute,
   GoverningCouncilRoute: GoverningCouncilRoute,
-  HodRoute: HodRoute,
   HostelRoute: HostelRoute,
   InfrastructureRoute: InfrastructureRoute,
   LibraryRoute: LibraryRoute,
@@ -1290,11 +1490,11 @@ const rootRouteChildren: RootRouteChildren = {
   ScholarshipsRoute: ScholarshipsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TimelineRoute: TimelineRoute,
-  TransportRoute: TransportRoute,
   VisionMissionRoute: VisionMissionRoute,
   ActivitiesTabIdRoute: ActivitiesTabIdRoute,
   AdminLayoutRoute: AdminLayoutRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
+  AlumniRegisterRoute: AlumniRegisterRoute,
   AqarTabIdRoute: AqarTabIdRoute,
   ComplianceIdRoute: ComplianceIdRoute,
   CoursesEMaterialsRoute: CoursesEMaterialsRoute,
@@ -1302,12 +1502,23 @@ const rootRouteChildren: RootRouteChildren = {
   CoursesResearchRoute: CoursesResearchRoute,
   CoursesUgRoute: CoursesUgRoute,
   DepartmentsDeptIdRoute: DepartmentsDeptIdRoute,
+  FacultyFacultyIdRoute: FacultyFacultyIdRoute,
+  IccTabIdRoute: IccTabIdRoute,
   IqacTabIdRoute: IqacTabIdRoute,
   NirfTabIdRoute: NirfTabIdRoute,
   ReportsIdRoute: ReportsIdRoute,
+  SgrcTabIdRoute: SgrcTabIdRoute,
   StudentDashboardRoute: StudentDashboardRoute,
   StudentLoginRoute: StudentLoginRoute,
+  AlumniIndexRoute: AlumniIndexRoute,
+  AqarIndexRoute: AqarIndexRoute,
+  ComplianceIndexRoute: ComplianceIndexRoute,
   DepartmentsIndexRoute: DepartmentsIndexRoute,
+  FacultyIndexRoute: FacultyIndexRoute,
+  IccIndexRoute: IccIndexRoute,
+  IqacIndexRoute: IqacIndexRoute,
+  ReportsIndexRoute: ReportsIndexRoute,
+  SgrcIndexRoute: SgrcIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

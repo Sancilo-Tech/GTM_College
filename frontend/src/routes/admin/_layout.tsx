@@ -1,9 +1,10 @@
 import { createFileRoute, Outlet, redirect, Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { getAdminSession, adminLogout } from "@/lib/admin-fns";
+import { Toaster } from "@/components/ui/sonner";
 import {
   LayoutDashboard, Users, Newspaper, Calendar, Megaphone,
-  Settings, LogOut, GraduationCap, ChevronRight, FileText, UserCircle, ImageIcon, BookOpen, UsersRound, MessageSquare, Quote, Inbox, Building2, Menu, X,
+  Settings, LogOut, GraduationCap, ChevronRight, FileText, UserCircle, ImageIcon, BookOpen, UsersRound, MessageSquare, Quote, Inbox, Building2, Menu, X, Landmark, UserPlus,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/_layout")({
@@ -24,9 +25,11 @@ const NAV_ITEMS = [
   { to: "/admin/departments", label: "Departments", icon: Building2 },
   { to: "/admin/faculty", label: "Faculty", icon: Users },
   { to: "/admin/principal", label: "Principal", icon: UserCircle },
+  { to: "/admin/committees", label: "Committees", icon: Landmark },
   { to: "/admin/images", label: "Site Images", icon: ImageIcon },
   { to: "/admin/courses", label: "Courses", icon: BookOpen },
   { to: "/admin/alumni", label: "Alumni", icon: UsersRound },
+  { to: "/admin/alumni-registrations", label: "Alumni Registrations", icon: UserPlus },
   { to: "/admin/users", label: "Admin Users", icon: Users },
   { to: "/admin/news", label: "News", icon: Newspaper },
   { to: "/admin/events", label: "Events", icon: Calendar },
@@ -34,7 +37,7 @@ const NAV_ITEMS = [
   { to: "/admin/enquiries", label: "Enquiries", icon: Inbox },
   { to: "/admin/testimonials", label: "Testimonials", icon: Quote },
   { to: "/admin/feedback", label: "Feedback", icon: MessageSquare },
-  { to: "/admin/dynamic-sections", label: "IQAC / NIRF / AQAR", icon: FileText },
+  { to: "/admin/dynamic-sections", label: "Section Pages", icon: FileText },
   { to: "/admin/content", label: "Site Content", icon: Settings },
 ];
 
@@ -136,6 +139,7 @@ function AdminLayout() {
         <main className="flex-1 min-w-0 overflow-auto">
           <Outlet />
         </main>
+        <Toaster position="top-right" richColors closeButton />
       </div>
     </div>
   );

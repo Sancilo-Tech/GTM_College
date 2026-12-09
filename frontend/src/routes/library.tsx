@@ -49,6 +49,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Section, Reveal } from "@/components/site/PageShell";
 import { SITE } from "@/lib/site-data";
+import { CAMPUS } from "@/lib/campus-images";
 import { 
   Clock, 
   BookOpen, 
@@ -132,6 +133,33 @@ function LibraryPage() {
               </div>
             </div>
           </Reveal>
+        </div>
+      </Section>
+
+      {/* Reading halls */}
+      <Section className="pb-0">
+        <div className="grid md:grid-cols-5 gap-4 sm:gap-5">
+          {[
+            { photo: CAMPUS.libraryReadingHall2, span: "md:col-span-3" },
+            { photo: CAMPUS.libraryReadingHall, span: "md:col-span-2" },
+          ].map(({ photo, span }, i) => (
+            <div key={photo.src} className={span}>
+              <Reveal delay={i * 0.08}>
+                <figure className="relative overflow-hidden rounded-3xl bg-muted shadow-card">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="block w-full aspect-[4/3] md:aspect-auto md:h-[340px] lg:h-[420px] object-cover"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary-deep/85 to-transparent px-5 pt-10 pb-4 text-sm font-semibold text-white">
+                    {photo.caption}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            </div>
+          ))}
         </div>
       </Section>
 

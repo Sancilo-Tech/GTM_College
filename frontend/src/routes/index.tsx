@@ -8,9 +8,11 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/pagination";
 import {
-  ArrowRight, Award, BookOpen, Building2, Calendar, ChevronRight, GraduationCap,
-  MapPin, Paperclip, Quote, Sparkles, Star, Trophy, Users,
+  ArrowRight, Award, BookOpen, Building2, Calendar, ChevronRight, Dumbbell, FlaskConical, GraduationCap,
+  Hotel, MapPin, Monitor, Paperclip, Quote, Sparkles, Star, Theater, Trophy, Users,
 } from "lucide-react";
+
+const FACILITY_ICONS: Record<string, typeof Star> = { BookOpen, Monitor, FlaskConical, Hotel, Dumbbell, Theater };
 import {
   STATS, RECRUITERS, PLACEMENT_HIGHLIGHTS,
   FACULTY, FACILITIES,
@@ -22,6 +24,7 @@ import {
 import type { SiteImages, Testimonial, NewsItem, EventItem, Department, FacultyMember } from "@/lib/content-fns";
 import { DEPARTMENT_CONTENT } from "@/lib/department-content";
 import { getIcon } from "@/lib/icons";
+import { CAMPUS } from "@/lib/campus-images";
 import { Marquee } from "@/components/site/Marquee";
 import { useMutation } from "@tanstack/react-query";
 
@@ -62,19 +65,26 @@ export const Route = createFileRoute("/")({
 
 const HERO_DEFAULTS = [
   {
-    img: "/hero1.jpg",
+    img: CAMPUS.entranceGateStudents.src,
+    alt: CAMPUS.entranceGateStudents.alt,
+    // Keep the arch and the students in frame on narrow, tall phone screens.
+    focus: "50% 55%",
     eyebrow: "Admissions 2025–26 Open",
     title: "Empowering Minds, Shaping Futures.",
     sub: "Govt. Thirumagal Mills College, Gudiyattam — serving rural students with quality higher education since 1964.",
   },
   {
-    img: "/hero2.jpg",
+    img: CAMPUS.scienceBlockStudents.src,
+    alt: CAMPUS.scienceBlockStudents.alt,
+    focus: "45% 60%",
     eyebrow: "Affiliated to Thiruvalluvar University",
     title: "Where knowledge meets opportunity.",
     sub: "UG programmes in Science, Arts, Commerce & Management with experienced faculty and modern infrastructure.",
   },
   {
-    img: "/hero3.jpg",
+    img: CAMPUS.mathsBlock.src,
+    alt: CAMPUS.mathsBlock.alt,
+    focus: "40% 60%",
     eyebrow: "UGC Recognised Institution",
     title: "Discover. Learn. Grow.",
     sub: "Well-equipped labs, a rich library and vibrant campus life to nurture every student's potential.",
@@ -103,7 +113,7 @@ function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: strin
     io.observe(el);
     return () => io.disconnect();
   }, [value]);
-  return <div ref={ref} className="text-4xl md:text-5xl font-extrabold text-primary">{n.toLocaleString()}{suffix}</div>;
+  return <div ref={ref} className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-primary">{n.toLocaleString()}{suffix}</div>;
 }
 
 function QuickEnquiryForm() {
@@ -114,14 +124,14 @@ function QuickEnquiryForm() {
     onSuccess: () => setForm({ name: "", phone: "", email: "", course: "", message: "" }),
   });
   return mutation.isSuccess ? (
-    <div className="bg-card text-foreground rounded-2xl p-7 shadow-elegant text-center space-y-2">
+    <div className="bg-card text-foreground rounded-2xl p-5 sm:p-7 shadow-elegant text-center space-y-2">
       <div className="text-3xl">✅</div>
       <div className="font-bold text-primary">Enquiry submitted!</div>
       <div className="text-sm text-muted-foreground">Our team will get back to you within one business day.</div>
       <button onClick={() => mutation.reset()} className="mt-2 text-xs text-primary underline">Submit another</button>
     </div>
   ) : (
-    <form onSubmit={(e) => { e.preventDefault(); mutation.mutate(); }} className="bg-card text-foreground rounded-2xl p-7 shadow-elegant space-y-4">
+    <form onSubmit={(e) => { e.preventDefault(); mutation.mutate(); }} className="bg-card text-foreground rounded-2xl p-5 sm:p-7 shadow-elegant space-y-4">
       <h3 className="font-extrabold text-primary text-lg">Quick Enquiry</h3>
       <div className="grid sm:grid-cols-2 gap-3">
         <input required value={form.name} onChange={(e) => set("name", e.target.value)} className="w-full px-4 py-3 rounded-xl bg-secondary text-sm focus:outline-none focus:ring-2 focus:ring-gold" placeholder="Full name" />
@@ -153,18 +163,23 @@ function Index() {
   const faculty = dbFaculty.length > 0
     ? dbFaculty
     : (FACULTY.map((f, i) => ({ id: String(i + 1), ...f, image: null })) as FacultyMember[]);
-  const heroSlides = HERO_DEFAULTS.map((s, i) => ({
-    ...s,
-    img: (siteImages[`hero${i + 1}` as keyof SiteImages] as string | undefined) ?? s.img,
-    eyebrow: (siteImages[`hero${i + 1}Caption` as keyof SiteImages] as string | undefined) || s.eyebrow,
-  }));
-  const aboutImg = siteImages.aboutCampus ?? "/hello.jpg";
-  const welcomeImg = siteImages.welcomeImage ?? "/hello.jpg";
+  const heroSlides = HERO_DEFAULTS.map((s, i) => {
+    const uploaded = siteImages[`hero${i + 1}` as keyof SiteImages] as string | undefined;
+    return {
+      ...s,
+      img: uploaded ?? s.img,
+      // An uploaded slide isn't the photo the default alt text describes.
+      alt: uploaded ? "Govt. Thirumagal Mills College campus" : s.alt,
+      focus: uploaded ? "center" : s.focus,
+      eyebrow: (siteImages[`hero${i + 1}Caption` as keyof SiteImages] as string | undefined) || s.eyebrow,
+    };
+  });
+  const welcomeImg = siteImages.welcomeImage ?? CAMPUS.tamilResearchBlock.src;
 
   return (
     <div>
       {/* HERO */}
-      <section className="relative w-full overflow-hidden bg-primary-deep" style={{ height: "90vh", minHeight: "600px" }}>
+      <section className="relative w-full overflow-hidden bg-primary-deep h-[min(82svh,720px)] min-h-[520px] md:h-[85vh] md:min-h-[600px] md:max-h-[860px]">
         <Swiper
           modules={[Autoplay, EffectFade, Pagination, Navigation]}
           effect="fade"
@@ -178,28 +193,31 @@ function Index() {
               <div className="relative w-full h-full">
                 <img
                   src={s.img}
-                  alt="GTMC Campus"
+                  alt={s.alt}
                   className="absolute inset-0 w-full h-full animate-kenburns"
-                  style={{ objectFit: "cover", objectPosition: "center", display: "block" }}
+                  style={{ objectFit: "cover", objectPosition: s.focus, display: "block" }}
                   fetchPriority={i === 0 ? "high" : "auto"}
                   decoding="async"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                {/* Light overlays: shade only behind the copy so the photo stays bright. */}
+                <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />
+                {/* Phones: the copy spans the full width, so add a little even shade. */}
+                <div className="absolute inset-0 bg-black/20 md:hidden" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                 <div className="relative h-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
                   <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-3xl">
-                    <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-bold uppercase tracking-[0.22em] backdrop-blur">
+                    <span className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-black/35 border border-gold/50 text-gold text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.22em] backdrop-blur max-w-full">
                       <Sparkles className="size-3.5" /> {s.eyebrow}
                     </span>
-                    <h1 className="mt-6 text-3xl sm:text-5xl md:text-7xl font-extrabold text-white leading-[1.05] tracking-tight text-balance">
+                    <h1 className="mt-5 sm:mt-6 text-[2.1rem] sm:text-5xl md:text-6xl xl:text-7xl font-extrabold text-white leading-[1.05] tracking-tight text-balance [text-shadow:0_2px_18px_rgb(0_0_0/0.45)]">
                       {s.title}
                     </h1>
-                    <p className="mt-6 text-lg text-white/80 max-w-xl leading-relaxed">{s.sub}</p>
-                    <div className="mt-10 flex flex-wrap gap-4">
-                      <Link to="/admission" className="px-8 py-4 rounded-full bg-gold text-primary-deep font-bold shadow-gold hover:-translate-y-0.5 transition-all">
+                    <p className="mt-4 sm:mt-6 text-base sm:text-lg text-white/90 max-w-xl leading-relaxed [text-shadow:0_1px_10px_rgb(0_0_0/0.55)]">{s.sub}</p>
+                    <div className="mt-7 sm:mt-10 flex flex-wrap gap-3 sm:gap-4">
+                      <Link to="/admission" className="px-6 sm:px-8 py-3 sm:py-4 rounded-full bg-gold text-primary-deep font-bold shadow-gold hover:-translate-y-0.5 transition-all">
                         Apply Now
                       </Link>
-                      <Link to="/courses" className="px-8 py-4 rounded-full glass-dark text-white font-bold hover:bg-white/10 transition-all">
+                      <Link to="/courses/ug" className="px-6 sm:px-8 py-3 sm:py-4 rounded-full glass-dark text-white font-bold hover:bg-white/10 transition-all">
                         Explore Programmes
                       </Link>
                     </div>
@@ -212,20 +230,20 @@ function Index() {
       </section>
 
       {/* STATS */}
-      <section className="relative -mt-20 z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative -mt-12 sm:-mt-20 z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="glass rounded-3xl shadow-elegant grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden bg-border/40">
           {STATS.map((s) => (
-            <div key={s.label} className="bg-card p-8 text-center">
+            <div key={s.label} className="bg-card px-3 py-6 sm:p-8 text-center">
               <AnimatedCounter value={s.value} suffix={s.suffix} />
-              <div className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">{s.label}</div>
+              <div className="mt-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-muted-foreground">{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
       {/* ACCREDITATIONS */}
-      <section className="py-14">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-primary/60">
+      <section className="py-10 sm:py-14">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center items-center gap-x-8 gap-y-3 text-center text-primary/60">
           {["Thiruvalluvar University Affiliated", "UGC Recognised", "Govt. of Tamil Nadu", "AISHE Registered", "Directorate of Collegiate Education"].map((b) => (
             <span key={b} className="text-[11px] font-bold uppercase tracking-[0.25em]">{b}</span>
           ))}
@@ -233,18 +251,19 @@ function Index() {
       </section>
 
       {/* ABOUT */}
-      <Section className="grid lg:grid-cols-2 gap-16 items-center">
+      <Section className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <Reveal>
           <div className="relative w-full">
             <img
               src={welcomeImg}
-              alt="Welcome to GTMC"
+              alt={siteImages.welcomeImage ? "Govt. Thirumagal Mills College campus" : CAMPUS.tamilResearchBlock.alt}
               loading="lazy"
               decoding="async"
-              className="rounded-3xl shadow-elegant w-full h-auto block"
+              className="rounded-3xl shadow-elegant w-full aspect-[4/3] object-cover block"
             />
-            <div className="absolute -bottom-6 -right-6 glass rounded-2xl p-6 shadow-elegant w-56 hidden md:block">
-              <div className="flex items-center gap-3"><Trophy className="size-6 text-gold-deep" /><div className="text-xs text-muted-foreground">Est. 1964</div></div>
+            {/* Solid card: a translucent one picks up the photo's greens and blurs the text. */}
+            <div className="absolute -bottom-6 -right-6 bg-card border border-border rounded-2xl p-6 shadow-elegant w-56 hidden md:block">
+              <div className="flex items-center gap-3"><Trophy className="size-6 text-gold-deep" /><div className="text-xs font-semibold uppercase tracking-wider text-gold-deep">Est. 1964</div></div>
               <div className="text-2xl font-extrabold text-primary mt-2">60+ Years</div>
               <div className="text-xs text-muted-foreground">of academic excellence</div>
             </div>
@@ -279,7 +298,7 @@ function Index() {
 
       {/* ABOUT THE COLLEGE — campus description */}
       <section className="bg-gradient-soft border-y border-border">
-        <Section className="grid lg:grid-cols-2 gap-16 items-center">
+        <Section className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <Reveal>
             <SectionHeader eyebrow="About the College" title="A lush 47-acre campus built for excellence." />
             <p className="text-muted-foreground leading-relaxed text-lg">
@@ -302,13 +321,13 @@ function Index() {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 sm:gap-4">
               {[
                 { label: "Student Feedback", to: "/feedback", search: { tab: "STUDENT" } },
                 { label: "Parents Feedback", to: "/feedback", search: { tab: "PARENT" } },
                 { label: "Alumni Feedback", to: "/feedback", search: { tab: "ALUMNI" } },
                 { label: "Teachers / Public Feedback", to: "/feedback", search: { tab: "TEACHER_PUBLIC" } },
-                { label: "Grievance Cell", to: "/activities/grievance", search: {} },
+                { label: "Grievance Redressal (SGRC)", to: "/sgrc", search: {} },
                 { label: "Alumni Association", to: "/alumni", search: {} },
                 { label: "Academic Calendar", to: "/calender", search: {} },
                 { label: "SSR 2022 Final", to: "/compliance/ssr-files", search: {} },
@@ -329,9 +348,9 @@ function Index() {
       </section>
 
       {/* DEPARTMENTS */}
-      <section className="bg-gradient-soft border-y border-border">
+      <section>
         <Section>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-10 md:mb-12 [&>div:first-child]:mb-0">
             <SectionHeader
               eyebrow="Academics"
               title="Departments built for your future."
@@ -347,7 +366,7 @@ function Index() {
                   <Link
                     to="/departments/$deptId"
                     params={{ deptId: d.slug }}
-                    className="group block bg-card p-7 rounded-2xl shadow-card hover:shadow-elegant border border-border hover:border-gold/40 hover:-translate-y-1 transition-all h-full"
+                    className="group flex flex-col bg-card p-6 sm:p-7 rounded-2xl shadow-card hover:shadow-elegant border border-border hover:border-gold/40 hover:-translate-y-1 transition-all h-full"
                   >
                     <div className="size-12 rounded-xl bg-primary/5 grid place-items-center text-primary group-hover:bg-gradient-hero group-hover:text-gold transition-all">
                       <Icon className="size-5" />
@@ -355,7 +374,7 @@ function Index() {
                     {d.code && <div className="mt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-gold-deep">{d.code}</div>}
                     <h3 className="mt-1 font-bold text-primary text-lg leading-tight">{d.name}</h3>
                     <p className="mt-3 text-sm text-muted-foreground leading-relaxed line-clamp-3">{d.summary}</p>
-                    <div className="mt-5 text-xs font-bold text-primary inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <div className="mt-auto pt-5 text-xs font-bold text-primary inline-flex items-center gap-1 group-hover:gap-2 transition-all">
                       Explore <ChevronRight className="size-3.5" />
                     </div>
                   </Link>
@@ -373,7 +392,7 @@ function Index() {
           <div className="grid lg:grid-cols-5 gap-12 items-center">
             <div className="lg:col-span-2">
               <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-gold mb-3">Placements 2024</div>
-              <h2 className="text-4xl md:text-5xl font-extrabold text-balance">Top recruiters. Excellent career opportunities.</h2>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-balance">Top recruiters. Excellent career opportunities.</h2>
               <p className="mt-5 text-white/75 leading-relaxed max-w-md">
                 Our students are placed in 180+ companies including TCS, Infosys, Wipro, Cognizant and leading banks.
               </p>
@@ -383,8 +402,8 @@ function Index() {
             </div>
             <div className="lg:col-span-3 grid grid-cols-2 gap-4">
               {PLACEMENT_HIGHLIGHTS.map((h) => (
-                <div key={h.label} className="glass-dark rounded-2xl p-6">
-                  <div className="text-3xl md:text-4xl font-extrabold text-gold">{h.value}</div>
+                <div key={h.label} className="glass-dark rounded-2xl p-4 sm:p-6">
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gold">{h.value}</div>
                   <div className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">{h.label}</div>
                 </div>
               ))}
@@ -406,9 +425,9 @@ function Index() {
       <Section className="grid lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2">
           <div className="flex items-end justify-between gap-4">
-            <SectionHeader eyebrow="Newsroom" title="Latest news & announcements." />
+            <SectionHeader compact eyebrow="Newsroom" title="Latest news & announcements." />
             {news.length > 0 && (
-              <Link to="/news" className="mb-12 text-sm font-bold text-gold-deep underline underline-offset-8 shrink-0">All news</Link>
+              <Link to="/news" className="mb-8 md:mb-12 text-sm font-bold text-gold-deep underline underline-offset-8 shrink-0">All news</Link>
             )}
           </div>
           <div className="space-y-4">
@@ -437,9 +456,9 @@ function Index() {
         </div>
         <div>
           <div className="flex items-end justify-between gap-4">
-            <SectionHeader eyebrow="What's on" title="Upcoming events." />
+            <SectionHeader compact eyebrow="What's on" title="Upcoming events." />
             {events.length > 0 && (
-              <Link to="/events" className="mb-12 text-sm font-bold text-gold-deep underline underline-offset-8 shrink-0">All</Link>
+              <Link to="/events" className="mb-8 md:mb-12 text-sm font-bold text-gold-deep underline underline-offset-8 shrink-0">All</Link>
             )}
           </div>
           <div className="space-y-3">
@@ -471,15 +490,18 @@ function Index() {
         <Section>
           <SectionHeader eyebrow="Campus Life" title="Facilities that inspire." desc="A vibrant campus designed for learning, growth and holistic development." />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FACILITIES.map((f, i) => (
+            {FACILITIES.map((f, i) => {
+              const Icon = FACILITY_ICONS[f.icon] ?? Star;
+              return (
               <Reveal key={f.title} delay={i * 0.05}>
-                <div className="p-7 rounded-2xl bg-card border border-border shadow-card hover:shadow-elegant hover:-translate-y-1 transition-all h-full">
-                  <div className="size-12 rounded-xl bg-gradient-gold grid place-items-center text-primary-deep"><Star className="size-5" /></div>
+                <div className="p-6 sm:p-7 rounded-2xl bg-card border border-border shadow-card hover:shadow-elegant hover:-translate-y-1 transition-all h-full">
+                  <div className="size-12 rounded-xl bg-gradient-gold grid place-items-center text-primary-deep"><Icon className="size-5" /></div>
                   <h3 className="mt-5 font-bold text-primary text-lg">{f.title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
                 </div>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
         </Section>
       </section>
@@ -542,12 +564,12 @@ function Index() {
 
       {/* ADMISSION CTA + ENQUIRY */}
       <Section>
-        <div className="rounded-[2rem] bg-gradient-hero text-primary-foreground p-10 md:p-16 relative overflow-hidden shadow-elegant">
+        <div className="rounded-3xl md:rounded-[2rem] bg-gradient-hero text-primary-foreground p-5 sm:p-10 md:p-16 relative overflow-hidden shadow-elegant">
           <div className="absolute -top-20 -right-20 size-80 bg-gold/20 rounded-full blur-3xl animate-glow" />
-          <div className="grid lg:grid-cols-2 gap-12 items-center relative">
-            <div>
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center relative">
+            <div className="px-1 sm:px-0 pt-2 sm:pt-0">
               <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-gold mb-4">Admissions 2025–26</div>
-              <h2 className="text-4xl md:text-5xl font-extrabold leading-tight text-balance">Your future starts with one application.</h2>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-balance">Your future starts with one application.</h2>
               <p className="mt-5 text-white/80 max-w-md leading-relaxed">Admission is made purely on the basis of Merit subject to the rule of reservation of the Government of Tamil Nadu — 31% OC, 26.5% BC, 20% MBC/DNC, 15% SC, 3% SCA, 1% ST.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link to="/admission" className="px-7 py-3.5 rounded-full bg-gold text-primary-deep font-bold hover:-translate-y-0.5 transition-transform">Apply Now</Link>
