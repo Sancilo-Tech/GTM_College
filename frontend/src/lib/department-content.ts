@@ -562,9 +562,9 @@ const mathsFaculty: DeptStaff[] = [
   },
   {
     sno: 4,
-    name: "Prof. S. SENTHILKUMAR",
-    qualification: "M.Sc., M. Phil.,",
-    designation: "ASSISTANT PROFESSOR",
+    name: "Dr. S. SENTHILKUMAR",
+    qualification: "M.Sc., M. Phil., Ph.D.",
+    designation: "ASSOCIATE PROFESSOR",
     shift: "Shift I",
   },
   {
@@ -666,11 +666,11 @@ const mathsSupervisors: DeptSupervisor[] = [
   },
   {
     sno: 4,
-    name: "Prof. S. SENTHILKUMAR",
-    qualification: "M.Sc., M. Phil.,",
-    designation: "ASSISTANT PROFESSOR",
+    name: "Dr. S. SENTHILKUMAR",
+    qualification: "M.Sc., M. Phil., Ph.D.",
+    designation: "ASSOCIATE PROFESSOR",
     mphil: "Yes",
-    phd: "--",
+    phd: "Yes",
   },
   {
     sno: 5,

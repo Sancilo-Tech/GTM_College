@@ -20,7 +20,7 @@ const SPACES: { photo: CampusPhoto; title: string; desc: string }[] = [
 const FACTS = [
   { k: "47.26", v: "Acres of green campus" },
   { k: "1964", v: "Year established" },
-  { k: "12+", v: "Academic departments" },
+  { k: "13", v: "Academic departments" },
   { k: "2", v: "Shifts of classes" },
 ];
 

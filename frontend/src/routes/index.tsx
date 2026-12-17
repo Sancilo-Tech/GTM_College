@@ -174,7 +174,7 @@ function Index() {
       eyebrow: (siteImages[`hero${i + 1}Caption` as keyof SiteImages] as string | undefined) || s.eyebrow,
     };
   });
-  const welcomeImg = siteImages.welcomeImage ?? CAMPUS.tamilResearchBlock.src;
+  const welcomeImg = siteImages.welcomeImage ?? CAMPUS.entranceGate.src;
 
   return (
     <div>
@@ -256,7 +256,7 @@ function Index() {
           <div className="relative w-full">
             <img
               src={welcomeImg}
-              alt={siteImages.welcomeImage ? "Govt. Thirumagal Mills College campus" : CAMPUS.tamilResearchBlock.alt}
+              alt={siteImages.welcomeImage ? "Govt. Thirumagal Mills College campus" : CAMPUS.entranceGate.alt}
               loading="lazy"
               decoding="async"
               className="rounded-3xl shadow-elegant w-full aspect-[4/3] object-cover block"
@@ -282,7 +282,7 @@ function Index() {
               { i: Award, t: "UGC Recognised" },
               { i: Users, t: "100+ Qualified Faculty" },
               { i: Building2, t: "Government Institution" },
-              { i: BookOpen, t: "12 Departments" },
+              { i: BookOpen, t: "13 Departments" },
             ].map(({ i: I, t }) => (
               <div key={t} className="flex items-center gap-3 p-4 rounded-2xl bg-secondary">
                 <div className="size-10 rounded-xl bg-gradient-hero grid place-items-center text-gold"><I className="size-5" /></div>
@@ -344,6 +344,30 @@ function Index() {
               ))}
             </div>
           </Reveal>
+
+          {/* Campus facilities: real photos of the library, canteen and playground */}
+          <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4 sm:gap-5">
+            {[
+              { photo: CAMPUS.libraryReadingHall2, title: "Library" },
+              { photo: CAMPUS.canteen, title: "Canteen" },
+              { photo: CAMPUS.playground, title: "Playground" },
+            ].map(({ photo, title }, i) => (
+              <Reveal key={title} delay={i * 0.06}>
+                <figure className="group relative overflow-hidden rounded-3xl bg-muted shadow-card">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="block w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary-deep/85 to-transparent px-5 pt-10 pb-4 text-base font-bold text-white">
+                    {title}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
         </Section>
       </section>
 

@@ -44,8 +44,6 @@ export const NAV: NavItem[] = [
     to: "/calender",
     children: [
       { label: "Academic Calendar", to: "/calender", desc: "Official session timelines" },
-      { label: "Departments", to: "/departments", desc: "Science, Arts, Commerce & Management" },
-      { label: "Faculty", to: "/faculty", desc: "Faculty profiles and bio-data" },
       { label: "Library", to: "/library", desc: "Digital + physical knowledge hub" },
     ],
   },
@@ -261,10 +259,10 @@ export const TICKER = [
 ];
 
 export const STATS = [
-  { value: 50, suffix: "+", label: "Years of Excellence" },
+  { value: 60, suffix: "+", label: "Years of Excellence" },
   { value: 100, suffix: "+", label: "Qualified Faculty" },
   { value: 3000, suffix: "+", label: "Active Students" },
-  { value: 20, suffix: "+", label: "Programmes Offered" },
+  { value: 33, suffix: "", label: "Programmes Offered" },
 ];
 
 export const DEPARTMENTS = [

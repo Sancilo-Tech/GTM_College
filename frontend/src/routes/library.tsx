@@ -127,8 +127,8 @@ function LibraryPage() {
               <div>
                 <h3 className="font-bold text-primary text-lg">Librarian In-charge</h3>
                 <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-                  <span className="font-semibold text-foreground block">Mr. S. SENTHILKUMAR</span>
-                  Assistant Professor,<br />Department of Mathematics
+                  <span className="font-semibold text-foreground block">Dr. S. SENTHILKUMAR</span>
+                  Associate Professor,<br />Department of Mathematics
                 </p>
               </div>
             </div>
