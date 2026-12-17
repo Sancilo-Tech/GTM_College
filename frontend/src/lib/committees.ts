@@ -68,7 +68,7 @@ export const COMMITTEE_DEFAULTS: Record<CommitteeKey, CommitteeData> = {
       member(13, "Dr. Sujatha", "Head, Dept. of Botany (I/C)"),
       member(14, "Dr. K. Arulanandam", "Head, Dept. of Computer Science (I/C)"),
       member(15, "Dr. Chakravarthy", "Physical Director"),
-      member(16, "Prof. S. Senthilkumar", "Librarian (I/C)"),
+      member(16, "Dr. S. Senthilkumar", "Librarian (I/C)"),
     ],
     contactTitle: "",
     contact: "",

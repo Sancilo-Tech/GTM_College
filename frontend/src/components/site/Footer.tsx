@@ -8,7 +8,6 @@ const cols = [
     links: [
       { label: "Courses", to: "/courses/ug" },
       { label: "Departments", to: "/departments" },
-      { label: "Faculty", to: "/faculty" },
       { label: "Library", to: "/library" },
     ],
   },
