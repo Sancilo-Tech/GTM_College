@@ -69,8 +69,8 @@ function AnnouncementsPage() {
   }
 
   return (
-    <div className="p-8">
-      <div className="flex items-center justify-between mb-8">
+    <div className="p-4 sm:p-6 lg:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div>
           <h1 className="text-2xl font-extrabold text-foreground">Announcements Ticker</h1>
           <p className="text-muted-foreground text-sm mt-1">
@@ -112,12 +112,13 @@ function AnnouncementsPage() {
 
       <div className="space-y-3">
         {items.map((item: Ann, i: number) => (
-          <div key={item.id} className="bg-card rounded-2xl border border-border p-5 flex items-center gap-4">
+          <div key={item.id} className="bg-card rounded-2xl border border-border p-4 sm:p-5 flex flex-wrap items-center gap-x-4 gap-y-3">
             <div className="size-8 rounded-lg bg-secondary grid place-items-center text-xs font-bold text-muted-foreground shrink-0">
               {item.order}
             </div>
-            <p className={`flex-1 text-sm ${item.active ? "text-foreground" : "text-muted-foreground line-through"}`}>{item.text}</p>
-            <div className="flex items-center gap-1 shrink-0">
+            <p className={`flex-1 min-w-0 basis-40 text-sm ${item.active ? "text-foreground" : "text-muted-foreground line-through"}`}>{item.text}</p>
+            {/* On a phone the buttons take their own line under the text instead of pushing past the edge. */}
+            <div className="flex items-center justify-end gap-1 shrink-0 w-full border-t border-border pt-3 sm:w-auto sm:border-0 sm:pt-0">
               <button onClick={() => reorder(i, -1)} disabled={i === 0} className="p-2 rounded-lg hover:bg-secondary disabled:opacity-30" title="Move up">
                 <ArrowUp className="size-4" />
               </button>
@@ -127,10 +128,10 @@ function AnnouncementsPage() {
               <button onClick={() => toggleActive(item)} className="p-2 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors" title={item.active ? "Deactivate" : "Activate"}>
                 {item.active ? <ToggleRight className="size-5 text-green-500" /> : <ToggleLeft className="size-5" />}
               </button>
-              <button onClick={() => openEdit(item)} className="p-2 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
+              <button aria-label="Edit announcement" title="Edit announcement" onClick={() => openEdit(item)} className="p-2 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
                 <Pencil className="size-4" />
               </button>
-              <button onClick={() => handleDelete(item.id)} className="p-2 rounded-lg hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors">
+              <button aria-label="Delete announcement" title="Delete announcement" onClick={() => handleDelete(item.id)} className="p-2 rounded-lg hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors">
                 <Trash2 className="size-4" />
               </button>
             </div>

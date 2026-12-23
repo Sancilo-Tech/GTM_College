@@ -1,8 +1,9 @@
 import {
-  Atom, Award, BookOpen, Briefcase, Calculator, Calendar, CheckCircle, Compass, Cpu, Dna,
-  Eye, FlaskConical, Globe, GraduationCap, Landmark, Languages, Laptop, Layers, Leaf,
-  Library, Microscope, Milestone, Monitor, Users, Shield, Sparkles, Sprout, Target,
-  TrendingUp,
+  AlertTriangle, Atom, Award, BookOpen, Bookmark, BrainCircuit, Briefcase, Calculator,
+  Calendar, CheckCircle, Clock, Compass, Cpu, Dna, Dumbbell, Eye, FlaskConical, Gavel, Globe,
+  GraduationCap, Heart, HeartHandshake, HeartPulse, Landmark, Languages, Laptop, Layers,
+  Leaf, Library, MapPin, Microscope, Milestone, Monitor, Scale, Users, Shield, ShieldAlert,
+  Sparkles, Sprout, Target, TrendingUp, Trophy,
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 
@@ -12,10 +13,11 @@ import type { ComponentType, SVGProps } from "react";
  * resolve names through this map instead.
  */
 export const ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
-  Atom, Award, BookOpen, Briefcase, Calculator, Calendar, CheckCircle, Compass, Cpu, Dna,
-  Eye, FlaskConical, Globe, GraduationCap, Landmark, Languages, Laptop, Layers, Leaf,
-  Library, Microscope, Milestone, Monitor, Users, Shield, Sparkles, Sprout, Target,
-  TrendingUp,
+  AlertTriangle, Atom, Award, BookOpen, Bookmark, BrainCircuit, Briefcase, Calculator,
+  Calendar, CheckCircle, Clock, Compass, Cpu, Dna, Dumbbell, Eye, FlaskConical, Gavel, Globe,
+  GraduationCap, Heart, HeartHandshake, HeartPulse, Landmark, Languages, Laptop, Layers,
+  Leaf, Library, MapPin, Microscope, Milestone, Monitor, Scale, Users, Shield, ShieldAlert,
+  Sparkles, Sprout, Target, TrendingUp, Trophy,
 };
 
 export const ICON_NAMES = Object.keys(ICONS);

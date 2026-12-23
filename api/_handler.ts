@@ -125,6 +125,33 @@ function pick<T extends object>(source: Record<string, unknown>, out: T): T {
   return Object.fromEntries(Object.entries(out).filter(([k]) => source[k] !== undefined)) as T;
 }
 
+/** Slugs the activities route keeps for itself (`/activities/grievance` redirects to SGRC). */
+const RESERVED_ACTIVITY_SLUGS = new Set(["grievance"]);
+
+/** One entry of the Activities list, as stored in the `activities` SiteContent row. */
+function activityPayload(raw: unknown) {
+  const a = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const slug = asString(a.slug)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return {
+    id: asString(a.id) || slug,
+    slug,
+    label: asString(a.label).trim(),
+    desc: asString(a.desc),
+    eyebrow: asString(a.eyebrow),
+    title: asString(a.title),
+    subtitle: asString(a.subtitle),
+    image: asString(a.image),
+    imageCaption: asString(a.imageCaption),
+    blocks: asArray(a.blocks),
+    aside: asArray(a.aside),
+    documents: asArray(a.documents),
+    active: a.active !== false,
+  };
+}
+
 function newsPayload(body: Record<string, unknown> = {}) {
   return pick(body, {
     date: asString(body.date),
@@ -507,6 +534,42 @@ export async function handleApiRequest(ctx: ApiContext): Promise<ApiResult> {
         create: { section: "faculty", data },
       });
       return json({ ok: true });
+    }
+
+    // ── Activities ────────────────────────────────────────────────────────────
+    // The whole Activities menu lives in one SiteContent row, in menu order.
+    // `null` means no admin has saved it yet: the site then shows its built-in pages.
+    if (route === "activities" || route === "activities/all") {
+      const all = route === "activities/all";
+      if (all) await requireAdmin(ctx);
+      const row = await prisma.siteContent.findUnique({ where: { section: "activities" } });
+      if (!row || !Array.isArray(row.data)) return json(null);
+      const list = row.data as ({ active?: boolean } | null)[];
+      return json(all ? list : list.filter((a) => a?.active !== false));
+    }
+    if (route === "activities/save") {
+      await requireAdmin(ctx);
+      if (!Array.isArray(ctx.body?.data)) return json({ message: "Activities list is required" }, 400);
+      const data = (ctx.body.data as unknown[]).map(activityPayload);
+      const seen = new Set<string>();
+      for (const a of data) {
+        const name = a.label || a.title || "An activity";
+        if (!a.label) return json({ message: `${name} needs a menu name` }, 400);
+        if (!a.slug) return json({ message: `${name} needs a page address` }, 400);
+        if (RESERVED_ACTIVITY_SLUGS.has(a.slug)) {
+          return json({ message: `"${a.slug}" is reserved — choose another page address for ${name}` }, 400);
+        }
+        if (seen.has(a.slug)) {
+          return json({ message: `Two activities share the page address "${a.slug}"` }, 409);
+        }
+        seen.add(a.slug);
+      }
+      await prisma.siteContent.upsert({
+        where: { section: "activities" },
+        update: { data },
+        create: { section: "activities", data },
+      });
+      return json(data);
     }
 
     // ── Courses ───────────────────────────────────────────────────────────

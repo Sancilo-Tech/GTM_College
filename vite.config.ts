@@ -14,6 +14,9 @@ export default defineConfig({
     TanStackRouterVite({
       routesDirectory: "./src/routes",
       generatedRouteTree: "./src/routeTree.gen.ts",
+      // Each page's screen is built as its own file and fetched on first
+      // visit, so a visitor to the home page never downloads the admin panel.
+      autoCodeSplitting: true,
     }),
     viteReact(),
   ],
@@ -23,6 +26,20 @@ export default defineConfig({
   build: {
     outDir: "../dist",
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        // Libraries change far less often than pages; kept in their own files
+        // they stay in the browser cache across deployments.
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return "react";
+          if (id.includes("node_modules/@tanstack/")) return "tanstack";
+          if (/node_modules\/(framer-motion|motion-dom|motion-utils)\//.test(id)) return "motion";
+          // One file for every icon in use, instead of a tiny request per icon.
+          if (id.includes("node_modules/lucide-react/")) return "icons";
+        },
+      },
+    },
   },
   server: {
     host: "::",

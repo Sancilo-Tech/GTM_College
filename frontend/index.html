@@ -3,14 +3,39 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#03114c" />
     <title>GTM COLLEGE — Empowering Minds, Shaping Futures</title>
     <meta name="description" content="Premier Arts &amp; Science institution offering UG &amp; PG programmes in Science, Arts, Commerce &amp; Management. Est. 1964. Affiliated to Thiruvalluvar University." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://res.cloudinary.com" />
+    <!-- The heading font loads without holding up the first paint; text shows in a fallback until it arrives. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" /></noscript>
+    <!-- Shown the instant the page opens, until the app has loaded and takes over #root. -->
+    <style>
+      .boot { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; background: #f9fcff; color: #03114c; text-align: center; font-family: "Oswald", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; }
+      .boot-name { font-weight: 700; font-size: clamp(18px, 4.4vw, 34px); letter-spacing: 0.01em; line-height: 1.15; text-transform: uppercase; }
+      .boot-place { font: 600 clamp(12px, 2.6vw, 16px) / 1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #4f5f74; }
+      .boot-track { margin-top: 14px; width: min(220px, 60vw); height: 3px; border-radius: 3px; background: #e2e8f1; overflow: hidden; }
+      .boot-track::after { content: ""; display: block; width: 40%; height: 100%; border-radius: 3px; background: #ddb049; animation: boot-slide 1.1s ease-in-out infinite; }
+      /* Held back for a moment: a page that loads quickly never flashes this at all. */
+      .boot > * { opacity: 0; animation: boot-in 0.25s ease-out 0.35s forwards; }
+      @keyframes boot-in { to { opacity: 1; } }
+      @keyframes boot-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { .boot-track::after { animation: none; width: 100%; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" role="status" aria-live="polite">
+        <div class="boot-name">Government Thirumagal Mills College</div>
+        <div class="boot-place">Gudiyattam, Vellore Dist – 632 602</div>
+        <div class="boot-track" aria-hidden="true"></div>
+        <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Loading…</span>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

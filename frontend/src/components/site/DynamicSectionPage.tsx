@@ -16,7 +16,7 @@ function toDownloadUrl(url: string) {
     : url;
 }
 
-function PdfTable({ pdfs, title }: { pdfs: PdfEntry[]; title: string }) {
+export function PdfTable({ pdfs, title }: { pdfs: PdfEntry[]; title: string }) {
   if (!pdfs || pdfs.length === 0) return null;
   return (
     <div className="border border-border rounded-2xl overflow-hidden bg-card shadow-sm">

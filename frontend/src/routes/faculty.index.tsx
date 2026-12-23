@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site-data";
 import { loadFaculty } from "@/lib/faculty";
 import type { FacultyProfile } from "@/lib/faculty";
 import { ArrowRight, GraduationCap, Search } from "lucide-react";
+import { sized } from "@/lib/image";
 
 export const Route = createFileRoute("/faculty/")({
   head: () => ({
@@ -95,7 +96,7 @@ function FacultyPage() {
                   <div className="aspect-[4/3] bg-gradient-to-br from-primary/10 via-gold/10 to-primary/5 grid place-items-center overflow-hidden">
                     {f.image ? (
                       <img
-                        src={f.image}
+                        src={sized(f.image, 800)}
                         alt={f.name}
                         className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
                         loading="lazy"

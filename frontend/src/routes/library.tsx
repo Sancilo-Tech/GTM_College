@@ -60,6 +60,7 @@ import {
   UserCheck,
   FileText
 } from "lucide-react";
+import { sized } from "@/lib/image";
 
 export const Route = createFileRoute("/library")({
   head: () => ({
@@ -147,7 +148,7 @@ function LibraryPage() {
               <Reveal delay={i * 0.08}>
                 <figure className="relative overflow-hidden rounded-3xl bg-muted shadow-card">
                   <img
-                    src={photo.src}
+                    src={sized(photo.src, 800)}
                     alt={photo.alt}
                     loading="lazy"
                     decoding="async"

@@ -91,7 +91,7 @@ function AdminAlumniPage() {
   }
 
   return (
-    <div className="p-8 max-w-4xl">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-4xl">
       <div className="mb-6 flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl font-extrabold text-foreground">Alumni Association</h1>
@@ -130,7 +130,7 @@ function AdminAlumniPage() {
             <div key={i} className="rounded-xl border border-border p-4 space-y-3 bg-secondary/30">
               <div className="flex items-center justify-between gap-2">
                 <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Section {i + 1}</label>
-                <button onClick={() => update("sections", data.sections.filter((_, idx) => idx !== i))} className="size-7 grid place-items-center rounded-lg hover:bg-red-50 text-red-500">
+                <button aria-label="Remove section" title="Remove section" onClick={() => update("sections", data.sections.filter((_, idx) => idx !== i))} className="size-7 grid place-items-center rounded-lg hover:bg-red-50 text-red-500">
                   <Trash2 className="size-3.5" />
                 </button>
               </div>
@@ -152,7 +152,7 @@ function AdminAlumniPage() {
             <div key={i} className="flex gap-2 items-start">
               <span className="text-xs font-bold text-muted-foreground mt-2.5 w-5 shrink-0">{i + 1}.</span>
               <input value={obj} onChange={(e) => updateObjective(i, e.target.value)} className={INPUT + " flex-1"} />
-              <button onClick={() => update("objectives", data.objectives.filter((_, idx) => idx !== i))} className="size-9 grid place-items-center rounded-xl hover:bg-red-50 text-red-500 shrink-0 mt-0.5">
+              <button aria-label="Remove objective" title="Remove objective" onClick={() => update("objectives", data.objectives.filter((_, idx) => idx !== i))} className="size-9 grid place-items-center rounded-xl hover:bg-red-50 text-red-500 shrink-0 mt-0.5">
                 <Trash2 className="size-4" />
               </button>
             </div>
@@ -180,7 +180,7 @@ function AdminAlumniPage() {
               <div key={i} className="rounded-xl border border-border bg-secondary/30 overflow-hidden">
                 <div className="aspect-video relative">
                   <img src={img.url} alt={img.caption} className="w-full h-full object-cover" />
-                  <button onClick={() => removeImage(i)} className="absolute top-2 right-2 size-7 rounded-full bg-red-500 text-white grid place-items-center hover:bg-red-600">
+                  <button aria-label="Remove photo" title="Remove photo" onClick={() => removeImage(i)} className="absolute top-2 right-2 size-7 rounded-full bg-red-500 text-white grid place-items-center hover:bg-red-600">
                     <Trash2 className="size-3.5" />
                   </button>
                 </div>

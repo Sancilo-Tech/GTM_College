@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade, Pagination, Navigation } from "swiper/modules";
@@ -22,11 +22,12 @@ import {
   getSiteImages, getTestimonials, submitEnquiry, getNews, getEvents, getDepartments, getFaculty,
 } from "@/lib/content-fns";
 import type { SiteImages, Testimonial, NewsItem, EventItem, Department, FacultyMember } from "@/lib/content-fns";
-import { DEPARTMENT_CONTENT } from "@/lib/department-content";
+import { bundledDepartments } from "@/lib/department-fallback";
 import { getIcon } from "@/lib/icons";
 import { CAMPUS } from "@/lib/campus-images";
 import { Marquee } from "@/components/site/Marquee";
 import { useMutation } from "@tanstack/react-query";
+import { sized, sizedSet } from "@/lib/image";
 
 type HomeData = {
   images: SiteImages;
@@ -49,7 +50,15 @@ export const Route = createFileRoute("/")({
       getDepartments().catch(() => []),
       getFaculty().catch(() => []),
     ]);
-    return { images, testimonials, news, events, departments, faculty };
+    return {
+      images,
+      testimonials,
+      news,
+      events,
+      // The bundled copy is only a safety net for a cold/unreachable database.
+      departments: departments.length > 0 ? departments : await bundledDepartments(),
+      faculty,
+    };
   },
   head: () => ({
     meta: [
@@ -154,12 +163,8 @@ function QuickEnquiryForm() {
 function Index() {
   const {
     images: siteImages, testimonials, news, events,
-    departments: dbDepartments, faculty: dbFaculty,
+    departments, faculty: dbFaculty,
   } = Route.useLoaderData() as HomeData;
-  // The bundled copy is only a safety net for a cold/unreachable database.
-  const departments = dbDepartments.length > 0
-    ? dbDepartments
-    : (DEPARTMENT_CONTENT.filter((d) => d.active).map((d) => ({ id: d.slug, ...d })) as Department[]);
   const faculty = dbFaculty.length > 0
     ? dbFaculty
     : (FACULTY.map((f, i) => ({ id: String(i + 1), ...f, image: null })) as FacultyMember[]);
@@ -192,7 +197,9 @@ function Index() {
             <SwiperSlide key={i} className="w-full h-full">
               <div className="relative w-full h-full">
                 <img
-                  src={s.img}
+                  src={sized(s.img, 1600)}
+                  srcSet={sizedSet(s.img)}
+                  sizes="100vw"
                   alt={s.alt}
                   className="absolute inset-0 w-full h-full animate-kenburns"
                   style={{ objectFit: "cover", objectPosition: s.focus, display: "block" }}
@@ -205,7 +212,7 @@ function Index() {
                 <div className="absolute inset-0 bg-black/20 md:hidden" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                 <div className="relative h-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
-                  <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-3xl">
+                  <m.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-3xl">
                     <span className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-black/35 border border-gold/50 text-gold text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.22em] backdrop-blur max-w-full">
                       <Sparkles className="size-3.5" /> {s.eyebrow}
                     </span>
@@ -221,7 +228,7 @@ function Index() {
                         Explore Programmes
                       </Link>
                     </div>
-                  </motion.div>
+                  </m.div>
                 </div>
               </div>
             </SwiperSlide>
@@ -255,7 +262,7 @@ function Index() {
         <Reveal>
           <div className="relative w-full">
             <img
-              src={welcomeImg}
+              src={sized(welcomeImg, 800)}
               alt={siteImages.welcomeImage ? "Govt. Thirumagal Mills College campus" : CAMPUS.entranceGate.alt}
               loading="lazy"
               decoding="async"
@@ -355,7 +362,7 @@ function Index() {
               <Reveal key={title} delay={i * 0.06}>
                 <figure className="group relative overflow-hidden rounded-3xl bg-muted shadow-card">
                   <img
-                    src={photo.src}
+                    src={sized(photo.src, 800)}
                     alt={photo.alt}
                     loading="lazy"
                     decoding="async"
@@ -540,7 +547,7 @@ function Index() {
                 <div className="flex items-center gap-4">
                   <div className="size-14 rounded-full bg-gradient-hero grid place-items-center text-gold font-extrabold text-lg overflow-hidden shrink-0">
                     {f.image ? (
-                      <img src={f.image} alt={f.name} className="w-full h-full object-cover object-top" loading="lazy" />
+                      <img src={sized(f.image, 800)} alt={f.name} className="w-full h-full object-cover object-top" loading="lazy" decoding="async" />
                     ) : (
                       (f.name.split(" ").filter(Boolean).slice(-1)[0]?.[0] ?? "?")
                     )}

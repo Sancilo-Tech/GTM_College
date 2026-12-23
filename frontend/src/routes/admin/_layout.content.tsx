@@ -104,7 +104,7 @@ function ContentPage() {
   }
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-8">
         <h1 className="text-2xl font-extrabold text-foreground">Site Content</h1>
         <p className="text-muted-foreground text-sm mt-1">Edit dynamic content sections. Changes go live immediately.</p>

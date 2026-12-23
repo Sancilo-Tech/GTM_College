@@ -77,7 +77,7 @@ function CourseRow<T extends UgCourse | PgCourse>({
           />
         </div>
       ))}
-      <button onClick={onRemove} className="flex items-center justify-center size-9 rounded-xl hover:bg-red-50 text-red-500 shrink-0 mt-4">
+      <button aria-label="Remove row" title="Remove row" onClick={onRemove} className="flex items-center justify-center size-9 rounded-xl hover:bg-red-50 text-red-500 shrink-0 mt-4">
         <Trash2 className="size-4" />
       </button>
     </div>
@@ -118,10 +118,10 @@ function ResearchDeptRow({
             </select>
           </div>
         </div>
-        <button onClick={() => setOpen((v) => !v)} className="size-8 grid place-items-center rounded-lg hover:bg-secondary text-muted-foreground">
+        <button aria-expanded={open} aria-label={open ? "Hide programmes" : "Show programmes"} title={open ? "Hide programmes" : "Show programmes"} onClick={() => setOpen((v) => !v)} className="size-8 grid place-items-center rounded-lg hover:bg-secondary text-muted-foreground">
           {open ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
         </button>
-        <button onClick={onRemove} className="size-8 grid place-items-center rounded-lg hover:bg-red-50 text-red-500">
+        <button aria-label="Remove department" title="Remove department" onClick={onRemove} className="size-8 grid place-items-center rounded-lg hover:bg-red-50 text-red-500">
           <Trash2 className="size-4" />
         </button>
       </div>
@@ -136,7 +136,7 @@ function ResearchDeptRow({
                   <input value={prog[f]} onChange={(e) => updateProgram(i, f, e.target.value)} className={INPUT} />
                 </div>
               ))}
-              <button onClick={() => removeProgram(i)} className="size-8 grid place-items-center rounded-lg hover:bg-red-50 text-red-500 mt-4">
+              <button aria-label="Remove programme" title="Remove programme" onClick={() => removeProgram(i)} className="size-8 grid place-items-center rounded-lg hover:bg-red-50 text-red-500 mt-4">
                 <Trash2 className="size-3.5" />
               </button>
             </div>
@@ -190,7 +190,7 @@ function AdminCoursesPage() {
   }
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-6 flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl font-extrabold text-foreground">Courses</h1>

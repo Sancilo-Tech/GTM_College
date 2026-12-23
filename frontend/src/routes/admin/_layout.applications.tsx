@@ -58,7 +58,7 @@ function ApplicationsPage() {
   ];
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-8">
         <h1 className="text-2xl font-extrabold text-foreground">Applications</h1>
         <p className="text-muted-foreground text-sm mt-1">Review and manage student admission applications</p>
@@ -119,12 +119,12 @@ function ApplicationsPage() {
                   <td className="px-4 py-4 font-medium">{app.boardPercent}%</td>
                   <td className="px-4 py-4 text-xs text-muted-foreground">{new Date(app.submittedAt).toLocaleDateString("en-IN")}</td>
                   <td className="px-4 py-4">
-                    <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${STATUS_COLORS[app.status]}`}>
+                    <span className={`whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-bold ${STATUS_COLORS[app.status]}`}>
                       {STATUS_LABELS[app.status]}
                     </span>
                   </td>
                   <td className="px-4 py-4">
-                    <button onClick={() => { setSelected(app); setNote(app.adminNote ?? ""); }}
+                    <button aria-label="View application" title="View application" onClick={() => { setSelected(app); setNote(app.adminNote ?? ""); }}
                       className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
                       <Eye className="size-4" />
                     </button>
@@ -148,7 +148,7 @@ function ApplicationsPage() {
                 <h2 className="font-extrabold text-xl text-foreground">{selected.student?.name}</h2>
                 <p className="text-sm text-muted-foreground">{selected.student?.email} · {selected.student?.phone}</p>
               </div>
-              <span className={`px-3 py-1 rounded-full text-xs font-bold ${STATUS_COLORS[selected.status]}`}>{STATUS_LABELS[selected.status]}</span>
+              <span className={`whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold ${STATUS_COLORS[selected.status]}`}>{STATUS_LABELS[selected.status]}</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-sm">

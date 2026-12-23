@@ -2,15 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { loadFaculty } from "@/lib/faculty";
-import { motion } from "framer-motion";
 import { PageHero, Section, Reveal } from "@/components/site/PageShell";
 import { SITE } from "@/lib/site-data";
 import { getDepartment, getDepartments } from "@/lib/content-fns";
 import type { Department } from "@/lib/content-fns";
-import { findDepartmentContent } from "@/lib/department-content";
+import { bundledDepartment } from "@/lib/department-fallback";
 import type { DeptBlock, DeptStaff, DeptSupervisor } from "@/lib/department-content";
-import { getIcon } from "@/lib/icons";
-import { RichText } from "@/components/site/RichText";
+import { BlockGrid } from "@/components/site/ContentBlocks";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -22,6 +20,7 @@ import {
 } from "lucide-react";
 import { CAMPUS } from "@/lib/campus-images";
 import type { CampusPhoto } from "@/lib/campus-images";
+import { sized, sizedSet } from "@/lib/image";
 
 /** Departments whose own building we have a photo of (the signage is visible). */
 const DEPT_PHOTOS: Record<string, CampusPhoto> = {
@@ -41,8 +40,7 @@ async function loadDepartment(slug: string): Promise<Department | null> {
   } catch {
     // fall through to the bundled copy
   }
-  const seed = findDepartmentContent(slug);
-  return seed ? ({ id: seed.slug, ...seed } as Department) : null;
+  return bundledDepartment(slug);
 }
 
 export const Route = createFileRoute("/departments/$deptId")({
@@ -66,119 +64,6 @@ export const Route = createFileRoute("/departments/$deptId")({
 
 function titleCase(slug: string) {
   return slug.replace(/-/g, " ").replace(/(^\w|\s\w)/g, (m) => m.toUpperCase());
-}
-
-// ── Blocks ───────────────────────────────────────────────────────────────────
-
-function BlockCard({ block }: { block: DeptBlock }) {
-  const Icon = getIcon(block.icon);
-  return (
-    <div className="group h-full border border-border bg-card p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-elegant transition-shadow space-y-4">
-      <div className="flex items-center gap-3 text-primary border-b border-border pb-3">
-        <span className="size-9 rounded-xl bg-gold/10 grid place-items-center shrink-0 group-hover:bg-gold/20 transition-colors">
-          <Icon className="size-4.5 text-gold-deep" />
-        </span>
-        <h2 className="text-lg font-bold leading-tight">{block.heading}</h2>
-      </div>
-
-      {block.kind === "text" && (
-        <>
-          {block.quote && (
-            <p className="text-sm italic text-muted-foreground font-medium bg-muted/40 p-3 rounded-xl border border-dashed text-center">
-              {block.quote}
-            </p>
-          )}
-          <div className="text-sm text-foreground/95 leading-relaxed text-justify space-y-3">
-            {block.body.split(/\n{2,}/).map((para, i) => (
-              <p key={i}>
-                <RichText text={para} />
-              </p>
-            ))}
-          </div>
-        </>
-      )}
-
-      {block.kind === "list" && (
-        <>
-          {block.intro && (
-            <p className="text-sm text-foreground/95 leading-relaxed text-justify">
-              <RichText text={block.intro} />
-            </p>
-          )}
-          <ul
-            className={`grid gap-3 text-sm text-foreground/90 ${block.twoCol ? "md:grid-cols-2" : ""}`}
-          >
-            {block.items.map((item, i) => (
-              <motion.li
-                key={i}
-                initial={{ opacity: 0, x: -6 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: Math.min(i * 0.04, 0.3), duration: 0.35 }}
-                className="flex items-start gap-2.5 bg-muted/20 p-3 rounded-xl border border-border/40 hover:border-gold/40 transition-colors"
-              >
-                <span className="text-gold-deep font-bold mt-0.5 leading-none">•</span>
-                <span>
-                  <RichText text={item} />
-                </span>
-              </motion.li>
-            ))}
-          </ul>
-        </>
-      )}
-
-      {block.kind === "cards" && (
-        <>
-          {block.intro && (
-            <p className="text-sm text-foreground/95 leading-relaxed text-justify">
-              <RichText text={block.intro} />
-            </p>
-          )}
-          <div className="grid gap-3 text-sm text-foreground/90">
-            {block.items.map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: Math.min(i * 0.05, 0.3), duration: 0.4 }}
-                className="flex gap-3 bg-muted/10 p-3.5 rounded-xl border border-border/50 hover:bg-muted/20 transition-colors"
-              >
-                <span className="mt-1.5 size-1.5 rounded-full bg-gold-deep shrink-0" />
-                <p>
-                  {item.title && <strong className="text-primary">{item.title}: </strong>}
-                  <RichText text={item.text} />
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-
-/** Groups consecutive `half` blocks into two-column rows. */
-function BlockGrid({ blocks }: { blocks: DeptBlock[] }) {
-  const rows: DeptBlock[][] = [];
-  for (const block of blocks) {
-    const last = rows[rows.length - 1];
-    if (block.half && last?.length === 1 && last[0].half) last.push(block);
-    else rows.push([block]);
-  }
-  return (
-    <div className="space-y-6">
-      {rows.map((row, i) => (
-        <Reveal key={i} delay={Math.min(i * 0.05, 0.25)}>
-          <div className={row.length === 2 ? "grid md:grid-cols-2 gap-6" : ""}>
-            {row.map((block, j) => (
-              <BlockCard key={j} block={block} />
-            ))}
-          </div>
-        </Reveal>
-      ))}
-    </div>
-  );
 }
 
 // ── Staff tables ─────────────────────────────────────────────────────────────
@@ -450,8 +335,11 @@ function DepartmentPage() {
               <Reveal>
                 <figure className="relative overflow-hidden rounded-3xl border border-border bg-muted shadow-card">
                   <img
-                    src={photo.src}
+                    src={sized(photo.src, 1600)}
+                    srcSet={sizedSet(photo.src)}
+                    sizes="(min-width: 1280px) 800px, (min-width: 1024px) 62vw, 100vw"
                     alt={photo.alt}
+                    loading="lazy"
                     decoding="async"
                     className="block w-full aspect-[16/9] object-cover"
                   />

@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, ChevronDown, Phone, Mail, MapPin } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { NAV, SITE, navLinks } from "@/lib/site-data";
+import { ACTIVITIES_QUERY_KEY, activityNavLinks, loadActivities } from "@/lib/activities";
 import type { NavGroup, NavItem, NavLink } from "@/lib/site-data";
 import { useQuery } from "@tanstack/react-query";
 import { getDynamicSections, getDepartments } from "@/lib/content-fns";
@@ -114,17 +115,23 @@ export function Navbar() {
     queryFn: getDepartments,
     staleTime: 60000,
   });
+  // Until this resolves the menu shows the built-in activities from `NAV`.
+  const { data: activities } = useQuery({
+    queryKey: ACTIVITIES_QUERY_KEY,
+    queryFn: loadActivities,
+    staleTime: 60000,
+  });
 
   function buildChildren(items: DynamicSection[], prefix: string): NavLink[] {
     return items.map((s) => ({ label: s.title, to: `/${prefix}/${s.slug}`, desc: s.subtitle }));
   }
 
-  const dynamicNav: NavItem[] = NAV.map((item) => {
-    // IQAC and AQAR blocks mirror the pages managed in the admin panel.
+  const dynamicNav: NavItem[] = NAV.flatMap((item): NavItem | NavItem[] => {
+    // IQAC and AQAR blocks mirror the pages managed in Admin → IQAC.
     if (item.groups) return { ...item, groups: iqacGroups };
     if (item.label === "NIRF" && nirfItems.length > 0)
       return { ...item, children: buildChildren(nirfItems, "nirf") };
-    // ICC / SGRC: the committee page first, then pages added in Admin → Section Pages.
+    // ICC / SGRC: the committee page first, then the pages added in Admin → ICC / SGRC.
     for (const [label, items, prefix] of [
       ["ICC", iccItems, "icc"],
       ["SGRC", sgrcItems, "sgrc"],
@@ -155,12 +162,23 @@ export function Navbar() {
         })),
       };
     }
+    // Activities are managed in the admin panel too. With none visible the
+    // menu entry is dropped rather than left pointing at a missing page.
+    if (item.label === "Activities" && activities) {
+      if (activities.length === 0) return [];
+      return {
+        ...item,
+        to: `/activities/${activities[0].slug}`,
+        match: ["/activities/"],
+        children: activityNavLinks(activities),
+      };
+    }
     return item;
   });
 
   function isItemActive(item: NavItem) {
     if (path === item.to) return true;
-    if (item.match?.some((m) => path.startsWith(m))) return true;
+    if (item.match?.some((prefix) => path.startsWith(prefix))) return true;
     return navLinks(item).some((c) => c.to === path);
   }
 
@@ -341,7 +359,7 @@ export function Navbar() {
                     <AnimatePresence>
                       {/* Grouped mega menu (IQAC) — spans the bar, centred */}
                       {item.groups && isOpen && (
-                        <motion.div
+                        <m.div
                           initial={{ opacity: 0, y: 4 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 4 }}
@@ -372,12 +390,12 @@ export function Navbar() {
                               <MegaMenu item={item} />
                             </div>
                           </div>
-                        </motion.div>
+                        </m.div>
                       )}
 
                       {/* Simple dropdown */}
                       {item.children && isOpen && (
-                        <motion.div
+                        <m.div
                           initial={{ opacity: 0, y: 4 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 4 }}
@@ -397,7 +415,7 @@ export function Navbar() {
                               />
                             ))}
                           </div>
-                        </motion.div>
+                        </m.div>
                       )}
                     </AnimatePresence>
                   </div>
@@ -410,7 +428,7 @@ export function Navbar() {
         {/* ── Mobile menu ── */}
         <AnimatePresence>
           {mobileOpen && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
@@ -460,7 +478,7 @@ export function Navbar() {
                       </button>
                       <AnimatePresence initial={false}>
                         {expanded && (
-                          <motion.div
+                          <m.div
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
@@ -501,7 +519,7 @@ export function Navbar() {
                                 ))}
                               </div>
                             )}
-                          </motion.div>
+                          </m.div>
                         )}
                       </AnimatePresence>
                     </div>
@@ -523,7 +541,7 @@ export function Navbar() {
                   </Link>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </header>

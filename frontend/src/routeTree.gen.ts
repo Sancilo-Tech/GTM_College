@@ -62,9 +62,13 @@ import { Route as ActivitiesTabIdRouteImport } from './routes/activities.$tabId'
 import { Route as AdminLayoutUsersRouteImport } from './routes/admin/_layout.users'
 import { Route as AdminLayoutTestimonialsRouteImport } from './routes/admin/_layout.testimonials'
 import { Route as AdminLayoutStudentsRouteImport } from './routes/admin/_layout.students'
+import { Route as AdminLayoutSgrcRouteImport } from './routes/admin/_layout.sgrc'
 import { Route as AdminLayoutPrincipalRouteImport } from './routes/admin/_layout.principal'
+import { Route as AdminLayoutNirfRouteImport } from './routes/admin/_layout.nirf'
 import { Route as AdminLayoutNewsRouteImport } from './routes/admin/_layout.news'
+import { Route as AdminLayoutIqacRouteImport } from './routes/admin/_layout.iqac'
 import { Route as AdminLayoutImagesRouteImport } from './routes/admin/_layout.images'
+import { Route as AdminLayoutIccRouteImport } from './routes/admin/_layout.icc'
 import { Route as AdminLayoutFeedbackRouteImport } from './routes/admin/_layout.feedback'
 import { Route as AdminLayoutFacultyRouteImport } from './routes/admin/_layout.faculty'
 import { Route as AdminLayoutEventsRouteImport } from './routes/admin/_layout.events'
@@ -79,6 +83,7 @@ import { Route as AdminLayoutApplicationsRouteImport } from './routes/admin/_lay
 import { Route as AdminLayoutAnnouncementsRouteImport } from './routes/admin/_layout.announcements'
 import { Route as AdminLayoutAlumniRegistrationsRouteImport } from './routes/admin/_layout.alumni-registrations'
 import { Route as AdminLayoutAlumniRouteImport } from './routes/admin/_layout.alumni'
+import { Route as AdminLayoutActivitiesRouteImport } from './routes/admin/_layout.activities'
 
 const VisionMissionRoute = VisionMissionRouteImport.update({
   id: '/vision-mission',
@@ -345,9 +350,19 @@ const AdminLayoutStudentsRoute = AdminLayoutStudentsRouteImport.update({
   path: '/students',
   getParentRoute: () => AdminLayoutRoute,
 } as any)
+const AdminLayoutSgrcRoute = AdminLayoutSgrcRouteImport.update({
+  id: '/sgrc',
+  path: '/sgrc',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
 const AdminLayoutPrincipalRoute = AdminLayoutPrincipalRouteImport.update({
   id: '/principal',
   path: '/principal',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
+const AdminLayoutNirfRoute = AdminLayoutNirfRouteImport.update({
+  id: '/nirf',
+  path: '/nirf',
   getParentRoute: () => AdminLayoutRoute,
 } as any)
 const AdminLayoutNewsRoute = AdminLayoutNewsRouteImport.update({
@@ -355,9 +370,19 @@ const AdminLayoutNewsRoute = AdminLayoutNewsRouteImport.update({
   path: '/news',
   getParentRoute: () => AdminLayoutRoute,
 } as any)
+const AdminLayoutIqacRoute = AdminLayoutIqacRouteImport.update({
+  id: '/iqac',
+  path: '/iqac',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
 const AdminLayoutImagesRoute = AdminLayoutImagesRouteImport.update({
   id: '/images',
   path: '/images',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
+const AdminLayoutIccRoute = AdminLayoutIccRouteImport.update({
+  id: '/icc',
+  path: '/icc',
   getParentRoute: () => AdminLayoutRoute,
 } as any)
 const AdminLayoutFeedbackRoute = AdminLayoutFeedbackRouteImport.update({
@@ -433,6 +458,11 @@ const AdminLayoutAlumniRoute = AdminLayoutAlumniRouteImport.update({
   path: '/alumni',
   getParentRoute: () => AdminLayoutRoute,
 } as any)
+const AdminLayoutActivitiesRoute = AdminLayoutActivitiesRouteImport.update({
+  id: '/activities',
+  path: '/activities',
+  getParentRoute: () => AdminLayoutRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -485,6 +515,7 @@ export interface FileRoutesByFullPath {
   '/iqac/': typeof IqacIndexRoute
   '/reports/': typeof ReportsIndexRoute
   '/sgrc/': typeof SgrcIndexRoute
+  '/admin/activities': typeof AdminLayoutActivitiesRoute
   '/admin/alumni': typeof AdminLayoutAlumniRoute
   '/admin/alumni-registrations': typeof AdminLayoutAlumniRegistrationsRoute
   '/admin/announcements': typeof AdminLayoutAnnouncementsRoute
@@ -499,9 +530,13 @@ export interface FileRoutesByFullPath {
   '/admin/events': typeof AdminLayoutEventsRoute
   '/admin/faculty': typeof AdminLayoutFacultyRoute
   '/admin/feedback': typeof AdminLayoutFeedbackRoute
+  '/admin/icc': typeof AdminLayoutIccRoute
   '/admin/images': typeof AdminLayoutImagesRoute
+  '/admin/iqac': typeof AdminLayoutIqacRoute
   '/admin/news': typeof AdminLayoutNewsRoute
+  '/admin/nirf': typeof AdminLayoutNirfRoute
   '/admin/principal': typeof AdminLayoutPrincipalRoute
+  '/admin/sgrc': typeof AdminLayoutSgrcRoute
   '/admin/students': typeof AdminLayoutStudentsRoute
   '/admin/testimonials': typeof AdminLayoutTestimonialsRoute
   '/admin/users': typeof AdminLayoutUsersRoute
@@ -557,6 +592,7 @@ export interface FileRoutesByTo {
   '/iqac': typeof IqacIndexRoute
   '/reports': typeof ReportsIndexRoute
   '/sgrc': typeof SgrcIndexRoute
+  '/admin/activities': typeof AdminLayoutActivitiesRoute
   '/admin/alumni': typeof AdminLayoutAlumniRoute
   '/admin/alumni-registrations': typeof AdminLayoutAlumniRegistrationsRoute
   '/admin/announcements': typeof AdminLayoutAnnouncementsRoute
@@ -571,9 +607,13 @@ export interface FileRoutesByTo {
   '/admin/events': typeof AdminLayoutEventsRoute
   '/admin/faculty': typeof AdminLayoutFacultyRoute
   '/admin/feedback': typeof AdminLayoutFeedbackRoute
+  '/admin/icc': typeof AdminLayoutIccRoute
   '/admin/images': typeof AdminLayoutImagesRoute
+  '/admin/iqac': typeof AdminLayoutIqacRoute
   '/admin/news': typeof AdminLayoutNewsRoute
+  '/admin/nirf': typeof AdminLayoutNirfRoute
   '/admin/principal': typeof AdminLayoutPrincipalRoute
+  '/admin/sgrc': typeof AdminLayoutSgrcRoute
   '/admin/students': typeof AdminLayoutStudentsRoute
   '/admin/testimonials': typeof AdminLayoutTestimonialsRoute
   '/admin/users': typeof AdminLayoutUsersRoute
@@ -630,6 +670,7 @@ export interface FileRoutesById {
   '/iqac/': typeof IqacIndexRoute
   '/reports/': typeof ReportsIndexRoute
   '/sgrc/': typeof SgrcIndexRoute
+  '/admin/_layout/activities': typeof AdminLayoutActivitiesRoute
   '/admin/_layout/alumni': typeof AdminLayoutAlumniRoute
   '/admin/_layout/alumni-registrations': typeof AdminLayoutAlumniRegistrationsRoute
   '/admin/_layout/announcements': typeof AdminLayoutAnnouncementsRoute
@@ -644,9 +685,13 @@ export interface FileRoutesById {
   '/admin/_layout/events': typeof AdminLayoutEventsRoute
   '/admin/_layout/faculty': typeof AdminLayoutFacultyRoute
   '/admin/_layout/feedback': typeof AdminLayoutFeedbackRoute
+  '/admin/_layout/icc': typeof AdminLayoutIccRoute
   '/admin/_layout/images': typeof AdminLayoutImagesRoute
+  '/admin/_layout/iqac': typeof AdminLayoutIqacRoute
   '/admin/_layout/news': typeof AdminLayoutNewsRoute
+  '/admin/_layout/nirf': typeof AdminLayoutNirfRoute
   '/admin/_layout/principal': typeof AdminLayoutPrincipalRoute
+  '/admin/_layout/sgrc': typeof AdminLayoutSgrcRoute
   '/admin/_layout/students': typeof AdminLayoutStudentsRoute
   '/admin/_layout/testimonials': typeof AdminLayoutTestimonialsRoute
   '/admin/_layout/users': typeof AdminLayoutUsersRoute
@@ -704,6 +749,7 @@ export interface FileRouteTypes {
     | '/iqac/'
     | '/reports/'
     | '/sgrc/'
+    | '/admin/activities'
     | '/admin/alumni'
     | '/admin/alumni-registrations'
     | '/admin/announcements'
@@ -718,9 +764,13 @@ export interface FileRouteTypes {
     | '/admin/events'
     | '/admin/faculty'
     | '/admin/feedback'
+    | '/admin/icc'
     | '/admin/images'
+    | '/admin/iqac'
     | '/admin/news'
+    | '/admin/nirf'
     | '/admin/principal'
+    | '/admin/sgrc'
     | '/admin/students'
     | '/admin/testimonials'
     | '/admin/users'
@@ -776,6 +826,7 @@ export interface FileRouteTypes {
     | '/iqac'
     | '/reports'
     | '/sgrc'
+    | '/admin/activities'
     | '/admin/alumni'
     | '/admin/alumni-registrations'
     | '/admin/announcements'
@@ -790,9 +841,13 @@ export interface FileRouteTypes {
     | '/admin/events'
     | '/admin/faculty'
     | '/admin/feedback'
+    | '/admin/icc'
     | '/admin/images'
+    | '/admin/iqac'
     | '/admin/news'
+    | '/admin/nirf'
     | '/admin/principal'
+    | '/admin/sgrc'
     | '/admin/students'
     | '/admin/testimonials'
     | '/admin/users'
@@ -848,6 +903,7 @@ export interface FileRouteTypes {
     | '/iqac/'
     | '/reports/'
     | '/sgrc/'
+    | '/admin/_layout/activities'
     | '/admin/_layout/alumni'
     | '/admin/_layout/alumni-registrations'
     | '/admin/_layout/announcements'
@@ -862,9 +918,13 @@ export interface FileRouteTypes {
     | '/admin/_layout/events'
     | '/admin/_layout/faculty'
     | '/admin/_layout/feedback'
+    | '/admin/_layout/icc'
     | '/admin/_layout/images'
+    | '/admin/_layout/iqac'
     | '/admin/_layout/news'
+    | '/admin/_layout/nirf'
     | '/admin/_layout/principal'
+    | '/admin/_layout/sgrc'
     | '/admin/_layout/students'
     | '/admin/_layout/testimonials'
     | '/admin/_layout/users'
@@ -1296,11 +1356,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLayoutStudentsRouteImport
       parentRoute: typeof AdminLayoutRoute
     }
+    '/admin/_layout/sgrc': {
+      id: '/admin/_layout/sgrc'
+      path: '/sgrc'
+      fullPath: '/admin/sgrc'
+      preLoaderRoute: typeof AdminLayoutSgrcRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
     '/admin/_layout/principal': {
       id: '/admin/_layout/principal'
       path: '/principal'
       fullPath: '/admin/principal'
       preLoaderRoute: typeof AdminLayoutPrincipalRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
+    '/admin/_layout/nirf': {
+      id: '/admin/_layout/nirf'
+      path: '/nirf'
+      fullPath: '/admin/nirf'
+      preLoaderRoute: typeof AdminLayoutNirfRouteImport
       parentRoute: typeof AdminLayoutRoute
     }
     '/admin/_layout/news': {
@@ -1310,11 +1384,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLayoutNewsRouteImport
       parentRoute: typeof AdminLayoutRoute
     }
+    '/admin/_layout/iqac': {
+      id: '/admin/_layout/iqac'
+      path: '/iqac'
+      fullPath: '/admin/iqac'
+      preLoaderRoute: typeof AdminLayoutIqacRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
     '/admin/_layout/images': {
       id: '/admin/_layout/images'
       path: '/images'
       fullPath: '/admin/images'
       preLoaderRoute: typeof AdminLayoutImagesRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
+    '/admin/_layout/icc': {
+      id: '/admin/_layout/icc'
+      path: '/icc'
+      fullPath: '/admin/icc'
+      preLoaderRoute: typeof AdminLayoutIccRouteImport
       parentRoute: typeof AdminLayoutRoute
     }
     '/admin/_layout/feedback': {
@@ -1415,10 +1503,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLayoutAlumniRouteImport
       parentRoute: typeof AdminLayoutRoute
     }
+    '/admin/_layout/activities': {
+      id: '/admin/_layout/activities'
+      path: '/activities'
+      fullPath: '/admin/activities'
+      preLoaderRoute: typeof AdminLayoutActivitiesRouteImport
+      parentRoute: typeof AdminLayoutRoute
+    }
   }
 }
 
 interface AdminLayoutRouteChildren {
+  AdminLayoutActivitiesRoute: typeof AdminLayoutActivitiesRoute
   AdminLayoutAlumniRoute: typeof AdminLayoutAlumniRoute
   AdminLayoutAlumniRegistrationsRoute: typeof AdminLayoutAlumniRegistrationsRoute
   AdminLayoutAnnouncementsRoute: typeof AdminLayoutAnnouncementsRoute
@@ -1433,15 +1529,20 @@ interface AdminLayoutRouteChildren {
   AdminLayoutEventsRoute: typeof AdminLayoutEventsRoute
   AdminLayoutFacultyRoute: typeof AdminLayoutFacultyRoute
   AdminLayoutFeedbackRoute: typeof AdminLayoutFeedbackRoute
+  AdminLayoutIccRoute: typeof AdminLayoutIccRoute
   AdminLayoutImagesRoute: typeof AdminLayoutImagesRoute
+  AdminLayoutIqacRoute: typeof AdminLayoutIqacRoute
   AdminLayoutNewsRoute: typeof AdminLayoutNewsRoute
+  AdminLayoutNirfRoute: typeof AdminLayoutNirfRoute
   AdminLayoutPrincipalRoute: typeof AdminLayoutPrincipalRoute
+  AdminLayoutSgrcRoute: typeof AdminLayoutSgrcRoute
   AdminLayoutStudentsRoute: typeof AdminLayoutStudentsRoute
   AdminLayoutTestimonialsRoute: typeof AdminLayoutTestimonialsRoute
   AdminLayoutUsersRoute: typeof AdminLayoutUsersRoute
 }
 
 const AdminLayoutRouteChildren: AdminLayoutRouteChildren = {
+  AdminLayoutActivitiesRoute: AdminLayoutActivitiesRoute,
   AdminLayoutAlumniRoute: AdminLayoutAlumniRoute,
   AdminLayoutAlumniRegistrationsRoute: AdminLayoutAlumniRegistrationsRoute,
   AdminLayoutAnnouncementsRoute: AdminLayoutAnnouncementsRoute,
@@ -1456,9 +1557,13 @@ const AdminLayoutRouteChildren: AdminLayoutRouteChildren = {
   AdminLayoutEventsRoute: AdminLayoutEventsRoute,
   AdminLayoutFacultyRoute: AdminLayoutFacultyRoute,
   AdminLayoutFeedbackRoute: AdminLayoutFeedbackRoute,
+  AdminLayoutIccRoute: AdminLayoutIccRoute,
   AdminLayoutImagesRoute: AdminLayoutImagesRoute,
+  AdminLayoutIqacRoute: AdminLayoutIqacRoute,
   AdminLayoutNewsRoute: AdminLayoutNewsRoute,
+  AdminLayoutNirfRoute: AdminLayoutNirfRoute,
   AdminLayoutPrincipalRoute: AdminLayoutPrincipalRoute,
+  AdminLayoutSgrcRoute: AdminLayoutSgrcRoute,
   AdminLayoutStudentsRoute: AdminLayoutStudentsRoute,
   AdminLayoutTestimonialsRoute: AdminLayoutTestimonialsRoute,
   AdminLayoutUsersRoute: AdminLayoutUsersRoute,
