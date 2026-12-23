@@ -119,7 +119,7 @@ function ApplicationsPage() {
                   <td className="px-4 py-4 font-medium">{app.boardPercent}%</td>
                   <td className="px-4 py-4 text-xs text-muted-foreground">{new Date(app.submittedAt).toLocaleDateString("en-IN")}</td>
                   <td className="px-4 py-4">
-                    <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${STATUS_COLORS[app.status]}`}>
+                    <span className={`whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-bold ${STATUS_COLORS[app.status]}`}>
                       {STATUS_LABELS[app.status]}
                     </span>
                   </td>
@@ -148,7 +148,7 @@ function ApplicationsPage() {
                 <h2 className="font-extrabold text-xl text-foreground">{selected.student?.name}</h2>
                 <p className="text-sm text-muted-foreground">{selected.student?.email} · {selected.student?.phone}</p>
               </div>
-              <span className={`px-3 py-1 rounded-full text-xs font-bold ${STATUS_COLORS[selected.status]}`}>{STATUS_LABELS[selected.status]}</span>
+              <span className={`whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold ${STATUS_COLORS[selected.status]}`}>{STATUS_LABELS[selected.status]}</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-sm">

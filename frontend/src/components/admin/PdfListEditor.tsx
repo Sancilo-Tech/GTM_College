@@ -1,5 +1,14 @@
 import { useRef, useState } from "react";
-import { ChevronDown, ChevronUp, ExternalLink, FileText, Loader2, RefreshCw, Trash2, Upload } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  FileText,
+  Loader2,
+  RefreshCw,
+  Trash2,
+  Upload,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,7 +30,9 @@ async function uploadPdf(file: File): Promise<string> {
         if (!res.ok) throw new Error("Upload failed");
         const data = await res.json();
         resolve(data.url);
-      } catch (e) { reject(e); }
+      } catch (e) {
+        reject(e);
+      }
     };
     reader.onerror = () => reject(new Error("File read failed"));
     reader.readAsDataURL(file);
@@ -34,7 +45,13 @@ function titleFromFile(name: string) {
 }
 
 /** Upload, title, reorder and replace a page's PDF / ZIP documents. */
-export function PdfListEditor({ pdfs, onChange }: { pdfs: PdfEntry[]; onChange: (p: PdfEntry[]) => void }) {
+export function PdfListEditor({
+  pdfs,
+  onChange,
+}: {
+  pdfs: PdfEntry[];
+  onChange: (p: PdfEntry[]) => void;
+}) {
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const addRef = useRef<HTMLInputElement>(null);
   const replaceRef = useRef<HTMLInputElement>(null);
@@ -79,8 +96,10 @@ export function PdfListEditor({ pdfs, onChange }: { pdfs: PdfEntry[]; onChange: 
     }
 
     if (added.length) onChange([...pdfs, ...added]);
-    if (added.length) toast.success(`${added.length} document${added.length > 1 ? "s" : ""} uploaded`);
-    if (failed.length) toast.error(`Failed: ${failed.join(", ")} — check the file is a PDF/ZIP under 50MB`);
+    if (added.length)
+      toast.success(`${added.length} document${added.length > 1 ? "s" : ""} uploaded`);
+    if (failed.length)
+      toast.error(`Failed: ${failed.join(", ")} — check the file is a PDF/ZIP under 50MB`);
 
     setProgress(null);
     if (addRef.current) addRef.current.value = "";
@@ -115,7 +134,10 @@ export function PdfListEditor({ pdfs, onChange }: { pdfs: PdfEntry[]; onChange: 
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <Label className="text-xs">
-          Documents{pdfs.length > 0 && <span className="text-muted-foreground font-normal"> ({pdfs.length})</span>}
+          Documents
+          {pdfs.length > 0 && (
+            <span className="text-muted-foreground font-normal"> ({pdfs.length})</span>
+          )}
         </Label>
         <button
           type="button"
@@ -173,7 +195,9 @@ export function PdfListEditor({ pdfs, onChange }: { pdfs: PdfEntry[]; onChange: 
               </button>
             </div>
 
-            <FileText className={`size-4 shrink-0 ${pdf.url.endsWith(".zip") ? "text-amber-500" : "text-red-500"}`} />
+            <FileText
+              className={`size-4 shrink-0 ${pdf.url.endsWith(".zip") ? "text-amber-500" : "text-red-500"}`}
+            />
 
             <Input
               value={pdf.title}
@@ -191,7 +215,13 @@ export function PdfListEditor({ pdfs, onChange }: { pdfs: PdfEntry[]; onChange: 
             >
               <RefreshCw className="size-3.5" />
             </button>
-            <a href={pdf.url} target="_blank" rel="noopener noreferrer" title="Open file" className="text-primary hover:text-primary/80">
+            <a
+              href={pdf.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open file"
+              className="text-primary hover:text-primary/80"
+            >
               <ExternalLink className="size-3.5" />
             </a>
             <button

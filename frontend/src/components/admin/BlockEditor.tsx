@@ -296,7 +296,9 @@ export function BlockEditor<B extends ContentBlock>({
                 }
                 className={`${fieldCls} resize-y`}
               />
-              <button aria-label="Remove item" title="Remove item"
+              <button
+                aria-label="Remove item"
+                title="Remove item"
                 type="button"
                 onClick={() => set({ items: block.items.filter((_, j) => j !== i) })}
                 className={removeBtn}

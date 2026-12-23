@@ -337,7 +337,7 @@ function DepartmentPage() {
                   <img
                     src={sized(photo.src, 1600)}
                     srcSet={sizedSet(photo.src)}
-                    sizes="(min-width: 1024px) 960px, 100vw"
+                    sizes="(min-width: 1280px) 800px, (min-width: 1024px) 62vw, 100vw"
                     alt={photo.alt}
                     loading="lazy"
                     decoding="async"

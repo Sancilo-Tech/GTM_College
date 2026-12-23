@@ -54,7 +54,12 @@ function LoginPage() {
           )}
 
           <div className="space-y-1.5">
-            <label htmlFor="admin-email" className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Email</label>
+            <label
+              htmlFor="admin-email"
+              className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
+            >
+              Email
+            </label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <input
@@ -71,7 +76,12 @@ function LoginPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="admin-password" className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Password</label>
+            <label
+              htmlFor="admin-password"
+              className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
+            >
+              Password
+            </label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <input
@@ -84,7 +94,13 @@ function LoginPage() {
                 className="w-full pl-10 pr-10 py-3 rounded-xl bg-secondary text-sm focus:outline-none focus:ring-2 focus:ring-gold"
                 placeholder="••••••••"
               />
-              <button aria-label={showPw ? "Hide password" : "Show password"} title={showPw ? "Hide password" : "Show password"} type="button" onClick={() => setShowPw(!showPw)} className="absolute right-1 top-1/2 -translate-y-1/2 size-10 grid place-items-center rounded-lg text-muted-foreground hover:text-foreground">
+              <button
+                aria-label={showPw ? "Hide password" : "Show password"}
+                title={showPw ? "Hide password" : "Show password"}
+                type="button"
+                onClick={() => setShowPw(!showPw)}
+                className="absolute right-1 top-1/2 -translate-y-1/2 size-10 grid place-items-center rounded-lg text-muted-foreground hover:text-foreground"
+              >
                 {showPw ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
               </button>
             </div>
