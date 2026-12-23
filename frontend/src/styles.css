@@ -167,6 +167,22 @@
     max-width: 100%;
   }
 
+  /* Anyone who has asked their device for less motion gets jumps, not glides. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Keyboard users always see where they are; mouse and touch never see a ring. */
+  :where(a, button, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  :where(.bg-primary-deep, .bg-gradient-hero) :where(a, button):focus-visible {
+    outline-color: var(--gold);
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -365,4 +381,77 @@
 .swiper-pagination-bullet-active { opacity: 1 !important; }
 .swiper-button-prev, .swiper-button-next {
   color: var(--gold) !important;
+}
+
+/*
+ * Navigation progress.
+ *
+ * A thin gold line across the top while the next screen loads (see
+ * NavigationProgress.tsx). It creeps forward without ever claiming to be done,
+ * then snaps to the end and fades once the screen is in.
+ */
+.nav-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 100;
+  pointer-events: none;
+}
+.nav-progress-bar {
+  height: 100%;
+  background: var(--gradient-gold);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.nav-progress[data-phase="loading"] .nav-progress-bar {
+  animation: nav-progress-creep 10s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+}
+.nav-progress[data-phase="done"] .nav-progress-bar {
+  transform: scaleX(1);
+  opacity: 0;
+  transition: transform 160ms ease-out, opacity 220ms ease-out 120ms;
+}
+@keyframes nav-progress-creep {
+  0% { transform: scaleX(0.08); }
+  15% { transform: scaleX(0.5); }
+  50% { transform: scaleX(0.78); }
+  100% { transform: scaleX(0.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress[data-phase="loading"] .nav-progress-bar { animation: none; transform: scaleX(0.6); }
+  .nav-progress[data-phase="done"] .nav-progress-bar { transition: none; }
+}
+
+/*
+ * Touch comfort (phones and tablets only — a mouse keeps the compact layout).
+ *
+ * Form fields use 16px text, below which iOS zooms the whole page on focus.
+ * In the admin panel every button gets a finger-sized hit area.
+ * Unlayered on purpose: these must win over the size utilities on each control.
+ */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  /* Not switches, tick boxes or radio dots: those are drawn at a fixed size. */
+  .admin-main :is(
+      button:not([role="switch"], [role="checkbox"], [role="radio"]),
+      select,
+      a:has(> svg:only-child)
+    ) {
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+  }
+  .admin-main a:has(> svg:only-child) {
+    display: inline-grid;
+    place-items: center;
+  }
+}
+
+/* Wide admin tables scroll inside their own card instead of dragging the page sideways. */
+.admin-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }

@@ -4,8 +4,29 @@
     {
       "name": "gtm-college",
       "runtimeExecutable": "sh",
-      "runtimeArgs": ["-c", "API_PORT=3001 VITE_PORT=8080 npm run dev"],
+      "runtimeArgs": [
+        "-c",
+        "API_PORT=3001 VITE_PORT=8080 npm run dev"
+      ],
       "port": 8080
+    },
+    {
+      "name": "gtm-college-preview",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "API_PORT=3101 VITE_PORT=8180 MOCK_DELAY_MS=350 npx concurrently -k \"node /private/tmp/claude-501/s/394515238405/scratchpad/mock-api.mjs\" \"npx vite dev\""
+      ],
+      "port": 8180
+    },
+    {
+      "name": "gtm-college-prodcheck",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "API_PORT=3101 npx vite preview --outDir /private/tmp/claude-501/s/394515238405/scratchpad/dist --port 8181 --strictPort"
+      ],
+      "port": 8181
     }
   ]
 }

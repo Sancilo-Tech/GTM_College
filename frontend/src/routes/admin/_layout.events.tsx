@@ -131,10 +131,10 @@ function EventsPage() {
             <button onClick={() => togglePublish(item)} className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors" title={item.published ? "Unpublish" : "Publish"}>
               {item.published ? <Eye className="size-3.5" /> : <EyeOff className="size-3.5" />}
             </button>
-            <button onClick={() => openEdit(item)} className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
+            <button aria-label="Edit event" title="Edit event" onClick={() => openEdit(item)} className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
               <Pencil className="size-3.5" />
             </button>
-            <button onClick={() => handleDelete(item.id)} className="p-1.5 rounded-lg hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors">
+            <button aria-label="Delete event" title="Delete event" onClick={() => handleDelete(item.id)} className="p-1.5 rounded-lg hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors">
               <Trash2 className="size-3.5" />
             </button>
           </div>
@@ -158,7 +158,7 @@ function EventsPage() {
   }
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="flex items-center justify-between mb-8 gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl font-extrabold text-foreground">Events</h1>

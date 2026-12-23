@@ -7,6 +7,11 @@
 2. Enter your admin email and password
 3. You'll be redirected to the dashboard
 
+### Finding a Screen Quickly
+- **Find a screen** box (top of the sidebar): type part of a name — "news", "faculty", "gallery" — and press Enter. On a computer, press `/` to jump to the box.
+- **Dashboard**: the four figures at the top and the "Go to" tiles open their screens directly.
+- **On a phone**: tap the menu button (top left) to open the sidebar; the bar at the top always shows which screen you are on.
+
 ### Daily Tasks Checklist
 - [ ] Check new applications (Pending status)
 - [ ] Review applications under review
@@ -21,7 +26,7 @@
 
 ### Viewing Applications
 
-**Access**: Click "Applications" in the sidebar
+**Access**: In the sidebar open "Admissions", then click "Applications"
 
 **What You See**:
 - Statistics cards at the top (Total, Pending, Under Review, etc.)
@@ -234,6 +239,30 @@ Check:
 Everything below is live content: the home page, the departments menu and the
 public pages all read straight from these screens. Save and the site is updated.
 
+### Finding a screen in the sidebar
+The sidebar uses the same names, in the same order, as the website's main menu.
+Open the menu name to see the screens that belong to it:
+
+| Website menu | Admin screens |
+| --- | --- |
+| Home | Hero Slides & About Image, Principal's Message, Testimonials, Site Content |
+| Academics | Faculty |
+| Courses | Courses |
+| Administration | Governing Council |
+| Admissions | Applications, Students |
+| Departments | Departments |
+| Campus | Gallery |
+| IQAC | IQAC and AQAR pages |
+| NIRF | NIRF pages |
+| ICC | ICC main page and its extra pages |
+| SGRC | SGRC main page and its extra pages |
+| Activities | Activities |
+| News | News, Announcements, Events |
+| Alumni | Alumni Association, Alumni Registrations |
+| Contact | Enquiries, Feedback |
+
+Dashboard is at the top and Admin Users at the bottom.
+
 ### Managing Departments and Staff
 1. Go to the **Departments** section — every department page is listed
 2. Click the ✏️ icon to open a department. It has four tabs:
@@ -255,6 +284,24 @@ as *italic*. Leave a blank line between paragraphs.
 
 If a department page used to have a different address, put the old name in
 "Alternate slugs" so existing links keep working.
+
+### Managing Activities
+1. Open **Activities** in the sidebar — every page of the website's Activities
+   menu is listed, in menu order
+2. Use ↑ ↓ to change the order, 👁 to hide a page from the website without
+   deleting it, ↗ to view it, ✏️ to edit and 🗑 to delete
+3. Editing a page has four tabs:
+   - **Details** — menu name, page address, menu description, the page title
+     with the lines above and below it, and an optional photo
+   - **Page content** — the main column. Add a *Text section*, *Bullet list*,
+     *Highlight cards*, *Facts table* or *People list*, and reorder with ↑ ↓
+   - **Side panel** — the narrow column beside the content: quick facts,
+     coordinators, committee members
+   - **Documents** — PDF files listed at the bottom of the page
+4. Click **Save** (stays open) or **Save & close**
+5. **New Activity** adds a page to the menu. If one of the original pages is
+   deleted, "Restore a built-in page" at the bottom of the list brings it back
+   with its original text
 
 ### Managing News
 1. Go to "News" section

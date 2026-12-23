@@ -13,7 +13,7 @@ function toDownloadUrl(url: string) {
 
 const card = "bg-card border border-border rounded-2xl shadow-sm";
 
-/** Public page for a committee managed from Admin → Committees. */
+/** Public page for a committee, managed from Admin → Administration, ICC or SGRC. */
 export function CommitteePage({
   data,
   icon: Icon,
@@ -21,7 +21,7 @@ export function CommitteePage({
 }: {
   data: CommitteeData;
   icon: ComponentType<{ className?: string }>;
-  /** Sub-pages managed in Admin → Section Pages, listed in the sidebar. */
+  /** Sub-pages managed in Admin → ICC / SGRC (“More pages”), listed in the sidebar. */
   pages?: { label: string; to: string; desc?: string }[];
 }) {
   const members = data.members.filter((m) => m.name.trim());

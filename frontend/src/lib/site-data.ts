@@ -1,3 +1,5 @@
+import { ACTIVITY_MENU_DEFAULTS } from "./activity-menu";
+
 export const SITE = {
   name: "GOVT. THIRUMAGAL MILLS COLLEGE",
   short: "GTMC",
@@ -202,22 +204,14 @@ export const NAV: NavItem[] = [
   { label: "ICC", to: "/icc", title: "Internal Compliance Committee", match: ["/icc"] },
   { label: "SGRC", to: "/sgrc", title: "Students' Grievance Redressal Committee", match: ["/sgrc"] },
   {
+    // Built-in list; the navbar swaps in the admin-managed one once it loads (Admin → Activities).
     label: "Activities",
-    to: "/activities/clp",
-    children: [
-      { label: "CLP", to: "/activities/clp", desc: "Computer Literacy Programme initiatives" },
-      { label: "NCC", to: "/activities/ncc", desc: "National Cadet Corps updates and honors" },
-      { label: "NSS", to: "/activities/nss", desc: "National Service Scheme community camps" },
-      { label: "YRC", to: "/activities/yrc", desc: "Youth Red Cross humanitarian programs" },
-      { label: "Sports", to: "/activities/sports", desc: "Athletic achievements and tournament grids" },
-      { label: "Extension Activities", to: "/activities/extension", desc: "Institutional outreach frameworks" },
-      { label: "SC/ST Welfare Cell", to: "/activities/sc-st-welfare", desc: "Welfare community support tracking" },
-      { label: "College Committees", to: "/activities/college-committees", desc: "Statutory governance board and committee PDFs" },
-      { label: "Women's Cell", to: "/activities/womens-cell", desc: "Empowerment and gender parity logs" },
-      { label: "Placement Cell", to: "/activities/placement", desc: "Campus recruitment records and statistics" },
-      { label: "Anti-Ragging & Eve-teasing", to: "/activities/anti-ragging", desc: "Campus safety statutory policies" },
-      { label: "Students Counselling Cell", to: "/activities/counseling", desc: "Mental health and academic mentorship" },
-    ],
+    to: `/activities/${ACTIVITY_MENU_DEFAULTS[0].slug}`,
+    children: ACTIVITY_MENU_DEFAULTS.map((a) => ({
+      label: a.label,
+      to: `/activities/${a.slug}`,
+      desc: a.desc,
+    })),
   },
   {
     label: "News",

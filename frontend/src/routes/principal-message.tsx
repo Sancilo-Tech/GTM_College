@@ -4,6 +4,7 @@ import { SITE, PRINCIPAL as STATIC_PRINCIPAL } from "@/lib/site-data";
 import { getPrincipal } from "@/lib/content-fns";
 import type { PrincipalData } from "@/lib/content-fns";
 import { Quote } from "lucide-react";
+import { sized } from "@/lib/image";
 
 const DEFAULT_MESSAGE = [
   "The Principal extends a warm welcome to the students who visit the portals of Government Thirumagal Mills College, Gudiyattam.",
@@ -76,7 +77,7 @@ function PrincipalPage() {
           <Reveal delay={0.1}>
             <div className="rounded-3xl overflow-hidden shadow-elegant border border-border">
               <img
-                src={principal.image ?? "/principal.jpeg"}
+                src={sized(principal.image ?? "/principal.jpeg", 800)}
                 alt={`${principal.name} — Principal, ${SITE.name}`}
                 className="w-full object-cover object-top"
                 style={{ aspectRatio: "3/4" }}

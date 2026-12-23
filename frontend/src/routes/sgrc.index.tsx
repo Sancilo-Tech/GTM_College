@@ -22,7 +22,7 @@ export const Route = createFileRoute("/sgrc/")({
 });
 
 function SgrcPage() {
-  // Extra pages added under SGRC in Admin → Section Pages (same query as the menu).
+  // Extra pages added in Admin → SGRC → More pages (same query as the menu).
   const { data: pages = [] } = useQuery({
     queryKey: ["nav-sgrc"],
     queryFn: () => getDynamicSections("sgrc"),

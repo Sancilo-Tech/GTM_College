@@ -3,7 +3,7 @@ import { PageHero, Section, SectionHeader, Reveal } from "@/components/site/Page
 import { SITE } from "@/lib/site-data";
 import { getDepartments } from "@/lib/content-fns";
 import type { Department } from "@/lib/content-fns";
-import { DEPARTMENT_CONTENT } from "@/lib/department-content";
+import { bundledDepartments } from "@/lib/department-fallback";
 import { getIcon } from "@/lib/icons";
 import { ChevronRight } from "lucide-react";
 
@@ -14,10 +14,7 @@ async function loadDepartments(): Promise<Department[]> {
   } catch {
     // fall through to the bundled copy
   }
-  return DEPARTMENT_CONTENT.filter((d) => d.active).map((d) => ({
-    id: d.slug,
-    ...d,
-  })) as Department[];
+  return bundledDepartments();
 }
 
 export const Route = createFileRoute("/departments/")({

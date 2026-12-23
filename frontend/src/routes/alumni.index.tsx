@@ -4,6 +4,7 @@ import { SITE } from "@/lib/site-data";
 import { getAlumni } from "@/lib/content-fns";
 import type { AlumniData } from "@/lib/content-fns";
 import { ArrowRight, CheckCircle2, Users } from "lucide-react";
+import { sized } from "@/lib/image";
 
 const DEFAULT: AlumniData = {
   heading: "Alumni Association",
@@ -118,8 +119,10 @@ function AlumniPage() {
                   {data.images.map((img, i) => (
                     <figure key={i} className="group relative overflow-hidden rounded-2xl bg-muted">
                       <img
-                        src={img.url}
+                        src={sized(img.url, 800)}
                         alt={img.caption}
+                        loading="lazy"
+                        decoding="async"
                         className="aspect-[4/3] w-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                       {img.caption && (

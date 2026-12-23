@@ -3,7 +3,7 @@ import { SITE } from "./site-data";
 
 /**
  * Committee pages (Governing Council, ICC, SGRC) share one shape. Each is stored
- * as a SiteContent row named `committee-<key>` and edited from Admin → Committees;
+ * as a SiteContent row named `committee-<key>` and edited from Admin → Administration, ICC or SGRC;
  * until the admin saves one, the defaults below are shown.
  */
 export type CommitteeMember = { id: string; name: string; designation: string; position: string };

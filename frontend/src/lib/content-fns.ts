@@ -1,4 +1,5 @@
 import type { DeptBlock, DeptStaff, DeptSupervisor } from "./department-content";
+import type { ContentBlock } from "./content-blocks";
 
 async function api<T>(path: string, body?: unknown): Promise<T> {
   const res = await fetch(path, body !== undefined ? {
@@ -230,6 +231,36 @@ export const saveDynamicSection = ({ data }: { data: Partial<DynamicSection> }) 
   api<DynamicSection>("/api/dynamic-sections/save", data);
 export const deleteDynamicSection = ({ data }: { data: { id: string } }) =>
   api<{ ok: boolean }>("/api/dynamic-sections/delete", data);
+
+// ── Activities ────────────────────────────────────────────────────────────────
+/** One page of the Activities menu, edited in Admin → Activities. */
+export type Activity = {
+  id: string;
+  slug: string;
+  /** Name in the Activities menu, e.g. "NCC". */
+  label: string;
+  /** One-line summary that goes with the menu entry. */
+  desc: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  /** An uploaded image URL, or the key of a bundled campus photo (see `activityPhoto`). */
+  image: string;
+  imageCaption: string;
+  /** Main column. */
+  blocks: ContentBlock[];
+  /** Sidebar. */
+  aside: ContentBlock[];
+  documents: PdfEntry[];
+  active: boolean;
+};
+// Both lists are `null` until an admin first saves; the site shows its built-in pages till then.
+export const getActivities = () => api<Activity[] | null>("/api/activities");
+/** Admin only: includes hidden activities. */
+export const getAllActivities = () => api<Activity[] | null>("/api/activities/all");
+/** Replaces the whole list — array order is menu order. Returns it as stored. */
+export const saveActivities = ({ data }: { data: Activity[] }) =>
+  api<Activity[]>("/api/activities/save", { data });
 
 // ── Departments ───────────────────────────────────────────────────────────────
 export type Department = {

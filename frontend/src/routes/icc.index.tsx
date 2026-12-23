@@ -22,7 +22,7 @@ export const Route = createFileRoute("/icc/")({
 });
 
 function IccPage() {
-  // Extra pages added under ICC in Admin → Section Pages (same query as the menu).
+  // Extra pages added in Admin → ICC → More pages (same query as the menu).
   const { data: pages = [] } = useQuery({
     queryKey: ["nav-icc"],
     queryFn: () => getDynamicSections("icc"),

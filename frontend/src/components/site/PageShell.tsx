@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 export function PageHero({ eyebrow, title, subtitle }: { eyebrow?: string; title: string; subtitle?: string }) {
@@ -8,17 +8,17 @@ export function PageHero({ eyebrow, title, subtitle }: { eyebrow?: string; title
       <div className="absolute -top-32 -right-32 size-[500px] bg-gold/10 rounded-full blur-[120px]" />
       <div className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-24">
         {eyebrow && (
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-[11px] font-bold uppercase tracking-[0.3em] text-gold mb-4">
+          <m.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-[11px] font-bold uppercase tracking-[0.3em] text-gold mb-4">
             {eyebrow}
-          </motion.div>
+          </m.div>
         )}
-        <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="text-[2rem] leading-[1.1] sm:text-5xl md:text-6xl font-extrabold tracking-tight text-balance max-w-3xl">
+        <m.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="text-[2rem] leading-[1.1] sm:text-5xl md:text-6xl font-extrabold tracking-tight text-balance max-w-3xl">
           {title}
-        </motion.h1>
+        </m.h1>
         {subtitle && (
-          <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mt-4 sm:mt-6 text-base sm:text-lg text-white/75 max-w-2xl leading-relaxed">
+          <m.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mt-4 sm:mt-6 text-base sm:text-lg text-white/75 max-w-2xl leading-relaxed">
             {subtitle}
-          </motion.p>
+          </m.p>
         )}
       </div>
     </section>
@@ -69,13 +69,16 @@ export function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: n
   const reduced = useReducedMotion();
   if (reduced) return <div>{children}</div>;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
+    // Content settles in as soon as its top edge enters the screen, quickly, so
+    // nobody scrolling at normal speed is left looking at an empty band. A long
+    // list never makes its last cards wait more than a moment.
+    <m.div
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, margin: "0px 0px -24px 0px" }}
+      transition={{ duration: 0.4, delay: Math.min(delay, 0.2), ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

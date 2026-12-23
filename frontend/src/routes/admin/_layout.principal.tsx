@@ -92,7 +92,7 @@ function AdminPrincipalPage() {
   }
 
   return (
-    <div className="p-8 max-w-3xl">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-3xl">
       <div className="mb-6 flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl font-extrabold text-foreground">Principal's Page</h1>
@@ -194,7 +194,7 @@ function AdminPrincipalPage() {
                   onChange={(e) => setParagraph(i, e.target.value)}
                   className="flex-1 px-4 py-2.5 rounded-xl bg-secondary text-sm focus:outline-none focus:ring-2 focus:ring-primary border border-transparent focus:border-primary resize-y"
                 />
-                <button
+                <button aria-label="Remove paragraph" title="Remove paragraph"
                   onClick={() => removeParagraph(i)}
                   className="size-9 shrink-0 grid place-items-center rounded-xl hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors"
                 >

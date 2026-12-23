@@ -112,7 +112,7 @@ function AdminImagesPage() {
   }
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-6 flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl font-extrabold text-foreground">Site Images</h1>
@@ -125,7 +125,7 @@ function AdminImagesPage() {
       </div>
 
       {/* Hero Slides */}
-      <div className="mb-8">
+      <div id="hero" className="mb-8 scroll-mt-20">
         <h2 className="font-bold text-foreground mb-1">Hero Slides</h2>
         <p className="text-xs text-muted-foreground mb-4">These appear in the homepage full-screen slideshow.</p>
         <div className="grid md:grid-cols-3 gap-4">
@@ -154,7 +154,7 @@ function AdminImagesPage() {
       </div>
 
       {/* About Campus Image */}
-      <div className="mb-8">
+      <div id="about" className="mb-8 scroll-mt-20">
         <h2 className="font-bold text-foreground mb-1">About Section Image</h2>
         <p className="text-xs text-muted-foreground mb-4">Shown in the homepage About section and About page.</p>
         <div className="grid sm:grid-cols-2 gap-4 max-w-2xl">
@@ -176,8 +176,8 @@ function AdminImagesPage() {
       </div>
 
       {/* Gallery */}
-      <div>
-        <div className="flex items-center justify-between mb-4">
+      <div id="gallery" className="scroll-mt-20">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <h2 className="font-bold text-foreground">Gallery</h2>
             <p className="text-xs text-muted-foreground">Photos shown on the /gallery page.</p>
@@ -202,7 +202,7 @@ function AdminImagesPage() {
                   folder="gtmc/gallery"
                   onUploaded={(url) => setGalleryItem(i, "url", url)}
                 />
-                <button onClick={() => removeGalleryItem(i)} className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-500 hover:bg-red-50">
+                <button aria-label="Remove photo" title="Remove photo" onClick={() => removeGalleryItem(i)} className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-500 hover:bg-red-50">
                   <Trash2 className="size-3.5" />
                 </button>
               </div>

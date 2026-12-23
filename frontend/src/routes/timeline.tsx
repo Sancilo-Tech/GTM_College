@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Section, Reveal } from "@/components/site/PageShell";
 import { SITE } from "@/lib/site-data";
-import { motion } from "framer-motion";
 import { 
   Milestone, BookOpen, Building, Award, Users, 
   GraduationCap, Trophy, Shield, HeartPulse 

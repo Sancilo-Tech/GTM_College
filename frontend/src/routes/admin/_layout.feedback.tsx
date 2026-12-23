@@ -55,7 +55,7 @@ function FormBuilder({ category, form }: { category: FeedbackCategory; form?: Fe
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Switch checked={active} onCheckedChange={setActive} id="form-active" />
           <Label htmlFor="form-active">Form Active</Label>
@@ -99,7 +99,7 @@ function FormBuilder({ category, form }: { category: FeedbackCategory; form?: Fe
                   />
                   <Label htmlFor={`req-${field.id}`} className="text-xs">Req</Label>
                 </div>
-                <Button size="icon" variant="ghost" className="text-red-500 hover:text-red-600" onClick={() => removeField(field.id)}>
+                <Button aria-label="Remove field" title="Remove field" size="icon" variant="ghost" className="text-red-500 hover:text-red-600" onClick={() => removeField(field.id)}>
                   <Trash2 className="size-4" />
                 </Button>
               </div>
@@ -156,7 +156,7 @@ function ResponsesViewer({ category, form }: { category: FeedbackCategory; form?
         <Card key={r.id}>
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <span className="text-xs text-muted-foreground">{new Date(r.submittedAt).toLocaleString()}</span>
-            <Button
+            <Button aria-label="Delete response" title="Delete response"
               size="icon" variant="ghost" className="text-red-500 hover:text-red-600 size-7"
               onClick={() => del.mutate({ data: { id: r.id } })}
             >
@@ -193,7 +193,7 @@ function AdminFeedbackPage() {
   });
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Feedback Management</h1>
         <p className="text-muted-foreground text-sm">Monitor responses and configure feedback forms</p>

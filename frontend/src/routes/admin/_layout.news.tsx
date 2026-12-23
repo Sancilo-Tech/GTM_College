@@ -116,7 +116,7 @@ function NewsPage() {
   }
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="flex items-center justify-between mb-8 gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl font-extrabold text-foreground">News & Announcements</h1>
@@ -160,10 +160,10 @@ function NewsPage() {
                 <button onClick={() => togglePublish(item)} className="p-2 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors" title={item.published ? "Unpublish" : "Publish"}>
                   {item.published ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
                 </button>
-                <button onClick={() => openEdit(item)} className="p-2 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
+                <button aria-label="Edit article" title="Edit article" onClick={() => openEdit(item)} className="p-2 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
                   <Pencil className="size-4" />
                 </button>
-                <button onClick={() => handleDelete(item.id)} className="p-2 rounded-lg hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors">
+                <button aria-label="Delete article" title="Delete article" onClick={() => handleDelete(item.id)} className="p-2 rounded-lg hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors">
                   <Trash2 className="size-4" />
                 </button>
               </div>

@@ -100,8 +100,8 @@ function AdminTestimonialsPage() {
   });
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Alumni Testimonials</h1>
           <p className="text-muted-foreground text-sm">Manage "Stories from our graduates" shown on the homepage.</p>
@@ -147,10 +147,10 @@ function AdminTestimonialsPage() {
                   <p className="mt-1 text-sm text-muted-foreground line-clamp-2">"{t.quote}"</p>
                 </div>
                 <div className="flex gap-1 shrink-0">
-                  <Button size="icon" variant="ghost" className="size-8" onClick={() => setEditId(t.id)}>
+                  <Button aria-label="Edit testimonial" title="Edit testimonial" size="icon" variant="ghost" className="size-8" onClick={() => setEditId(t.id)}>
                     <Pencil className="size-3.5" />
                   </Button>
-                  <Button
+                  <Button aria-label="Delete testimonial" title="Delete testimonial"
                     size="icon" variant="ghost" className="size-8 text-red-500 hover:text-red-600"
                     onClick={() => del.mutate({ data: { id: t.id } })}
                   >

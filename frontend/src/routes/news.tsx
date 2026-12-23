@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { PageHero, Section, Reveal } from "@/components/site/PageShell";
 import { getNews } from "@/lib/content-fns";
 import type { Attachment, NewsItem } from "@/lib/content-fns";
@@ -75,7 +75,7 @@ function NewsCard({ item, index }: { item: NewsItem; index: number }) {
 
           <AnimatePresence initial={false}>
             {open && expandable && (
-              <motion.div
+              <m.div
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
@@ -85,7 +85,7 @@ function NewsCard({ item, index }: { item: NewsItem; index: number }) {
                 <div className="mt-4 space-y-3 text-sm text-foreground/90 leading-relaxed">
                   {paragraphs.map((para, i) => <p key={i}>{para}</p>)}
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
 

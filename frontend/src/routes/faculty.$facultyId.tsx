@@ -18,6 +18,7 @@ import {
   FileText,
   ChevronRight,
 } from "lucide-react";
+import { sized } from "@/lib/image";
 
 export const Route = createFileRoute("/faculty/$facultyId")({
   loader: async ({ params }) => {
@@ -106,7 +107,7 @@ function BiodataPage() {
           <div className="grid grid-cols-1 sm:grid-cols-[180px_1fr] md:grid-cols-[220px_1fr] gap-6 sm:gap-8 items-center">
             <div className="w-40 sm:w-full aspect-[3/4] rounded-2xl overflow-hidden ring-4 ring-gold/40 bg-gradient-to-br from-white/15 to-white/5 grid place-items-center shadow-elegant">
               {m.image ? (
-                <img src={m.image} alt={m.name} className="w-full h-full object-cover object-top" />
+                <img src={sized(m.image, 800)} alt={m.name} decoding="async" className="w-full h-full object-cover object-top" />
               ) : (
                 <span className="text-6xl font-extrabold text-gold">
                   {initialOf(m.name) || <GraduationCap className="size-12" />}
@@ -270,8 +271,10 @@ function BiodataPage() {
                           <span className="size-9 rounded-full overflow-hidden bg-gradient-to-br from-primary to-primary-deep grid place-items-center text-sm font-bold text-gold shrink-0">
                             {c.image ? (
                               <img
-                                src={c.image}
+                                src={sized(c.image, 160)}
                                 alt=""
+                                loading="lazy"
+                                decoding="async"
                                 className="w-full h-full object-cover object-top"
                               />
                             ) : (

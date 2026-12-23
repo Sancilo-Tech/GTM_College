@@ -49,8 +49,8 @@ function UsersPage() {
   }
 
   return (
-    <div className="p-8">
-      <div className="flex items-center justify-between mb-8">
+    <div className="p-4 sm:p-6 lg:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div>
           <h1 className="text-2xl font-extrabold text-foreground">Admin Users</h1>
           <p className="text-muted-foreground text-sm mt-1">Manage who can access the admin panel</p>
@@ -95,10 +95,10 @@ function UsersPage() {
                   </td>
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-2">
-                      <button onClick={() => { setPwModal(u.id); setNewPw(""); }} className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
+                      <button aria-label="Change password" title="Change password" onClick={() => { setPwModal(u.id); setNewPw(""); }} className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
                         <KeyRound className="size-4" />
                       </button>
-                      <button onClick={() => handleDelete(u.id)} className="p-1.5 rounded-lg hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors">
+                      <button aria-label="Delete user" title="Delete user" onClick={() => handleDelete(u.id)} className="p-1.5 rounded-lg hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors">
                         <Trash2 className="size-4" />
                       </button>
                     </div>

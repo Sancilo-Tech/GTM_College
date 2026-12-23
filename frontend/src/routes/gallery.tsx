@@ -4,6 +4,7 @@ import { SITE } from "@/lib/site-data";
 import { getSiteImages } from "@/lib/content-fns";
 import type { SiteImages } from "@/lib/content-fns";
 import { CAMPUS_GALLERY } from "@/lib/campus-images";
+import { sized } from "@/lib/image";
 
 /** Shown until photos are uploaded to the gallery from the admin panel. */
 const FALLBACK = CAMPUS_GALLERY.map((p) => ({ src: p.src, caption: p.caption, alt: p.alt }));
@@ -39,7 +40,7 @@ function GalleryPage() {
             <Reveal key={i} delay={(i % 3) * 0.05}>
               <figure className="group relative overflow-hidden rounded-2xl bg-muted shadow-card">
                 <img
-                  src={im.src}
+                  src={sized(im.src, 800)}
                   alt={im.alt}
                   loading="lazy"
                   decoding="async"

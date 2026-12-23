@@ -60,7 +60,7 @@ function EnquiryCard({ enquiry }: { enquiry: EnquiryItem }) {
                 <MailOpen className="size-3.5" />
               </Button>
             )}
-            <Button
+            <Button aria-label="Delete enquiry" title="Delete enquiry"
               size="icon" variant="ghost" className="size-8 text-red-500 hover:text-red-600"
               onClick={() => del.mutate({ data: { id: enquiry.id } })}
             >
@@ -124,7 +124,7 @@ function AdminEnquiriesPage() {
   });
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h1 className="text-2xl font-bold">Enquiries</h1>
